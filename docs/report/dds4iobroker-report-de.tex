@@ -51,7 +51,7 @@
 
 % Wiederkehrendes Schritt-Schema
 \newcommand{\stepblock}[5]{%
-\begin{description}[leftmargin=6.4em,style=nextline,font=\bfseries]
+\begin{description}[leftmargin=2.5em,style=nextline,font=\bfseries]
   \item[Problem] #1
   \item[Umbau] #2
   \item[Optionen \& Wahl] #3
@@ -139,7 +139,7 @@ Adapter lädt, entscheidet ein Typ-Feld in der Konfiguration --- \code{states.ty
 bzw.\ \code{objects.type} (z.\,B.\ \code{file}, \code{jsonl}, \code{redis}). Die
 Stelle, an der das geschieht, ist überraschend schlank:
 
-\begin{lstlisting}[language=JavaScript,caption={Backend-Selektor im Adapter-Kern (\src{reference/js-controller/packages/adapter/src/lib/adapter/adapter.ts:12230})}]
+\begin{lstlisting}[language=JavaScript,caption={Backend-Selektor im Adapter-Kern (js-controller, \src{adapter.ts:12230})}]
 if (this._config.states?.type) {
     this.States = (await import(`@iobroker/db-states-${this._config.states.type}`)).Client;
 }
@@ -184,7 +184,7 @@ Instanz-Config & \code{system.adapter.<name>.<n>.native} --- frei (\code{any}). 
 UI-Schema & \code{admin/jsonConfig.json} je Adapter. \\
 Benutzer/Gruppen & Objekte \code{system.user.*} / \code{system.group.*} (Mitglieder in \code{common.members}). \\
 Rechte (ACL) & \emph{im Objekt}: \code{object.acl} mit \code{owner}, \code{ownerGroup} und 12-Bit-Flags (owner/group/others $\times$ r/w/x). \\
-Passwörter & PBKDF2-SHA256 in \code{system.user.<id>.common.password}. \\
+Passwörter & PBKDF2-SHA256 in \code{system.user.<id>.}\allowbreak\code{common.password}. \\
 Secret & \emph{ein} Master-Secret in \code{system.config.native.secret}; AES-192-CBC. \\
 History-Markierung & \code{common.custom} am Objekt (history/sql/influx hängen sich daran). \\
 \bottomrule
@@ -315,7 +315,7 @@ Mit beiden Bildern nebeneinander wird die Abbildung naheliegend:
 \textbf{ioBroker} & \textbf{DDS-Konzept} & \textbf{QoS / Anmerkung} \\
 \midrule
 \endhead
-State \code{io.<id>} & Topic + Sample & \code{TransientLocal}+\code{KeepLast(1)} (Last-Value). \\
+State \code{io.<id>} & Topic + Sample & \code{TransientLocal}\allowbreak+\code{KeepLast(1)} (Last-Value). \\
 Object \code{cfg.o.<id>} & durables Topic & persistent, später XTypes-typisiert. \\
 stateChange (PUBLISH) & DataWriter$\to$DataReader & Pattern-Subscribe = Topic-Filter. \\
 Messagebox / sendTo & Request/Reply-Topic & DDS-RPC bzw.\ dediziertes Topic. \\
@@ -378,7 +378,7 @@ Pub/Sub. \code{PUBLISH io.<id>} + \code{PSUBSCRIBE} bilden \code{stateChange} ab
 {Eigener Parser statt fertiger Redis-Server, weil wir die Kommando-Oberfläche
 kontrollieren und später Validierung/ACL einhängen müssen --- ein externer Redis
 ließe genau das nicht zu.}
-{\src{crates/resp-dds-server/src/\{resp,store,dispatch,broker,server\}.rs}}
+{\src{crates/resp-dds-server/src/*.rs} (resp, store, dispatch, broker, server)}
 {Node-Client verifiziert Cross-Connection-Pub/Sub (message/pmessage). \tg{phase0-protocol}, \tg{phase0-pubsub}}
 
 \subsection{zeroDDS einbinden \tg{phase0-dds-wired}}
@@ -525,7 +525,7 @@ tut.}
 Synthese der Gemeinsamkeiten.}
 {Hybrid (deterministisch für Fakten, Multi-Agent für Synthese), weil so vollständige
 Abdeckung \emph{und} verdichtete Aussagen entstehen.}
-{\src{tools/adapter-report/\{fetch-inventory,analyze,run-scan\}.mjs}}
+{\src{tools/adapter-report/*.mjs} (fetch-inventory, analyze, run-scan)}
 {557 Producer / 82 Interface / 56 Logic / 31 Manager / 7 Persister; alle mit vollem
 Bus-Zugriff. \tg{report-inventory}, \tg{report-analyzer}, \tg{report-ecosystem-scan}}
 

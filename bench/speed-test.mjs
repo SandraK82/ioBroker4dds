@@ -194,6 +194,38 @@ async function runBackend(label, start) {
     }
 }
 
+// Cross-Host-Latenz: zwei dds-live-Instanzen (gleiche Domain), PUBLISH@A ->
+// Empfang@B über DDS. Das ist der DDS-Eigenvorteil, den ein Redis broker-frei
+// nicht hat. Misst die Notify-Replikationslatenz A->B.
+async function runCrossHost() {
+    process.stdout.write(`\n[cross-host A->B (dds-live)] starte … `);
+    const a = await startShim('dds-live');
+    const b = await startShim('dds-live');
+    try {
+        const pub = await connect(a.port);
+        const sub = await connect(b.port);
+        const pending = new Map();
+        sub.on('pmessage', (_p, _c, msg) => { const r = pending.get(msg); if (r) { r(Number(process.hrtime.bigint())); pending.delete(msg); } });
+        await sub.psubscribe('io.bench.*');
+        await sleep(800); // SPDP/SEDP-Matching abwarten
+        const lat = [];
+        for (let i = 0; i < N.pub; i++) {
+            const token = `x${i}`;
+            const t0 = process.hrtime.bigint();
+            const got = new Promise(res => pending.set(token, res));
+            await pub.publish('io.bench.ch', token);
+            const winner = await Promise.race([got, sleep(2000).then(() => null)]);
+            if (winner) lat.push((winner - Number(t0)) / 1000);
+        }
+        pub.disconnect(); sub.disconnect();
+        process.stdout.write(`fertig (${lat.length}/${N.pub} zugestellt).\n`);
+        if (!lat.length) return { label: 'cross-host A->B (dds-live)', setLat: null, setThr: null, getLat: null, getThr: null, pubsub: null };
+        const s = lat.sort((x, y) => x - y);
+        return { label: 'cross-host A->B (dds-live)', setLat: null, setThr: null, getLat: null, getThr: null,
+            pubsub: { p50: pct(s, 50), p99: pct(s, 99), mean: s.reduce((x, y) => x + y, 0) / s.length } };
+    } finally { a.stop(); b.stop(); await sleep(300); }
+}
+
 // --- Ausgabe ------------------------------------------------------------------
 function fmt(n) { return n >= 1000 ? Math.round(n).toLocaleString('de-DE') : n.toFixed(1); }
 function lat(x) { return x ? `${fmt(x.p50)} / ${fmt(x.p99)}` : 'n/a'; }
@@ -250,6 +282,8 @@ try {
 results.push(await runBackend('shim-mem', () => startShim('mem')));
 // dds-live = die echte RTPS/QoS-Daten-Plane (Offline ist nur Isolations-Smoke).
 results.push(await runBackend('shim-dds-live', () => startShim('dds-live')));
+// Cross-Host-Replikationslatenz (zwei Instanzen über DDS).
+results.push(await runCrossHost());
 
 console.log('\n' + table(results) + '\n');
 

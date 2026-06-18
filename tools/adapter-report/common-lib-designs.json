@@ -1,0 +1,268 @@
+[
+ {
+  "archetype": "A-Producer (Geraete-/Protokoll-Adapter, 557 Stueck; dataSource poll/push, connectionType meist local, hochfrequentes setState mit ack:true, Objektbaum-Anlage via setObjectNotExists, wenige Subscriptions). Beispiele: hm-rpc, shelly, sonoff, zigbee, modbus, accuweather, air-q, alpha-ess, ankersolix2, alexa2.",
+  "libName": "@iobroker/zerodds-producer (Rust-Kern: crate iob-producer-kit; verdrahtet UNTER @iobroker/adapter-core, kein Adapter sieht es direkt)",
+  "purpose": "Eine schmale, fuer den Producer-Lastfall optimierte Substrat-Schicht, die genau die 6 adapter-core-Aufrufe abdeckt, die dieser Archetyp dominant nutzt (Durchschnitt: 17.9 writeStates, 3.8 objectsWrite, 2.9 readStates, 2.7 messaging, 1.5 subscribe, 0.5 objectsRead). Sie ersetzt die JSON-ueber-Redis-RESP-Pfade durch keyed zeroDDS-Topics mit RawBytes-Payload und passenden QoS-Profilen, materialisiert lokal fuer guenstige Reads, kapselt die ack/lc/expire-Semantik, und liefert per-State-Topic-Granularitaet als Basis fuer Least-Privilege. Ziel: groesster Performance-Gewinn (hochfrequente States via Same-Host-SHM/binaer-CDR statt JSON-Redis) bei 1:1-API-Verhalten. Aktiv bei SecurityProfile off/lan-trust/governed/regulated identisch in der API; nur die Enforcement-Tiefe der Grants aendert sich.",
+  "abstractions": [
+   {
+    "name": "StateWriter.publish(id, val, ack, lc?) — kapselt setState/setStateChanged/setForeignState",
+    "replaces": "adapter-core setState/setStateChanged/setStateAsync ueber Redis SET + PUBLISH io.* (JSON-Blob {val,ack,ts,lc,from,q}). Dominanter Pfad (17.9/Adapter).",
+    "ddsMapping": "Pro State-ID ein keyed Topic io.<adapter>.<instanz>.<pfad>; Sample = RawBytes im Wire-Format <key> 0x00 <cbor/json-value> (kompatibel zum vorhandenen DdsStore-Format). ack/lc/ts/q/from gehen als CDR-Felder statt JSON. setStateChanged = Vergleich gegen lokale Materialisierung, nur bei Aenderung write (spart Bus). Same-Host: SHM/UDS-Transport (Feature same-host-shm).",
+    "qos": "Durability=TransientLocal + History=KeepLast(1) (Late-Joiner bekommt letzten ack-Wert ohne Re-Set, vgl. dds_backend.rs); Reliability=Reliable fuer ack:true-Sollwerte/Commands, BestEffort optional fuer hochfrequente Sensor-Messwerte (ack:true poll); Lifespan default unendlich, ueberschreibbar je State (expire-Mapping)."
+   },
+   {
+    "name": "ObjectProvisioner.ensure(id, objDef) — kapselt setObjectNotExists/extendObject/setObject",
+    "replaces": "adapter-core setObjectNotExists/extendObject ueber Redis-Objects-DB; bei Reconnect heute Objekt-Spam (3.8/Adapter). Idempotente Baum-Anlage beim Start.",
+    "ddsMapping": "Config-/Meta-Topic io.objects.<adapter>.<instanz>.<pfad> getrennt vom Werte-Topic; durable XTypes-typisiertes Sample (graduell off->warn->enforce Schema). Idempotenz lokal: nur write wenn Hash der objDef sich aendert -> kein Reconnect-Spam.",
+    "qos": "Durability=TransientLocal/Persistent (Durability-Service SQLite) + History=KeepLast(1); Reliability=Reliable; Ownership optional Exclusive bei singleton-Objektbaeumen."
+   },
+   {
+    "name": "StateMirror.read(id) / readForeign(ids) — kapselt getState/getForeignState(s)",
+    "replaces": "adapter-core getState/getForeignState ueber Redis GET/MGET (2.9/Adapter, oft eigener State direkt nach Write).",
+    "ddsMapping": "Liest aus der lokalen Reader-Materialisierung (in-process HashMap, gespeist vom TransientLocal-Reader) statt Round-Trip zum Broker -> kein Bus-Verkehr fuer Self-Reads. Fremd-Reads matchen das Foreign-Topic on-demand und nutzen den TransientLocal-Cache des Writers.",
+    "qos": "Reader Durability=TransientLocal + KeepLast(1) (sieht letzten Wert sofort beim Match); keine eigene Wire-Last fuer eigene States."
+   },
+   {
+    "name": "StateSubscription.on(pattern, cb) — kapselt subscribeStates/subscribeForeignStates + on('stateChange')",
+    "replaces": "adapter-core subscribeStates + Redis psubscribe; weckt heute fuer alles und filtert in JS (1.5/Adapter, eng begrenzt bei A).",
+    "ddsMapping": "ContentFilteredTopic (Filter im Bus statt JS) auf io.<adapter>.<instanz>.<pattern>; DataReader-Listener -> on('stateChange'). Producer abonniert meist nur eigene Sollwert-/Command-Subtrees (z.B. *.set), daher schmaler Grant.",
+    "qos": "Reliability=Reliable; Durability=TransientLocal (initialer Stand beim Subscribe); History=KeepLast(N) klein."
+   },
+   {
+    "name": "DeviceMessaging.respond(cmd, handler) / request(target, cmd, data) — kapselt sendTo + on('message') + messagebox",
+    "replaces": "adapter-core sendTo/on('message') ueber messagebox.system.adapter.<name>.<n> (Redis List/PubSub). 211 der 557 haben messagebox (2.7 messaging/Adapter).",
+    "ddsMapping": "DDS-RPC (Request/Reply) statt messagebox-PubSub; Topic-Paar messagebox.<adapter>.<instanz> req/reply. Korrelation per RPC statt manuellem callback-Id. Wenn nur Empfaenger: Replier registrieren; Self-Service-Kommandos des Geraets.",
+    "qos": "Reliability=Reliable; Lifespan=Request-Timeout (sendTo-Timeout sauber gemappt); History=KeepLast klein, kein Durable (transiente Commands)."
+   },
+   {
+    "name": "Presence.alive(state) / heartbeat() — kapselt das *.alive/*.connection-Muster",
+    "replaces": "adapter-core *.alive- und info.connection-States, heute periodisches setState eines bool ueber Redis (Presence per State).",
+    "ddsMapping": "Liveliness-QoS des Participants/Writers statt State-Polling; automatische dead-Detection beim Verschwinden. Bestehende *.alive-States werden vom Kit aus dem Liveliness-Status synthetisiert, damit Konsumenten unveraendert bleiben (vgl. broker.rs io.system.adapter.hm-rpc.0.alive).",
+    "qos": "Liveliness=Automatic/ManualByParticipant, lease_duration aus connectionType/poll-Intervall; Deadline optional fuer poll-Adapter."
+   }
+  ],
+  "leastPrivilegeDefault": "By-default braucht der A-Producer-Archetyp nur einen sehr engen Grant statt vollem Bus (heute Ehrensystem = Admin). Default-Permissions-XML pro Instanz: WRITE+READ auf io.<adapter>.<instanz>.* (eigener State-Baum) und io.objects.<adapter>.<instanz>.* (eigene Objekte); READ auf system.config.* (Sprache/Einheiten) read-only; WRITE auf messagebox.<adapter>.<instanz> (eigener Reply-Kanal) und READ auf eingehende Requests dort; Liveliness-Write auf den eigenen Presence-Topics. KEIN Zugriff auf system.user.*, system.group.*, fremde io.*-Baeume, fremde messagebox oder system.config.native.secret (Klartext kommt nur ueber den governten Secret-Topic-Pfad, nicht als geteilter Master-Key). Fremd-States, die ein konkreter Adapter wirklich liest/schreibt (selten bei A: readStates 2.9, davon meiste Self-Reads), werden additiv als explizite READ-Grants auf die konkreten Foreign-Topics aus der Code-Analyse generiert (iob-security-Generator) — opt-in statt Wildcard. Im Profil off/lan-trust sind die Grants deklariert aber nicht bus-erzwungen (null Reibung Hobby); ab governed kryptografisch im Bus erzwungen.",
+  "crossCutting": [
+   "cloud-credentials: 199 der 557 sind cloud-connected — gemeinsamer Helfer fuer Token-/OAuth-Refresh, Backoff/Retry, der Cloud-Status auf info.connection/Liveliness mapt (statt je Adapter neu erfunden).",
+   "secret-access: 32 Adapter nutzen getEncryptedConfig — ein Helfer der getEncryptedConfig-API behaelt, dahinter aber den governten Secret-Topic (AES-GCM/AEAD) statt geteiltem Master-Secret liest; im off-Profil lokales Secret als Drop-in (CBC->GCM transparent).",
+   "polling-scheduler: dataSource:poll dominiert A — gemeinsamer Scheduler mit Jitter/Backoff, der Poll-Zyklen an Deadline-/Liveliness-QoS koppelt und bei Cloud-Fehlern Presence sauber auf dead setzt.",
+   "value-codec: einheitliches RawBytes-Wire-Format (<key> 0x00 <CBOR>) + Typ-Coercion-Schicht (graduelle Schema-Durchsetzung warn->enforce; loest das 'String in number-State'-Problem des Archetyps).",
+   "reconnect-guard: idempotente Objekt-/State-Re-Provisionierung beim Reconnect (Hash-Diff) gegen den heutigen Objekt-/State-Spam bei Geraete-Reconnect.",
+   "topic-naming: zentrale Ableitung io.<adapter>.<instanz>.<pfad> / io.objects.* / messagebox.* — eine Quelle der Wahrheit fuer Topic- und Grant-Generierung."
+  ],
+  "migration": "Adapter bleiben byte-fuer-byte unveraendert. Der einzige Hebel ist adapter-core: dort werden setState/getState/subscribeStates/sendTo/setObject(NotExists)/getEncryptedConfig auf das @iobroker/zerodds-producer-Kit umgeleitet statt auf den ioredis-Client. Stufe 0 (heute): RESP-DDS-Shim — Adapter sprechen weiter RESP, der resp-dds-server uebersetzt auf zeroDDS-Topics; A-Producer ist vom Phase-0-Shim bereits vollstaendig abgedeckt (set/get/keys/scan + State-Storage + Pub/Sub, vgl. Taxonomie-Spec). Stufe 1: adapter-core bindet das Kit in-process ein (kein RESP-Hop mehr), Wire-Format und Topic-Namen identisch zum Shim -> Reads aus lokaler Materialisierung, Same-Host-SHM fuer hochfrequente States. Stufe 2: QoS-Feinschliff (Liveliness ersetzt *.alive-Polling, ContentFilteredTopic ersetzt JS-Filter, Durability-Service fuer Objekte). Sicherheit: Profil off/lan-trust verhaelt sich wie heute (null Reibung); der iob-security-Generator erzeugt aus io-package + Code-Analyse die engen Default-Grants, die in governed/regulated bus-erzwungen werden — ohne dass der Adapter-Code je options.user oder Grants kennt. Encryption migriert transparent (getEncryptedConfig-API gleich, AES-GCM dahinter). Rollback jederzeit: Kit per Feature-Flag in adapter-core abschaltbar zurueck auf RESP/Redis."
+ },
+ {
+  "archetype": "E-Manager (System-/Steuerungs-Manager: admin, js-controller, backitup, cloud, discovery, alias-manager, fritzbox, cloudflare, devices, acme - 31 Adapter)",
+  "libName": "@iobroker/dds-manager (intern: dds-archetype-emanager) - aufgesetzt auf die gemeinsame @iobroker/dds-core (Transport-Shim unter adapter-core)",
+  "purpose": "Common-Lib fuer den Steuerungs-/Management-Archetyp. Anders als A-Producer (hochfrequentes State-Schreiben) ist E-Manager messaging- und objekt-lastig (msg 5.4, objectsWrite 0.9, objectsRead 0.6, writeStates 12.8 aber oft schubweise/orchestriert). Diese Adapter steuern das System selbst: admin/js-controller verwalten den Objektbaum und kommandieren andere Adapter, backitup/discovery/cloud orchestrieren ueber Request/Response (sendTo). Die Lib buendelt: (1) Command/RPC ueber DDS-RPC statt Redis-messagebox-Polling, (2) Objektbaum-Verwaltung mit TransientLocal-Durability statt Redis-Hash-Scans, (3) governte Secret-Verteilung, (4) Cloud-Bridge-Anbindung, (5) Presence/Liveliness-Aggregation (welche Adapter leben). Ziel: adapter-core-Aufrufe (sendTo/getObjectView/setObject/setState/getEncryptedConfig) bleiben byte-identisch, nur der Transport darunter wird DDS - kein Adapter-Code aendert sich. Der Hebel ggue. heute: Least-Privilege statt vollem Bus, plus stehende RPC-Endpunkte statt Redis-List-Polling der messagebox.",
+  "abstractions": [
+   {
+    "name": "rpc.serve(cmd, handler) / rpc.call(targetInstance, cmd, payload, {timeout})",
+    "replaces": "adapter.sendTo()/sendToHost() + adapter.on('message') + die Redis-messagebox (LPUSH/BRPOP-Polling der system.adapter.<x>.messagebox-Liste). 13 der 31 Adapter haben messagebox; js-controller=63, admin=17, backitup=29 messaging-Calls.",
+    "ddsMapping": "DDS-RPC: pro Instanz ein Request-Topic io.<name>.<inst>.rpc.req (keyed nach correlation-id) und ein Reply-Topic io.<name>.<inst>.rpc.rep. sendTo(target,...) wird zu rpc.call auf io.<target>.rpc.req; on('message') wird zu rpc.serve auf dem eigenen req-Topic. Callback/Promise-Antwort = gekoppeltes RawBytes-Reply mit gleicher correlation-id. sendToHost -> Host-Scope-Topic io.host.<id>.rpc.req.",
+    "qos": "Reliability=Reliable (keine verlorenen Kommandos), History=KeepLast(16) auf req fuer Burst-Absorption, Lifespan/Deadline=timeout-default 20s (Antwort verfaellt statt Memory-Leak wie heutige offene messagebox-Eintraege), TransientLocal=AUS (Kommandos sind fluechtig, kein Replay an Spaet-Joiner)."
+   },
+   {
+    "name": "objects.put(id,obj)/objects.get(id)/objects.view(design,{startkey,endkey})/objects.watch(prefix,cb)",
+    "replaces": "setObject/setObjectNotExists/extendObject/getObject/getObjectView/getForeignObjects + subscribeForeignObjects. Kern von admin (oW2/oR1), discovery (oR4), js-controller (oW8/oR9), synology/tr-064 (oW4). getObjectView ist heute ein teurer Redis-Scan ueber den ganzen Objekt-Hash.",
+    "ddsMapping": "Objektbaum als keyed Topic io.objects mit key=objektId, Payload=RawBytes(JSON/CDR). put=DataWriter.write(keyed instance), get=read-by-key, view(startkey/endkey)=ContentFilteredTopic (Praefix-/Range-Filter laeuft IM Bus, nicht clientseitig -> ersetzt den Full-Scan). watch(prefix)=DataReader mit CFT-Subscription + on_data_available statt objectChange-Event.",
+    "qos": "Durability=TransientLocal + History=KeepLast(1) pro Key (Objekt ist last-value-state, Spaet-Joiner wie admin bekommt sofort den ganzen Baum), Reliability=Reliable, Durability-Service=SQLite (Persistenz des Objektbaums ueber Neustart), Ownership=Exclusive optional fuer js-controller als autoritative Quelle."
+   },
+   {
+    "name": "states.set(id,val,ack)/states.get(id)/states.subscribe(pattern,cb)",
+    "replaces": "setState/setStateChanged/setForeignState/getState/getForeignStates + subscribeStates/subscribeForeignStates + on('stateChange'). writeStates avg 12.8 (fritzbox 60, pid 71, snmp 20), aber meist schubweise/getriggert, nicht Dauer-Stream wie A-Producer.",
+    "ddsMapping": "keyed Topic io.states, key=stateId, Payload=RawBytes des ioBroker-State-Objekts {val,ack,ts,from,q}. set=write, get=read-by-key, subscribe(pattern)=ContentFilteredTopic auf den Key (Glob->Filter-Expression im Bus). setStateChanged -> Writer prueft last-value (KeepLast(1)) und schreibt nur bei Aenderung. stateChange-Event = on_data_available.",
+    "qos": "History=KeepLast(1) (last-value-Semantik), Durability=TransientLocal fuer ack'd States (Restart-Recovery), Reliability=Reliable (Manager-States sind selten aber wichtig - Backup-Status, Update-Verfuegbar), Lifespan optional fuer fluechtige Fortschritts-States (z.B. backitup-Progress)."
+   },
+   {
+    "name": "secrets.get(key) (Drop-in fuer getEncryptedConfig)",
+    "replaces": "adapter.getEncryptedConfig() + das heutige geteilte system.secret Master-Secret in Redis (jeder Adapter mit Bus-Zugriff kann es lesen). 6 Adapter: backitup, discovery, js-controller, tr-064, web, apg-info.",
+    "ddsMapping": "Pro-Instanz governtes Secret-Topic io.<name>.<inst>.secret, Payload=AES-GCM-verschluesselt, Zugriff ueber DDS-Security Permissions-XML auf genau diese Instanz beschraenkt (bus-erzwungen, nicht Ehrensystem). secrets.get entschluesselt lokal mit dem instanz-eigenen X.509-abgeleiteten Schluessel. Kein gemeinsames Master-Secret mehr.",
+    "qos": "Durability=TransientLocal+KeepLast(1) (Secret beim Start sofort verfuegbar), Reliability=Reliable, DDS-Security=AES-GCM Payload-Encryption + signiertes Permissions-XML (read-Grant nur fuer die eigene Instanz), History=1."
+   },
+   {
+    "name": "presence.iAmAlive()/presence.watch(cb) + connection.report(connected)",
+    "replaces": "Das info.connection-State-Pattern + manuelles Alive/Watchdog-Handling + admin's Polling von system.adapter.*.alive zur Instanz-Uebersicht. Manager (admin, js-controller) muessen wissen welche Adapter leben.",
+    "ddsMapping": "DDS Liveliness/Presence: jede Instanz publiziert auf io.presence (keyed nach instanceId) ein Heartbeat-Sample. presence.watch nutzt Liveliness-QoS-Callbacks (on_liveliness_changed) statt Polling -> admin bekommt push-basiert Up/Down. connection.report mappt auf den info.connection-State via states.set.",
+    "qos": "Liveliness=Automatic/ManualByTopic mit lease_duration (z.B. 10s), Deadline=lease, History=KeepLast(1), Durability=TransientLocal (neuer Manager sieht sofort den Lebend-Status aller Instanzen), Reliability=Reliable."
+   },
+   {
+    "name": "cloud.bridge(config) - Outbound-Tunnel-Helfer",
+    "replaces": "Ad-hoc HTTPS/WS-Clients in cloud, cloudflare, acme, mempool-space, parcelapp (5 cloud-connected). Heute baut jeder seinen eigenen Tunnel + schreibt States/empfaengt Kommandos roh.",
+    "ddsMapping": "Standardisierte Anbindung an den zeroDDS WS/MQTT-Bridge-Mechanismus: cloud.bridge spiegelt definierte lokale Topics (io.states/io.<name>.rpc) ueber die Bridge nach aussen bzw. mappt eingehende Remote-Kommandos auf rpc.serve. Kein eigener Socket-Lifecycle mehr im Adapter.",
+    "qos": "Reliability=Reliable + Lifespan auf gebridgten Samples (gegen Stau bei Tunnel-Abriss), History=KeepLast(N) fuer Reconnect-Replay, DDS-Security TLS/X.509 am Bridge-Endpunkt, presence/Liveliness fuer Tunnel-Up/Down-State."
+   }
+  ],
+  "leastPrivilegeDefault": "By-default Grants im signierten Permissions-XML pro E-Manager-Instanz io.<name>.<inst>: (1) PUBLISH+SUBSCRIBE auf eigenes io.<name>.<inst>.** (eigener Namensraum, RPC-req/rep, secret). (2) PUBLISH auf io.presence (eigener Key) + SUBSCRIBE auf io.presence (Manager muessen Instanz-Status sehen - das ist archetyp-typisch, A-Producer braucht das NICHT). (3) READ-Grant auf io.objects als CFT-Subscriber (E-Manager liest/verwaltet den Objektbaum) - WRITE auf io.objects nur fuer js-controller/admin/discovery (autoritative Manager), die uebrigen 28 bekommen objects WRITE nur fuer ihren eigenen Praefix io.objects[startkey=io.<name>.]. (4) States: WRITE nur auf eigenen Praefix io.states[io.<name>.*], READ via CFT nur auf konkret konfigurierte Fremd-Praefixe (kein Wildcard-Bus-Read). (5) Secret-READ nur io.<name>.<inst>.secret (instanz-isoliert, kein system.secret-Master mehr). (6) RPC: serve nur eigener req-Topic; call-Grant auf Fremd-rpc.req nur fuer die explizit konfigurierten Ziele (admin/cloud bekommen breiteren call-Grant als Steuerzentrale, default ist eng). KEIN Default-Vollbus-Zugriff - das ist die Kernabkehr vom heutigen Ehrensystem.",
+  "crossCutting": [
+   "cloud-credentials: gemeinsames Laden/Entschluesseln + Reconnect-Backoff fuer die 5 cloud-Adapter (acme, cloud, cloudflare, mempool-space, parcelapp), aufsetzend auf secrets.get + cloud.bridge",
+   "polling-scheduler: zentraler schedule/poll-Helfer (viele E-Manager sind mode=schedule/dataSource=poll, z.B. acme, apg-info) mit Jitter + Dedup, ersetzt setInterval-Wildwuchs",
+   "correlation-id + request-tracking: gemeinsamer Correlation-/Timeout-/Reply-Matcher fuer die RPC-Schicht (sendTo-Callback-Semantik), inkl. Dead-Letter bei Timeout statt verwaister messagebox-Eintraege",
+   "permissions-xml-generator: erzeugt aus io-package (messagebox-Flag, encryptedNative, connectionType) automatisch das Least-Privilege-Grant-Set fuer den Adapter beim Onboarding",
+   "rawbytes-codec: einheitliches CDR/JSON-Encoding der ioBroker-State-/Object-Strukturen (RawBytes-Payload) - geteilt mit dds-core, damit Producer und Manager byte-kompatibel sind",
+   "presence-aggregator: Helfer der die Liveliness-Events zu einer Instanz-Statusliste verdichtet (admin/js-controller-Bedarf), inkl. Up/Down-Hysterese"
+  ],
+  "migration": "Reiner Transport-Tausch unter @iobroker/adapter-core, Adapter-Quellcode bleibt unveraendert. Schritte: (1) adapter-core bekommt einen Transport-Provider-Hook (Strategy-Pattern); das bestehende Redis-RESP-Backend bleibt Default. (2) @iobroker/dds-core implementiert dieses Interface; @iobroker/dds-manager liefert die E-Manager-spezifischen Mappings (rpc/objects/states/secrets/presence/cloud) hinter exakt denselben Methodensignaturen, die adapter-core heute aufruft - setState->states.set, sendTo->rpc.call, getObjectView->objects.view(CFT), getEncryptedConfig->secrets.get, on('message')->rpc.serve. Die ioBroker-Datenstrukturen (State {val,ack,ts,..}, Object) werden 1:1 in RawBytes serialisiert, also keine semantische Aenderung fuer den Adapter. (3) Umschaltung per ENV/io-package-Flag (transport: 'dds') pro Instanz - Adapter merkt es nicht. (4) Bridge-Phase: ein Redis<->DDS-Gateway laeuft parallel, sodass nicht-migrierte Adapter weiter ueber Redis sprechen und migrierte ueber DDS - gleiche logische Topics, Koexistenz waehrend Rollout. (5) Sicherheits-Cutover: zuerst alle Instanzen mit Default-Vollgrant (Verhalten wie heute), dann pro Adapter das per permissions-xml-generator erzeugte Least-Privilege-Set scharf schalten - rein Bus-/Policy-seitig, kein Code-Deploy noetig. Validierung ueber die bestehenden Adapter-Tests (gleiche adapter-core-API) + Mock des dds-core-Transports."
+ },
+ {
+  "archetype": "B-Logic (56 Adapter): Logik-/Regel-/Skript-Adapter. Sie besitzen kaum eigene Datenquellen, sondern KONSUMIEREN fremde States (subscribe 2.5, readStates 3 — hoch im Vergleich zu writeStates 9.5), berechnen daraus Entscheidungen und SCHREIBEN ZURUECK (auch auf Fremd-States anderer Adapter). objectsWrite 0.3 / objectsRead 0.2 sind vernachlaessigbar (statischer Objektbaum). messaging 4.3 ist hoch: 32/56 haben Messagebox, sendTo wird sowohl als Kommando-Empfaenger (z.B. javascript=36, scenes=10, ai-toolbox=12) als auch als RPC-Aufrufer (Push/Notify, Cloud-AI) genutzt. Charakteristisches Lastprofil aus den Beispielen: evcc (subscribe 23, write 20), hm-rega (subscribe 17, write 16, encryption 4), device-watcher (subscribe 6, msg 4), heatingcontrol (read 28, write 34, msg 12), javascript (msg 36, write 16). Der Adapter ist also ein Bus-zu-Bus-Transformator mit Fremd-Topic-Zugriff als Kern-Charakteristikum — und damit der gefaehrlichste Archetyp fuer das heutige ACL-Ehrensystem, weil er per Design quer ueber alle Namespaces liest/schreibt.",
+  "libName": "@iobroker/logic-runtime (intern iob-logic-sdk) — Drop-in unter @iobroker/adapter-core, keine Adapter-API-Aenderung.",
+  "purpose": "Kapselt das B-Logic-Kernmuster \"auf Fremd-States reagieren -> rechnen -> zurueckschreiben -> per RPC benachrichtigen\" so, dass adapter-core 1:1 auf zeroDDS abgebildet wird. Drei Ziele: (1) Bus-seitige Filterung statt JS-Filter — subscribeForeignStates('zigbee.0.*') wird zur ContentFilteredTopic-Subscription, der Bus liefert nur passende Samples (entlastet den heute teuersten Pfad, da B-Logic-Adapter breite Wildcard-Subscriptions fahren und 90% Samples in JS verwerfen). (2) Least-Privilege explizit machen — der Lib-Konstruktor verlangt eine deklarierte Liste der zu lesenden/schreibenden Fremd-Topic-Muster, aus der das signierte Permissions-XML generiert wird; ohne Deklaration kein Grant. (3) Zuverlaessige Berechnung — last-value-Cache (TransientLocal) liefert beim Start sofort den letzten Wert jedes abonnierten States, sodass die Logik nicht auf das naechste Update warten muss (loest das heutige \"leerer State nach Neustart\"-Problem). Adapter-Code (setForeignStateAsync, subscribeForeignStates, sendTo, on('message')) bleibt unveraendert; die Lib implementiert die adapter-core-Methoden gegen zeroDDS.",
+  "abstractions": [
+   {
+    "name": "ReactiveStateView — getForeignState/getState + TransientLocal-Cache",
+    "replaces": "getState/getStateAsync/getForeignState/getForeignStates (readStates 3/Adapter). Heute: synchroner Redis-Roundtrip pro Lesezugriff, nach Neustart leer bis erstes Update.",
+    "ddsMapping": "Jeder State = keyed Topic 'io.<ns>.<id>' mit RawBytes(CBOR{val,ack,ts,from,q}). Reader mit Topic-Key-Lookup; getForeignStates(pattern) = lokale Iteration ueber den TransientLocal-Sample-Store statt Bus-Scan. Kein Netz-Roundtrip im Normalfall, da der letzte Wert lokal im DataReader-Cache liegt.",
+    "qos": "Reliability=Reliable, Durability=TransientLocal, History=KeepLast(1) (last-value-Semantik wie Redis-Key). Lifespan unendlich (States verfallen nicht). Lesen ist lokal, latenzfrei."
+   },
+   {
+    "name": "FilteredTrigger — subscribeForeignStates(pattern, handler)",
+    "replaces": "subscribeStates/subscribeForeignStates (subscribe 2.5/Adapter, Spitzen evcc 23 / hm-rega 17) + die manuelle Pattern-/ack-Filterung im on('stateChange')-Handler jedes Adapters.",
+    "ddsMapping": "ContentFilteredTopic: das Glob-Pattern ('hm-rpc.0.*.LEVEL', ack=true-Filter, Wertschwellen) wird in einen DDS-Filter-Ausdruck uebersetzt und IM BUS ausgewertet. Der Reader bekommt nur passende Samples -> der heute in JS verworfene Sample-Strom (oft >90%) wird gar nicht erst zugestellt. on_data_available -> handler(id, state). Listener-Liveliness signalisiert dem Bus aktive Abos.",
+    "qos": "Reliability=Reliable, History=KeepLast(1), Durability=TransientLocal (beim subscribe sofort initialer last-value pro Match). Optionaler Lifespan auf dem Filtered-Topic fuer 'nur frische Werte'."
+   },
+   {
+    "name": "DerivedWriter — setForeignStateAsync/setStateAsync (Write-back, debounced/batched)",
+    "replaces": "setState/setStateAsync/setForeignStateAsync (writeStates 9.5/Adapter — der Output-Pfad, der bei Regel-Adaptern in Bursts kommt, z.B. heatingcontrol 34 Ziel-States bei jedem Tick).",
+    "ddsMapping": "DataWriter auf das Ziel-Topic 'io.<ns>.<id>', publish RawBytes(CBOR-State) mit from=<eigene-Identitaet>. Write-back auf Fremd-States ist ein Publish auf ein Topic, dessen Schreibrecht im Permissions-XML stehen MUSS. Batch-Writes desselben Ticks werden in einem Publish-Burst mit gemeinsamem Coherent-Set gesendet (atomare Sicht fuer Leser).",
+    "qos": "Reliability=Reliable, Durability=TransientLocal/KeepLast(1) (Wert ueberlebt Neustart des Lesers). Optional Deadline/Lifespan fuer Commands. Built-in Debounce/Coalescing identischer Folge-Writes spart Bus-Last."
+   },
+   {
+    "name": "RpcGateway — sendTo(instance, command, msg) + Promise/Callback",
+    "replaces": "sendTo/sendToHost als Aufrufer (messaging 4.3/Adapter; B-Logic ruft z.B. Telegram/pushover/AI-Dienste). Heute: Redis-Listen-basierter Request/Response ueber die Messagebox des Zieladapters.",
+    "ddsMapping": "DDS-RPC: Request/Reply-Topic-Paar pro Zielinstanz ('io.rpc.<target>.req'/'.rep') mit Correlation-GUID = Redis-Message-callback-id. Promise-Aufloesung beim passenden Reply-Sample. Fire-and-forget (ohne callback) = einfaches Reliable-Publish ohne Reply-Erwartung.",
+    "qos": "Request/Reply Reliable, KeepLast(N) gepuffert, Lifespan/Deadline als RPC-Timeout (Fehler statt haengen). KEIN TransientLocal (Commands sollen nicht nach Neustart wiederholt werden)."
+   },
+   {
+    "name": "CommandInbox — on('message', handler) / Messagebox-Server",
+    "replaces": "Die Messagebox-Empfangsseite (32/56 Adapter, z.B. javascript=36 sendTo-Bezuege, scenes, ai-toolbox). Heute: Adapter pollt eigene Redis-Liste 'system.adapter.<name>.<i>.messagebox'.",
+    "ddsMapping": "DDS-RPC-Service: Lib registriert einen Reply-faehigen Reader auf 'io.rpc.<self>.req', ruft den on('message')-Handler des Adapters auf, publiziert dessen callback-Resultat auf '.rep' mit gleicher Correlation-GUID. Messagebox-Existenz im io-package.json -> Service-Registrierung; sonst kein Inbox-Topic (Angriffsflaeche reduziert).",
+    "qos": "Reliable, History=KeepLast(N) als Eingangspuffer gegen Bursts, Liveliness=Automatic (Aufrufer sieht, ob die Instanz lebt). Lifespan begrenzt Stau alter unverarbeiteter Commands."
+   },
+   {
+    "name": "SecretsProvider — getEncryptedConfig / native-Config-Entschluesselung",
+    "replaces": "getEncryptedConfig + die system.secret-basierte Entschluesselung (6/56 Adapter, cloud-connected, z.B. hm-rega encryption 4, ai-toolbox/evcc Cloud-Keys).",
+    "ddsMapping": "Kein eigener Bus-Verkehr fuer Secrets: Config-Felder kommen aus dem signierten/AES-GCM-verschluesselten Instanz-Objekt-Topic 'io.system.adapter.<self>'. DDS-Security stellt sicher, dass nur die Instanz mit passendem X.509-Cert das Topic lesen darf — system.secret wird ueberfluessig, der Schluessel ist die Bus-Identitaet.",
+    "qos": "Reliability=Reliable, Durability=TransientLocal (Config sofort beim Start verfuegbar), KeepLast(1). Topic-Payload AES-GCM-verschluesselt, Read-Grant nur fuer die eigene Identitaet."
+   }
+  ],
+  "leastPrivilegeDefault": "Default-Deny. Aus dem Lib-Konstruktor + io-package.json generiertes, signiertes Permissions-XML je Instanz. By-default-Grants fuer einen B-Logic-Adapter <name>.<i>: (1) READ+WRITE auf eigenen Namespace 'io.<name>.<i>.*' (eigene Status-/Konfig-States). (2) READ auf das eigene Instanz-Objekt 'io.system.adapter.<name>.<i>' (Config/Secrets, AES-GCM). (3) READ auf 'io.system.config' (Sprache/Einheiten). (4) RPC-Server-Grant auf 'io.rpc.<name>.<i>.{req,rep}' NUR wenn io-package.common.messagebox=true (sonst kein Inbox). KEIN pauschaler Fremd-Zugriff. Der gefaehrliche Teil — Fremd-States — ist explizit deklariert: jedes subscribeForeignStates/getForeignState/setForeignState-Pattern muss im Lib-Konstruktor als foreignReads:['zigbee.0.*','hm-rpc.0.*'] / foreignWrites:['vis.0.*'] stehen; daraus entstehen schmale per-Pattern-READ- bzw. WRITE-Grants. RPC-Aufruf-Grants (sendTo-Ziele wie telegram.0) werden aus rpcTargets:['telegram.0','pushover.0'] abgeleitet. Nicht deklariert = vom Bus geblockt (statt heute: alles erlaubt). Faustregel fuer die 56: ~3 Read-Pattern-, ~9-10 Write- (meist eigener NS), ~2-3 Foreign-Read-Pattern-, ~4 RPC-Target-Grants — statt einem impliziten Voll-Bus-Grant.",
+  "crossCutting": [
+   "cloud-credentials: einheitlicher OAuth-/API-Key-Helfer fuer die 12 cloud-connected Adapter (evcc, ai-toolbox, chromecast-Discovery, cameras), inkl. Token-Refresh; zieht Secrets ausschliesslich ueber SecretsProvider/DDS-Security, kein Klartext-Bus.",
+   "outbound-rpc-resilience: Retry/Backoff/Circuit-Breaker + Timeout (Lifespan/Deadline) fuer sendTo-Aufrufe nach aussen (Notify-Dienste, Cloud-AI) — gemeinsam fuer alle 32 Messagebox-Adapter, da B-Logic typischerweise unzuverlaessige externe Dienste anspricht.",
+   "last-value-bootstrap: beim Adapter-Start aus den TransientLocal-Caches aller abonnierten Topics einen konsistenten Initialzustand herstellen, bevor die erste Regel feuert (verhindert Fehlentscheidungen auf leeren States nach Neustart).",
+   "content-filter-compiler: uebersetzt ioBroker-Glob-Pattern + ack/value-Bedingungen in DDS-Filter-Ausdruecke (zentral, damit FilteredTrigger und die Grant-Generierung dieselbe Pattern-Semantik nutzen).",
+   "grant-manifest-generator: leitet aus Lib-Konstruktor-Deklaration + io-package.json das Permissions-XML ab und reicht es zur Signatur an den Governance-Dienst (E-Manager) weiter — Querschnitt zu Workstream B.",
+   "identity/lifecycle: X.509-Teilnehmer-Identitaet, Liveliness-Heartbeat (alive-State als Presence-QoS) und sauberes Dispose aller Reader/Writer/RPC-Endpoints bei unload()."
+  ],
+  "migration": "Drei Stufen, alle ohne Aenderung am Adapter-Code. Stufe 0 (Transport-Tausch unter adapter-core): @iobroker/adapter-core behaelt seine Signatur; intern werden setState/getState/subscribeStates/sendTo/getEncryptedConfig auf die @iobroker/logic-runtime-Abstraktionen umgeleitet statt auf den Redis-RESP-Client. Ein Compat-Shim mappt ioBroker-IDs <-> Topic-Keys ('hm-rpc.0.X' <-> 'io.hm-rpc.0.X') und State-Objekte <-> CBOR-Payload. Der Adapter sieht weiterhin dieselben Promises/Events. Stufe 1 (Shadow/Bridge): zeroDDS laeuft parallel zur Redis-Instanz; eine Redis<->DDS-Bridge spiegelt beide Richtungen, sodass noch nicht migrierte Adapter (A-Producer etc.) und bereits migrierte B-Logic-Adapter denselben logischen Bus sehen. So koennen die 56 einzeln umgezogen werden. Stufe 2 (Grants schaerfen): zunaechst lief der Adapter mit einem permissiven Auto-Grant, der aus den im Shadow-Betrieb BEOBACHTETEN Fremd-Zugriffen erzeugt wird (Audit-Modus: Lib loggt jeden Fremd-Read/Write/RPC). Aus diesem Audit-Log wird das minimale Permissions-XML generiert und nach Review auf Default-Deny umgestellt — der Adapter merkt davon nichts, solange seine tatsaechlichen Zugriffe gedeckt sind; Verstoesse erscheinen erst als Bus-Reject im Log. Rollback je Adapter durch Zurueckschalten der Bridge-Quelle auf Redis. Die 6 Secret- und 12 Cloud-Adapter migrieren zuletzt, da getEncryptedConfig erst nach Aufbau der DDS-Security-Identitaeten (X.509-Provisionierung) auf den verschluesselten Config-Topic-Pfad umgestellt werden kann."
+ },
+ {
+  "archetype": "D-Interface",
+  "libName": "@iobroker/dds-interface-core (Paket-Alias intern: zdds-edge)",
+  "purpose": "Common-Lib fuer den \"D-Interface\"-Archetyp (82 Adapter): die Adapter, die am RAND des Bus sitzen und zwischen der internen zeroDDS-Domain und externen Transports/UIs uebersetzen (web, ws, socketio, mqtt, simple-api, asterisk, doorio, autodarts) ODER reine statische Asset/WWW-Pakete sind (flot, habpanel, googleauth, alle icons-*). Datenlage bestaetigt zwei Untertypen: (a) onlyWWW=true mit LEEREM busApi (icons/flot/habpanel/googleauth) -> brauchen zur Laufzeit gar keinen Bus; (b) Gateways mit niedrigem, aber WILDCARD-artigem Profil (writeStates 1.8, subscribe 0.3, messaging 1.2) die intern breit lesen/abonnieren und nach aussen re-publishen. Zweck der Lib: (1) das wiederkehrende \"subscribe-many -> serialize -> push-to-external-client\" und \"external-write -> setForeignState\" Muster hinter einer schmalen Edge/Bridge-Fassade buendeln, (2) statische Adapter komplett vom Bus entkoppeln (0 Grants), (3) Least-Privilege erzwingen, weil genau diese Adapter internet-/LAN-exponiert sind und heute trotzdem VOLLEN Bus-Zugriff haben (schlechteste Kombination). Die Lib bildet adapter-core 1:1 ab, sodass die 82 Adapter unveraendert bleiben.",
+  "abstractions": [
+   {
+    "name": "EdgeSession.publish(id, value, ack) / .read(id) — Fassade hinter adapter-core setState/getState/setForeignState",
+    "replaces": "Die per-Adapter durchschnittlich 1.8 setState/setForeignState + 0.5 getState. Bei Gateways stammen Schreibvorgaenge fast immer aus EXTERNEN Eingaben (Browser-Klick, MQTT-PUB, REST-PUT), nicht aus eigener Logik — heute alles ueber denselben adapter-core-Pfad gegen Redis-RESP SET/GET.",
+    "ddsMapping": "Ein Write -> DataWriter.write() auf keyed Topic io.<target>.<id> mit RawBytes-CDR (StatePayload{val,ack,ts,from}). Read -> Lookup des last-value Samples aus der lokalen TransientLocal-Cache des DataReaders statt Redis-GET (kein Round-Trip). Schreiben auf FREMD-Topics (setForeignState) ist der Normalfall hier und wird ueber die explizite Grant-Liste gefiltert.",
+    "qos": "Writer: Reliability=Reliable, Durability=TransientLocal/KeepLast(1) (UI-Refresh nach Reconnect bekommt sofort den letzten Wert), Lifespan/Liveliness aus. Reader-Cache: KeepLast(1) je Instanz. ack=false-Befehle (Kommandos von aussen) als Lifespan=30s, damit verwaiste Commands expiren."
+   },
+   {
+    "name": "EdgeFanout.bridge({filter, onChange}) — gebuendelter Wildcard-Subscribe mit serverseitigem Filter",
+    "replaces": "subscribeStates/subscribeForeignStates (avg 0.3, aber bei web/ws/socketio de-facto Wildcard '*' bzw. pattern-basiert) + die on('stateChange')-Handler (events). Heute: Redis psubscribe ueber den ganzen Keyspace und client-seitiges Re-Filtern pro WebSocket-Client — teuer und ungoverned.",
+    "ddsMapping": "Pro UI-/Protokoll-Subscription ein ContentFilteredTopic auf io.*.* mit dem Pattern als Bus-seitigem Filter (Filterung im Bus, nicht im Adapter). onChange liefert nur tatsaechlich passende Samples. Bridge-Modus delegiert idealerweise direkt an die zeroDDS-WS/MQTT-Bridge, sodass der Adapter-Prozess gar nicht mehr Proxy spielen muss.",
+    "qos": "Reader: Reliability=Reliable, Durability=TransientLocal (neuer Client sieht sofort aktuellen Zustand aller gematchten Topics), History=KeepLast(1). ContentFilteredTopic-Filter wird aus dem Subscribe-Pattern generiert; Default deny wenn kein Grant das Pattern abdeckt."
+   },
+   {
+    "name": "EdgeRpc.call(target, command, msg) / .serve(command, handler) — Request/Reply fuer Messagebox",
+    "replaces": "sendTo/sendToHost (avg messaging 1.2; 13 der 82 Adapter haben Messagebox) und die on('message')-Handler. Bei mqtt ist das mit 11 messaging-Treffern der dominante Pfad. Heute: Redis-Listen als RPC-Emulation ueber den geteilten Bus.",
+    "ddsMapping": "DDS-RPC: .call -> Requester auf Topic rpc.<target>.<command> mit korrelierter Reply; .serve -> Replier. sendToHost -> reservierter Service-Namespace rpc.host.<id>. Korrelations-ID und Timeout in der Lib gekapselt, identische Promise-Semantik wie adapter-core sendTo.",
+    "qos": "Reliability=Reliable, History=KeepLast, Lifespan auf Request=Timeout (Default 20s, konfigurierbar), Liveliness am Replier (UI erkennt toten Backend-Service). Kein TransientLocal (Requests sind fluechtig)."
+   },
+   {
+    "name": "StaticAssetMount — No-Bus-Pfad fuer onlyWWW/Icon/Widget-Adapter",
+    "replaces": "Den (faktisch leeren) Bus-Footprint von flot, habpanel, googleauth und allen icons-* — heute laufen sie trotzdem als vollwertige Bus-Clients und besitzen damit unnoetig vollen Zugriff. Ersetzt das ueberfluessige adapter-core-Attachment dieser Pakete.",
+    "ddsMapping": "KEIN DataReader/Writer. Optional ein einziger read-only Reader auf das eigene Config/Meta-Topic io.<self>.info.* fuer Versions-/Pfadanzeige. Asset-Ausspielung laeuft komplett ueber den Bridge/HTTP-Layer ausserhalb des DDS-Datapfads.",
+    "qos": "n/a (datenpfadlos). Falls Self-Reader: Durability=TransientLocal KeepLast(1), read-only. Liefert per-Default exakt 0 Daten-Grants."
+   },
+   {
+    "name": "EdgeObjects.ensure(id, objDef) / .resolve(id) — gecachter Objekt-Zugriff",
+    "replaces": "setObject/setObjectNotExists/extendObject (avg 0.2) und getObject/getObjectView (avg 0.1). Sehr selten in diesem Archetyp; meist nur einmalige Anlage der eigenen Connection/Info-States beim Start.",
+    "ddsMapping": "Objekt-Metadaten als eigenes keyed Topic meta.<ns>.<id> (RawBytes-CDR der ObjectDef). getObjectView-Aufrufe (Listen) -> ContentFilteredTopic-Query gegen meta.<ns>.*. ensure() ist idempotent (write-if-absent via TransientLocal-Cache-Check).",
+    "qos": "Durability=TransientLocal (Objekte ueberleben Restart), Reliability=Reliable, History=KeepLast(1). Backing durch Durability-Service (SQLite) fuer Persistenz ueber Bus-Neustart."
+   },
+   {
+    "name": "EncryptedConfig.get(field) — Pass-through fuer getEncryptedConfig",
+    "replaces": "getEncryptedConfig (in diesem Archetyp 0 Nutzer laut Daten — secrets=0). Bewusst als Stub/Pass-through enthalten, damit ein kuenftiger D-Interface-Adapter mit Secret (z.B. cloud-connected Gateway) NICHT auf den geteilten Master-Secret-Mechanismus zurueckfaellt.",
+    "ddsMapping": "Liest Secrets aus governtem Topic secrets.<self>.<field>, AES-GCM-verschluesselt, Zugriff bus-erzwungen ueber das signierte Permissions-XML (X.509). Entschluesselung lokal nach Bus-Authz.",
+    "qos": "Durability=TransientLocal KeepLast(1), Reliability=Reliable, read-only, eng auf secrets.<self>.* gegrantet. Default in diesem Archetyp: Grant ausgeschaltet (keine Secrets), nur bei cloud-connected explizit aktiviert."
+   }
+  ],
+  "leastPrivilegeDefault": "Default-Permissions-XML (X.509-signiert, bus-erzwungen) pro D-Interface-Instanz, dreistufig nach Untertyp:\n\nSTUFE 0 — Statisch (flot, habpanel, googleauth, alle icons-*, onlyWWW=true, busApi leer): KEINE Daten-Grants. Hoechstens read-only auf das eigene io.<self>.info.* (Self-Reader). Subscribe: keiner. RPC: keiner. Das ist der grosse Hebel — heute haben diese internet-nahen Asset-Adapter vollen Bus-Zugriff, kuenftig null.\n\nSTUFE 1 — Gateway lesend (web, ws, socketio, flot-Datenquelle): Subscribe (DataReader) auf io.*.* via ContentFilteredTopic, aber DEFAULT scope = read-only und auf die in der Instanz-Config tatsaechlich freigegebenen Namespaces beschnitten (nicht echtes '*'). Write nur auf io.<self>.*. Eigentum (Writer) nur io.<self>.*.\n\nSTUFE 2 — Gateway schreibend / Protokoll-Ingress (mqtt, simple-api, asterisk, autodarts, doorio): zusaetzlich zu Stufe 1 ein EXPLIZITER, allowlist-basierter Write-Grant auf Fremd-Topics — NICHT pauschal io.*.*, sondern die in der Adapter-Config gemappten Ziel-States (z.B. mqtt-topic->state-Mapping erzeugt genau die Grants). RPC serve auf rpc.<self>.* (13 msgbox-Adapter), RPC call nur auf explizit benoetigte Ziele.\n\nQuerschnittlich fuer ALLE: Owner-Grant auf io.<self>.* (Schreiben+Anlegen), read-only Self auf meta.<self>.* und secrets.<self>.* (letzteres per-Default DEAKTIVIERT, da secrets=0 im Archetyp). Verweigert per Default: jeglicher Write ausserhalb io.<self>.* und der konfigurierten Mapping-Allowlist, jeglicher RPC-serve ausserhalb rpc.<self>.*, sendToHost (nur E-Manager). Prinzip: ein internet-exponierter Adapter darf den internen Bus LESEN (gefiltert) aber nur sein eigenes Eigentum + explizit gemappte Ziele SCHREIBEN.",
+  "crossCutting": [
+   "edge-bridge-binder: erkennt, ob die Instanz an eine native zeroDDS-Bridge (WS/MQTT/CoAP/gRPC) delegieren kann, statt den Fan-out im Node-Prozess zu machen — verschiebt web/ws/socketio/mqtt-Proxying in den Rust-Bus (Performance + Least-Privilege, weil der Adapterprozess dann nur noch konfiguriert statt durchleitet).",
+   "content-filter-compiler: uebersetzt ioBroker-State-Patterns (foo.*, *.0.temp) deterministisch in ContentFilteredTopic-Ausdruecke; gemeinsam von EdgeFanout und EdgeObjects genutzt; validiert das Pattern gegen die Grant-Liste (deny wenn nicht abgedeckt).",
+   "cloud-credentials: gemeinsamer Helfer fuer die 17 cloud-connected D-Interface-Adapter — bindet EncryptedConfig + AES-GCM-Secrets-Topic + Liveliness-Presence der Cloud-Verbindung (Topic io.<self>.info.connection) an einer Stelle.",
+   "presence-and-connection: standardisiert das info.connection-State-Muster ueber DDS-Liveliness statt manuellem setState — UI/andere Adapter sehen Gateway-Tod sofort.",
+   "rpc-correlation: gemeinsame Request/Reply-Korrelation + Timeout/Retry fuer EdgeRpc und cloud-credentials (Token-Refresh-Calls).",
+   "grant-manifest-generator: liest io-package.json + Instanz-Config (z.B. mqtt Topic-Mappings, web Tab-Konfig) und generiert daraus das minimale Permissions-XML beim Adapter-Install/Upgrade — macht Least-Privilege automatisch statt manuell.",
+   "raw-codec: einheitliche RawBytes-CDR (De)Serialisierung der StatePayload/ObjectDef, geteilt mit den anderen Archetyp-Libs zur Bus-Interop."
+  ],
+  "migration": "Drop-in-Ersatz UNTER adapter-core, Adapter-Code bleibt unveraendert (alle 82 Pakete, inkl. web/ws/mqtt/simple-api):\n\n1. Shim-Schicht: @iobroker/adapter-core behaelt seine exakte Signatur (setState/getState/setForeignState/subscribeStates/sendTo/getObject(View)/setObject/getEncryptedConfig + on('stateChange'/'message')). Intern werden diese Aufrufe auf die Lib-Abstraktionen gemappt: setState/setForeignState -> EdgeSession.publish, getState -> EdgeSession.read (last-value-Cache), subscribeStates+on('stateChange') -> EdgeFanout.bridge, sendTo+on('message') -> EdgeRpc, setObject/getObjectView -> EdgeObjects, getEncryptedConfig -> EncryptedConfig. Der Redis-RESP-Treiber wird durch den zeroDDS-Datapfad ersetzt; keine API-Signatur aendert sich.\n\n2. Pattern->Filter zur Laufzeit: die heute client-seitige psubscribe-Filterung wird vom content-filter-compiler transparent in ContentFilteredTopics uebersetzt; der Adapter ruft weiter subscribeStates(pattern) auf.\n\n3. Grant-Bootstrap ohne Code: grant-manifest-generator erzeugt beim Install aus io-package.json (onlyWWW, messagebox, connectionType) + Instanz-Config das Permissions-XML. onlyWWW-Adapter bekommen automatisch Stufe-0 (0 Grants); Gateways Stufe-1/2 mit Mapping-Allowlist. Migration ist additiv: laeuft ein Adapter ungemappt, startet er im 'observe'-Modus (Grants protokolliert statt erzwungen), dann Umschalten auf enforce — keine Adapter-Aenderung noetig.\n\n4. Bridge-Offload optional und spaeter: web/ws/socketio/mqtt koennen zunaechst weiter im Node-Prozess proxien (Shim genuegt); in einer zweiten, ebenfalls code-freien Stufe bindet der edge-bridge-binder sie an die native zeroDDS-Bridge.\n\n5. Kompatibilitaet: last-value/TransientLocal repliziert das Redis-GET-nach-SET-Verhalten, sodass UI-Refresh- und Reconnect-Semantik identisch bleibt. Durability-Service (SQLite) sichert Objekte ueber Bus-Neustart, wie heute Redis-Persistenz.\""
+ },
+ {
+  "archetype": "C-Persister",
+  "libName": "@iobroker/adapter-core-persister (Submodul: adapter-core-zerodds/persister) — Laufzeit-Helfer-Schicht UNTER @iobroker/adapter-core, kein neues Adapter-API",
+  "purpose": "Bündelt das Bus-Verhalten der 7 Storage/Historian-Adapter (google-spreadsheet, history, influxdb, otlp, paperless-ngx, sql, tidy). Profil aus den Daten: sehr hohes Messaging (avg 22; influxdb 67, sql 50, history 31), hohes Subscribe (avg 3) auf FREMDE Wildcards (sie saugen beliebige io.*-States zum Persistieren ab), busseitig schreibleicht (avg writeStates 2.7 = nur eigene Status/Info-States), aber schreibschwer zu externen Senken (SQLite/Influx/SQL/Sheets/OTLP/Paperless). Der Kern ist: (1) Fan-in-Ingest fremder States mit per-State-Custom-Config, (2) getHistory/Query als Request-Reply, (3) zuverlässiges Abfließen an die externe Senke mit Backpressure. Die Lib mappt genau diese drei Achsen auf zeroDDS-Primitive (ContentFilteredTopic, Durability-Service paginierte Query, DDS-RPC, Reliable+Lifespan) und ersetzt das, was die Adapter heute mit subscribeForeignStates + großem messagebox-Handler + eigenem Ring/SQL nachbauen.",
+  "abstractions": [
+   {
+    "name": "IngestSubscription — bindForeignStates(filter, onSample): liest fremde States nach Wildcard/Filter ein, mit per-State custom-Config (Enable-Flag, debounce, changesOnly, aggregation)",
+    "replaces": "subscribeForeignStates('*')/subscribeForeignPattern + manueller Enable-Filter über common.custom[adapterId] (history/influxdb/sql lesen heute objectsRead, um zu wissen WAS sie historisieren sollen). Ersetzt den großen on('stateChange')-Switch.",
+    "ddsMapping": "ContentFilteredTopic auf dem io.<ns>.*-State-Topic: der Filter (custom-enable je State, optional changesOnly/Schwellwert) läuft IM Bus, der Adapter bekommt nur relevante Samples (RawBytes value+ts+ack). Wildcard-Reader = ein DataReader pro Filterausdruck statt N Subscriptions.",
+    "qos": "Reliability=BestEffort für hochfrequente Sensorwerte (Persister darf einzelne Samples bei Sturm droppen, History-Service ist die Wahrheit) ODER Reliable+KeepLast(N) wenn lückenlos gefordert; Durability=Volatile (Persister will Live-Strom, nicht den Late-Join-Snapshot); Lifespan=aus."
+   },
+   {
+    "name": "HistorySink — append(id, sample) / appendBatch(samples): schreibt Zeitreihen-Samples in den Durability-Service statt in adaptereigenen Ring/DB",
+    "replaces": "die DREI konkurrierenden Eigenimplementierungen (history=In-Memory+JSON-Dateien, sql=SQL-Tabellen, influxdb=Influx-Write) — vgl. crates/.../history.rs Doku 'auf drei konkurrierende Adapter verteilt'. Ersetzt eigenes Ring-/Retention-/Dedup-Management.",
+    "ddsMapping": "Publish auf keyed History-Topic io.<ns>.history.<stateId> mit RawBytes(ts+value); der zeroDDS Durability-Service (Tiered Memory→SQLite→DuckDB/Parquet) übernimmt Hot-Ring + Cold-Tiering. appendBatch = ein Write-Burst, der Bus koalesziert per keyed instance.",
+    "qos": "Durability=TransientLocal mit Durability-Service als persistenter Reader; History=KeepLast(hotN) je keyed instance; Reliability=Reliable (kein Sample-Verlust auf dem Persistenzpfad); Lifespan=Retention-TTL (mappt auf ioBroker retention/maxLength)."
+   },
+   {
+    "name": "QueryResponder — onQuery(handler) / serveGetHistory(): bedient getHistory(id,{start,end,count,aggregate}) als Request-Reply",
+    "replaces": "den dominanten messagebox-Anteil (avg 22): on('message', msg.command==='getHistory'|'query'|'storeState'|'getEnabledDPs') + manuelles sendTo-Reply. 5 der 7 haben messagebox; history/sql/influxdb sind fast nur das.",
+    "ddsMapping": "DDS-RPC-Service 'History' (Request: id+range+limit+aggregate, Reply: paginierter Sample-Stream), spiegelbildlich zur paginierten Range-Query des Durability-Service (history.rs query(): Range+Limit, neueste behalten). sendTo→RPC-Call, callback→RPC-Reply; mehrere Anfrager teilen sich denselben Service-Endpoint.",
+    "qos": "Reliability=Reliable; Durability=Volatile (Replies sind transient); Deadline/Lifespan auf Reply-Topic = Request-Timeout (verwaiste Replies verfallen); Liveliness=Automatic, damit Anfrager toten Historian-Service erkennen."
+   },
+   {
+    "name": "ExternalEgress — drain(record): puffert+liefert an die externe Senke (Influx/SQL/Sheets/Paperless/OTLP) mit Backpressure & Retry",
+    "replaces": "adaptereigene Schreib-Queues, Reconnect-Loops und 'connection'-State-Logik gegen die externe DB/API. Vereinheitlicht das Muster, das jeder Persister neu baut.",
+    "ddsMapping": "Interner bounded Channel zwischen IngestSubscription/HistorySink und dem Senken-Treiber; bei voller Senke wird auf den Reader-Reliability/KeepLast-Backpressure zurückgespielt statt unbounded RAM-Wachstum. connection-State→eigenes io.<ns>.info.connection-Topic mit Liveliness.",
+    "qos": "Egress-State io.<ns>.info.connection: Durability=TransientLocal+KeepLast(1) (Late-Joiner/Admin sieht sofort den Verbindungsstatus), Liveliness=ManualByTopic (assert bei jedem erfolgreichen Senken-Write), Lifespan=aus."
+   },
+   {
+    "name": "StatusStates — setInfo(key,val): schreibt die wenigen eigenen Status/Info-States (avg writeStates 2.7)",
+    "replaces": "setState('info.connection'|'info.storedCount'|...) — die einzigen EIGENEN Bus-Writes des Archetyps.",
+    "ddsMapping": "Publish auf io.<ns>.* (eigener Namespace, von Grant abgedeckt) als keyed RawBytes-State.",
+    "qos": "Durability=TransientLocal+KeepLast(1); Reliability=Reliable; Lifespan=aus (Status soll bleiben)."
+   },
+   {
+    "name": "SecretVault — getSecret(field): liefert entschlüsselte Secrets (nur google-spreadsheet: 1 cloud, 1 encrypted)",
+    "replaces": "getEncryptedConfig()/adapter.decrypt() mit geteiltem Master-Secret aus system.config.",
+    "ddsMapping": "Lesen eines per-Adapter governten Secret-Topics system.secrets.<ns>.* über DDS-Security (AES-GCM, signiertes Permissions-XML), busseitig erzwungen — kein geteiltes Master-Secret mehr.",
+    "qos": "Durability=TransientLocal+KeepLast(1); Reliability=Reliable; Security: nur eigener Subject-Grant READ auf system.secrets.<ns>.*."
+   }
+  ],
+  "leastPrivilegeDefault": "Signiertes Permissions-XML pro Adapter, busseitig erzwungen (kein Ehrensystem mehr). Default-Grants für C-Persister: (1) READ+WRITE auf eigenem Namespace io.<ns>.* (Status/Info-States, History-Topics io.<ns>.history.*). (2) READ-Grant auf FREMDE State-Topics — das ist die archetyp-spezifische Besonderheit: Persister brauchen breiten Lese-Zugriff, aber NICHT WRITE. Default = READ auf io.*-State-Topics (alle User-States), gescoped per ContentFilteredTopic; opt-in-engerer Scope über io-package (z.B. nur die in common.custom enablten Pfade) ist empfohlen. KEIN WRITE auf fremde Namespaces, KEIN objectsWrite außerhalb io.<ns>.*. (3) RPC-PROVIDE auf Service 'History/<ns>' (Antworten auf getHistory), RPC-CALL nur auf eigene Services. (4) Für den 1 cloud/encrypted-Adapter zusätzlich READ auf system.secrets.<ns>.*. Damit kollabiert 'voller Bus-Zugriff' auf: eigener Namespace RW + globaler State-READ (gefiltert) + History-RPC-PROVIDE.",
+  "crossCutting": [
+   "custom-config-resolver: liest common.custom[adapterId] je State (enable, retention/maxLength, changesOnly, debounce, aggregate) und übersetzt das in den ContentFilteredTopic-Ausdruck + HistorySink-Retention — ersetzt das objectsRead/getObjectView-Muster (avg objectsRead 0.9)",
+   "durability-tier-policy: zentrale Mapping-Tabelle ioBroker-retention/maxLength → zeroDDS History-KeepLast(N) + Lifespan-TTL + Cold-Tier (SQLite/DuckDB/Parquet)",
+   "backpressure-channel: bounded Queue + Drop/Block-Policy zwischen Bus-Ingest und externer Senke, geteilt von ExternalEgress",
+   "rpc-pagination-helper: einheitliches Pagern großer getHistory-Ergebnisse (Range+Limit, neueste behalten — wie history.rs query()), damit kein Reply-Topic überläuft",
+   "connection-liveliness: Standard io.<ns>.info.connection mit Liveliness-Assert pro erfolgreichem Senken-Write, geteilt von ExternalEgress/StatusStates",
+   "cloud-credentials: nur für den cloud/encrypted-Adapter — SecretVault + OAuth/Token-Refresh gegen das governte Secret-Topic"
+  ],
+  "migration": "Drop-in unter @iobroker/adapter-core, Adapter-Code bleibt unverändert. Schritt 1: adapter-core's Redis-RESP-Client wird durch den zeroDDS-RESP-Shim (crates/resp-dds-server) ersetzt — subscribeForeignStates/setState laufen über keyed Topics statt Redis-Keys, transparent. Schritt 2: Der Persister-Hotpath wird gemappt OHNE API-Bruch: subscribeForeignStates('*') → IngestSubscription mit ContentFilteredTopic (Adapter sieht weiterhin on('stateChange')-Events, nur der Filter läuft jetzt im Bus); on('message',getHistory) → QueryResponder registriert denselben Command-Handler hinter DDS-RPC, callback-Signatur identisch; setState(info.*) → StatusStates. Schritt 3: Die externe Persistenz (eigener Ring/SQL/Influx-Write) bleibt zunächst im Adapter und wird optional schrittweise auf HistorySink+Durability-Service umgezogen — bis dahin schreibt der Adapter weiter direkt in seine Senke, die Lib stellt nur Bus-Ingest+RPC bereit. Schritt 4: Permissions-XML aus io-package-Deklaration generieren; im Migrationsfenster Grant = WARN-only (Audit), danach enforce. Kein Code-Change im Adapter nötig; das Verhalten (Events, Messages, States) ist verhaltensgleich, nur Transport+ACL wechseln."
+ }
+]

@@ -1,0 +1,4 @@
+{
+  "_comment": "Konkrete Prod-Hosts/IPs der produktiven ioBroker hier eintragen, damit Tests sie nie ansprechen. Werden als Literal-Regex über Test/Docker-Configs gematcht.",
+  "prodHosts": []
+}

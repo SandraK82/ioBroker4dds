@@ -1,0 +1,166 @@
+[
+ {
+  "archetype": "A-Producer",
+  "count": 557,
+  "secrets": 32,
+  "cloud": 199,
+  "msgbox": 211,
+  "avg": {
+   "writeStates": 17.9,
+   "readStates": 2.9,
+   "subscribe": 1.5,
+   "objectsWrite": 3.8,
+   "objectsRead": 0.5,
+   "messaging": 2.7
+  },
+  "examples": [
+   "accuweather",
+   "adb",
+   "adguard",
+   "ai-assistant",
+   "aio",
+   "air-q",
+   "airconwithme",
+   "airquality",
+   "airzone",
+   "alarm",
+   "alexa2",
+   "alpha-ess",
+   "alpha2",
+   "amazon-dash",
+   "amtronwallbox",
+   "anelhut",
+   "ankersolix2",
+   "apcups"
+  ]
+ },
+ {
+  "archetype": "E-Manager",
+  "count": 31,
+  "secrets": 6,
+  "cloud": 5,
+  "msgbox": 13,
+  "avg": {
+   "writeStates": 12.8,
+   "readStates": 2,
+   "subscribe": 0.8,
+   "objectsWrite": 0.9,
+   "objectsRead": 0.6,
+   "messaging": 5.4
+  },
+  "examples": [
+   "acme",
+   "admin",
+   "alias-manager",
+   "apg-info",
+   "backitup",
+   "cloud",
+   "cloudflare",
+   "devices",
+   "discovery",
+   "epson_ecotank_et_2750",
+   "epson_stylus_px830",
+   "fb-checkpresence",
+   "fritzbox",
+   "hassemu",
+   "js-controller",
+   "mempool-space",
+   "moma",
+   "nsclient"
+  ]
+ },
+ {
+  "archetype": "B-Logic",
+  "count": 56,
+  "secrets": 6,
+  "cloud": 12,
+  "msgbox": 32,
+  "avg": {
+   "writeStates": 9.5,
+   "readStates": 3,
+   "subscribe": 2.5,
+   "objectsWrite": 0.3,
+   "objectsRead": 0.2,
+   "messaging": 4.3
+  },
+  "examples": [
+   "ai-toolbox",
+   "al-ko",
+   "alexa-shoppinglist",
+   "alexa-timer-vis",
+   "blebox",
+   "cameras",
+   "chromecast",
+   "consumption",
+   "device-reminder",
+   "device-watcher",
+   "emporia",
+   "evcc",
+   "followthesun",
+   "fuelpricemonitor",
+   "gsmsms",
+   "heatingcontrol",
+   "hid-community",
+   "hm-rega"
+  ]
+ },
+ {
+  "archetype": "D-Interface",
+  "count": 82,
+  "secrets": 0,
+  "cloud": 17,
+  "msgbox": 13,
+  "avg": {
+   "writeStates": 1.8,
+   "readStates": 0.5,
+   "subscribe": 0.3,
+   "objectsWrite": 0.2,
+   "objectsRead": 0.1,
+   "messaging": 1.2
+  },
+  "examples": [
+   "asterisk",
+   "autodarts",
+   "bascloud",
+   "doorio",
+   "flot",
+   "googleauth",
+   "habpanel",
+   "icons-addictive-flavour-png",
+   "icons-eclipse-smarthome-classic",
+   "icons-fatcow-hosting",
+   "icons-freepic",
+   "icons-icons8",
+   "icons-material-png",
+   "icons-material-svg",
+   "icons-mfd-png",
+   "icons-mfd-svg",
+   "icons-open-icon-library-png",
+   "icons-smarthome"
+  ]
+ },
+ {
+  "archetype": "C-Persister",
+  "count": 7,
+  "secrets": 1,
+  "cloud": 1,
+  "msgbox": 5,
+  "avg": {
+   "writeStates": 2.7,
+   "readStates": 2.4,
+   "subscribe": 3,
+   "objectsWrite": 0.7,
+   "objectsRead": 0.9,
+   "messaging": 22
+  },
+  "examples": [
+   "google-spreadsheet",
+   "history",
+   "influxdb",
+   "otlp",
+   "paperless-ngx",
+   "sql",
+   "tidy"
+  ]
+ }
+]

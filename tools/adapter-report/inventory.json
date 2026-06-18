@@ -1,0 +1,4400 @@
+[
+ {
+  "name": "accuweather",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.accuweather/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.accuweather"
+ },
+ {
+  "name": "acme",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.acme/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.acme"
+ },
+ {
+  "name": "adb",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/om2804/ioBroker.adb/master/io-package.json",
+  "repo": "https://github.com/om2804/ioBroker.adb"
+ },
+ {
+  "name": "adguard",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.adguard/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.adguard"
+ },
+ {
+  "name": "admin",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.admin/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.admin"
+ },
+ {
+  "name": "ai-assistant",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/ToGe3688/ioBroker.ai-assistant/main/io-package.json",
+  "repo": "https://github.com/ToGe3688/ioBroker.ai-assistant"
+ },
+ {
+  "name": "ai-toolbox",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ToGe3688/ioBroker.ai-toolbox/main/io-package.json",
+  "repo": "https://github.com/ToGe3688/ioBroker.ai-toolbox"
+ },
+ {
+  "name": "aio",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.aio/master/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.aio"
+ },
+ {
+  "name": "air-q",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/CorantGmbH/ioBroker.air-q/main/io-package.json",
+  "repo": "https://github.com/CorantGmbH/ioBroker.air-q"
+ },
+ {
+  "name": "airconwithme",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/weggetor/ioBroker.airconwithme/main/io-package.json",
+  "repo": "https://github.com/weggetor/ioBroker.airconwithme"
+ },
+ {
+  "name": "airquality",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/raschy/ioBroker.airquality/main/io-package.json",
+  "repo": "https://github.com/raschy/ioBroker.airquality"
+ },
+ {
+  "name": "airzone",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/SilentPhoenix11/ioBroker.airzone/master/io-package.json",
+  "repo": "https://github.com/SilentPhoenix11/ioBroker.airzone"
+ },
+ {
+  "name": "al-ko",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/zechnerhubert/ioBroker.al-ko/master/io-package.json",
+  "repo": "https://github.com/zechnerhubert/ioBroker.al-ko"
+ },
+ {
+  "name": "alarm",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/misanorot/ioBroker.alarm/master/io-package.json",
+  "repo": "https://github.com/misanorot/ioBroker.alarm"
+ },
+ {
+  "name": "alexa-shoppinglist",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/MiRo1310/ioBroker.alexa-shoppinglist/main/io-package.json",
+  "repo": "https://github.com/MiRo1310/ioBroker.alexa-shoppinglist"
+ },
+ {
+  "name": "alexa-timer-vis",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/MiRo1310/ioBroker.alexa-timer-vis/main/io-package.json",
+  "repo": "https://github.com/MiRo1310/ioBroker.alexa-timer-vis"
+ },
+ {
+  "name": "alexa2",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.alexa2/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.alexa2"
+ },
+ {
+  "name": "alias-manager",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.alias-manager/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.alias-manager"
+ },
+ {
+  "name": "alpha-ess",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Gaspode69/ioBroker.alpha-ess/main/io-package.json",
+  "repo": "https://github.com/Gaspode69/ioBroker.alpha-ess"
+ },
+ {
+  "name": "alpha2",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Eisbaeeer/ioBroker.alpha2/master/io-package.json",
+  "repo": "https://github.com/Eisbaeeer/ioBroker.alpha2"
+ },
+ {
+  "name": "amazon-dash",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/PArns/ioBroker.amazon-dash/master/io-package.json",
+  "repo": "https://github.com/PArns/ioBroker.amazon-dash"
+ },
+ {
+  "name": "amtronwallbox",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.amtronwallbox/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.amtronwallbox"
+ },
+ {
+  "name": "anelhut",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/dan1-de/ioBroker.anelhut/main/io-package.json",
+  "repo": "https://github.com/dan1-de/ioBroker.anelhut"
+ },
+ {
+  "name": "ankersolix2",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ronny130286/ioBroker.ankersolix2/main/io-package.json",
+  "repo": "https://github.com/ronny130286/ioBroker.ankersolix2"
+ },
+ {
+  "name": "apcups",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/XHunter74/ioBroker.apcups/master/io-package.json",
+  "repo": "https://github.com/XHunter74/ioBroker.apcups"
+ },
+ {
+  "name": "apg-info",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/HGlab01/ioBroker.apg-info/main/io-package.json",
+  "repo": "https://github.com/HGlab01/ioBroker.apg-info"
+ },
+ {
+  "name": "apsystems-ez1",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/zhihaining/ioBroker.apsystems-ez1/master/io-package.json",
+  "repo": "https://github.com/zhihaining/ioBroker.apsystems-ez1"
+ },
+ {
+  "name": "artnet",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.artnet/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.artnet"
+ },
+ {
+  "name": "artnet-recorder",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/Bannsaenger/ioBroker.artnet-recorder/master/io-package.json",
+  "repo": "https://github.com/Bannsaenger/ioBroker.artnet-recorder"
+ },
+ {
+  "name": "asterisk",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/schmupu/ioBroker.asterisk/master/io-package.json",
+  "repo": "https://github.com/schmupu/ioBroker.asterisk"
+ },
+ {
+  "name": "asuswrt",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/mcdhrts/ioBroker.asuswrt/master/io-package.json",
+  "repo": "https://github.com/mcdhrts/ioBroker.asuswrt"
+ },
+ {
+  "name": "atlas-scientific-ezo-i2c",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Buzze11/ioBroker.atlas-scientific-ezo-i2c/master/io-package.json",
+  "repo": "https://github.com/Buzze11/ioBroker.atlas-scientific-ezo-i2c"
+ },
+ {
+  "name": "aurora-nowcast",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/chrmenne/ioBroker.aurora-nowcast/main/io-package.json",
+  "repo": "https://github.com/chrmenne/ioBroker.aurora-nowcast"
+ },
+ {
+  "name": "autodarts",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.autodarts/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.autodarts"
+ },
+ {
+  "name": "awattar",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/sirjojo69/ioBroker.awattar/master/io-package.json",
+  "repo": "https://github.com/sirjojo69/ioBroker.awattar"
+ },
+ {
+  "name": "awtrix-light",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.awtrix-light/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.awtrix-light"
+ },
+ {
+  "name": "b-control-em",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.b-control-em/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.b-control-em"
+ },
+ {
+  "name": "backitup",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.backitup/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.backitup"
+ },
+ {
+  "name": "bambulab",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.bambulab/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.bambulab"
+ },
+ {
+  "name": "bascloud",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/bascloud/ioBroker.bascloud/main/io-package.json",
+  "repo": "https://github.com/bascloud/ioBroker.bascloud"
+ },
+ {
+  "name": "batrium-bms",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/bembelstemmer/ioBroker.batrium-bms/main/io-package.json",
+  "repo": "https://github.com/bembelstemmer/ioBroker.batrium-bms"
+ },
+ {
+  "name": "bayernluft",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.bayernluft/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.bayernluft"
+ },
+ {
+  "name": "beckhoff",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.beckhoff/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.beckhoff"
+ },
+ {
+  "name": "benchmark",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.benchmark/main/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.benchmark"
+ },
+ {
+  "name": "benq",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.benq/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.benq"
+ },
+ {
+  "name": "bestway",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.bestway/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.bestway"
+ },
+ {
+  "name": "beszel",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.beszel/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.beszel"
+ },
+ {
+  "name": "bidirectional-counter",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.bidirectional-counter/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.bidirectional-counter"
+ },
+ {
+  "name": "birthdays",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.birthdays/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.birthdays"
+ },
+ {
+  "name": "ble",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/AlCalzone/ioBroker.ble/master/io-package.json",
+  "repo": "https://github.com/AlCalzone/ioBroker.ble"
+ },
+ {
+  "name": "blebox",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ka-vaNu/ioBroker.blebox/master/io-package.json",
+  "repo": "https://github.com/ka-vaNu/ioBroker.blebox"
+ },
+ {
+  "name": "bluelink",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.bluelink/master/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.bluelink"
+ },
+ {
+  "name": "bluesound",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/Uwe1958/ioBroker.bluesound/main/io-package.json",
+  "repo": "https://github.com/Uwe1958/ioBroker.bluesound"
+ },
+ {
+  "name": "bmw",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.bmw/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.bmw"
+ },
+ {
+  "name": "bosch-ebike",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.bosch-ebike/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.bosch-ebike"
+ },
+ {
+  "name": "boschindego",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.boschindego/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.boschindego"
+ },
+ {
+  "name": "bosesoundtouch",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.bosesoundtouch/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.bosesoundtouch"
+ },
+ {
+  "name": "botslab360",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.botslab360/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.botslab360"
+ },
+ {
+  "name": "botvac",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.botvac/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.botvac"
+ },
+ {
+  "name": "brightsky",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.brightsky/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.brightsky"
+ },
+ {
+  "name": "bring",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.bring/master/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.bring"
+ },
+ {
+  "name": "broadlink2",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.broadlink2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.broadlink2"
+ },
+ {
+  "name": "brunner-eas3",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/JR-Home/ioBroker.brunner-eas3/main/io-package.json",
+  "repo": "https://github.com/JR-Home/ioBroker.brunner-eas3"
+ },
+ {
+  "name": "bsblan",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/hacki11/ioBroker.bsblan/master/io-package.json",
+  "repo": "https://github.com/hacki11/ioBroker.bsblan"
+ },
+ {
+  "name": "bshb",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/holomekc/ioBroker.bshb/master/io-package.json",
+  "repo": "https://github.com/holomekc/ioBroker.bshb"
+ },
+ {
+  "name": "bwt",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.bwt/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.bwt"
+ },
+ {
+  "name": "bydbatt",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.bydbatt/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.bydbatt"
+ },
+ {
+  "name": "bydhvs",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/christianh17/ioBroker.bydhvs/master/io-package.json",
+  "repo": "https://github.com/christianh17/ioBroker.bydhvs"
+ },
+ {
+  "name": "calendar",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/maxblome/ioBroker.calendar/master/io-package.json",
+  "repo": "https://github.com/maxblome/ioBroker.calendar"
+ },
+ {
+  "name": "cameras",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.cameras/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.cameras"
+ },
+ {
+  "name": "canbus",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/crycode-de/ioBroker.canbus/master/io-package.json",
+  "repo": "https://github.com/crycode-de/ioBroker.canbus"
+ },
+ {
+  "name": "cec2",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.cec2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.cec2"
+ },
+ {
+  "name": "chargemaster",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/hombach/ioBroker.chargemaster/master/io-package.json",
+  "repo": "https://github.com/hombach/ioBroker.chargemaster"
+ },
+ {
+  "name": "chromecast",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.chromecast/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.chromecast"
+ },
+ {
+  "name": "cloud",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.cloud/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.cloud"
+ },
+ {
+  "name": "cloudflare",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/Marco15453/ioBroker.cloudflare/main/io-package.json",
+  "repo": "https://github.com/Marco15453/ioBroker.cloudflare"
+ },
+ {
+  "name": "cloudless-homeconnect",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/eifel-tech/ioBroker.cloudless-homeconnect/master/io-package.json",
+  "repo": "https://github.com/eifel-tech/ioBroker.cloudless-homeconnect"
+ },
+ {
+  "name": "cmicoe",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/FreDeko06/ioBroker.cmicoe/main/io-package.json",
+  "repo": "https://github.com/FreDeko06/ioBroker.cmicoe"
+ },
+ {
+  "name": "comfoair",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.comfoair/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.comfoair"
+ },
+ {
+  "name": "comfoairq",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.comfoairq/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.comfoairq"
+ },
+ {
+  "name": "consumption",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.consumption/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.consumption"
+ },
+ {
+  "name": "contact",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/maxblome/ioBroker.contact/master/io-package.json",
+  "repo": "https://github.com/maxblome/ioBroker.contact"
+ },
+ {
+  "name": "contactid",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/schmupu/ioBroker.contactid/master/io-package.json",
+  "repo": "https://github.com/schmupu/ioBroker.contactid"
+ },
+ {
+  "name": "controme",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/MadErstam/ioBroker.controme/main/io-package.json",
+  "repo": "https://github.com/MadErstam/ioBroker.controme"
+ },
+ {
+  "name": "coronavirus-statistics",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.coronavirus-statistics/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.coronavirus-statistics"
+ },
+ {
+  "name": "corrently",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.corrently/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.corrently"
+ },
+ {
+  "name": "countdown",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.countdown/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.countdown"
+ },
+ {
+  "name": "cul",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.cul/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.cul"
+ },
+ {
+  "name": "daikin",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.daikin/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.daikin"
+ },
+ {
+  "name": "daikin-cloud",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.daikin-cloud/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.daikin-cloud"
+ },
+ {
+  "name": "danfoss-ally",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Stefan8485/ioBroker.danfoss-ally/main/io-package.json",
+  "repo": "https://github.com/Stefan8485/ioBroker.danfoss-ally"
+ },
+ {
+  "name": "daswetter",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.daswetter/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.daswetter"
+ },
+ {
+  "name": "deconz",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.deconz/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.deconz"
+ },
+ {
+  "name": "denon",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.denon/master/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.denon"
+ },
+ {
+  "name": "device-reminder",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/Xenon-s/ioBroker.device-reminder/master/io-package.json",
+  "repo": "https://github.com/Xenon-s/ioBroker.device-reminder"
+ },
+ {
+  "name": "device-watcher",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.device-watcher/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.device-watcher"
+ },
+ {
+  "name": "devices",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.devices/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.devices"
+ },
+ {
+  "name": "deyeidc",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/raschy/ioBroker.deyeidc/main/io-package.json",
+  "repo": "https://github.com/raschy/ioBroker.deyeidc"
+ },
+ {
+  "name": "digitalstrom",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.digitalstrom/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.digitalstrom"
+ },
+ {
+  "name": "discord",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/crycode-de/ioBroker.discord/main/io-package.json",
+  "repo": "https://github.com/crycode-de/ioBroker.discord"
+ },
+ {
+  "name": "discovergy",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.discovergy/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.discovergy"
+ },
+ {
+  "name": "discovery",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.discovery/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.discovery"
+ },
+ {
+  "name": "divera247",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/TKnpl/ioBroker.divera247/main/io-package.json",
+  "repo": "https://github.com/TKnpl/ioBroker.divera247"
+ },
+ {
+  "name": "dnscope",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.dnscope/main/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.dnscope"
+ },
+ {
+  "name": "docker-manager",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.docker-manager/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.docker-manager"
+ },
+ {
+  "name": "doorbird",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.doorbird/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.doorbird"
+ },
+ {
+  "name": "doorio",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/Bettman66/ioBroker.doorio/master/io-package.json",
+  "repo": "https://github.com/Bettman66/ioBroker.doorio"
+ },
+ {
+  "name": "drag-indicator",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.drag-indicator/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.drag-indicator"
+ },
+ {
+  "name": "dreame",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.dreame/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.dreame"
+ },
+ {
+  "name": "drops-weather",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.drops-weather/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.drops-weather"
+ },
+ {
+  "name": "ds18b20",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/crycode-de/ioBroker.ds18b20/master/io-package.json",
+  "repo": "https://github.com/crycode-de/ioBroker.ds18b20"
+ },
+ {
+  "name": "dune-hd-remote",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/sadam6752-tech/ioBroker.dune-hd-remote/main/io-package.json",
+  "repo": "https://github.com/sadam6752-tech/ioBroker.dune-hd-remote"
+ },
+ {
+  "name": "dwd",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.dwd/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.dwd"
+ },
+ {
+  "name": "dysonairpurifier",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Grizzelbee/ioBroker.dysonairpurifier/main/io-package.json",
+  "repo": "https://github.com/Grizzelbee/ioBroker.dysonairpurifier"
+ },
+ {
+  "name": "e3dc-rscp",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/git-kick/ioBroker.e3dc-rscp/master/io-package.json",
+  "repo": "https://github.com/git-kick/ioBroker.e3dc-rscp"
+ },
+ {
+  "name": "e3oncan",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/MyHomeMyData/ioBroker.e3oncan/main/io-package.json",
+  "repo": "https://github.com/MyHomeMyData/ioBroker.e3oncan"
+ },
+ {
+  "name": "easee",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.easee/master/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.easee"
+ },
+ {
+  "name": "ebus",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.ebus/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.ebus"
+ },
+ {
+  "name": "echarts",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.echarts/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.echarts"
+ },
+ {
+  "name": "ecoflow",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.ecoflow/main/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.ecoflow"
+ },
+ {
+  "name": "ecoflow-mqtt",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.ecoflow-mqtt/main/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.ecoflow-mqtt"
+ },
+ {
+  "name": "ecovacs-deebot",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/mrbungle64/ioBroker.ecovacs-deebot/master/io-package.json",
+  "repo": "https://github.com/mrbungle64/ioBroker.ecovacs-deebot"
+ },
+ {
+  "name": "egigeozone2",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/obakuhl/ioBroker.egigeozone2/master/io-package.json",
+  "repo": "https://github.com/obakuhl/ioBroker.egigeozone2"
+ },
+ {
+  "name": "ekey",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.ekey/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.ekey"
+ },
+ {
+  "name": "elero-usb-transmitter",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/marc2016/ioBroker.elero-usb-transmitter/master/io-package.json",
+  "repo": "https://github.com/marc2016/ioBroker.elero-usb-transmitter"
+ },
+ {
+  "name": "elgato-key-light",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.elgato-key-light/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.elgato-key-light"
+ },
+ {
+  "name": "elv-sup2",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/pdbjjens/ioBroker.elv-sup2/master/io-package.json",
+  "repo": "https://github.com/pdbjjens/ioBroker.elv-sup2"
+ },
+ {
+  "name": "email",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.email/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.email"
+ },
+ {
+  "name": "emby",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.emby/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.emby"
+ },
+ {
+  "name": "emporia",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Chris-656/ioBroker.emporia/main/io-package.json",
+  "repo": "https://github.com/Chris-656/ioBroker.emporia"
+ },
+ {
+  "name": "ems-esp",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/tp1de/ioBroker.ems-esp/main/io-package.json",
+  "repo": "https://github.com/tp1de/ioBroker.ems-esp"
+ },
+ {
+  "name": "energiefluss",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/SKB-CGN/ioBroker.energiefluss/main/io-package.json",
+  "repo": "https://github.com/SKB-CGN/ioBroker.energiefluss"
+ },
+ {
+  "name": "energiefluss-erweitert",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/SKB-CGN/ioBroker.energiefluss-erweitert/main/io-package.json",
+  "repo": "https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert"
+ },
+ {
+  "name": "energy-tracker",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/energy-tracker/ioBroker.energy-tracker/main/io-package.json",
+  "repo": "https://github.com/energy-tracker/ioBroker.energy-tracker"
+ },
+ {
+  "name": "energymanager",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.energymanager/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.energymanager"
+ },
+ {
+  "name": "enet",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/stoffel7/ioBroker.enet/master/io-package.json",
+  "repo": "https://github.com/stoffel7/ioBroker.enet"
+ },
+ {
+  "name": "enigma2",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.enigma2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.enigma2"
+ },
+ {
+  "name": "enocean",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.enocean/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.enocean"
+ },
+ {
+  "name": "enpal",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.enpal/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.enpal"
+ },
+ {
+  "name": "envertech-pv",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.envertech-pv/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.envertech-pv"
+ },
+ {
+  "name": "epson_ecotank_et_2750",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.epson_ecotank_et_2750/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.epson_ecotank_et_2750"
+ },
+ {
+  "name": "epson_stylus_px830",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.epson_stylus_px830/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.epson_stylus_px830"
+ },
+ {
+  "name": "esphome",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.esphome/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.esphome"
+ },
+ {
+  "name": "espresense",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.espresense/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.espresense"
+ },
+ {
+  "name": "eusec",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.eusec/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.eusec"
+ },
+ {
+  "name": "evcc",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.evcc/main/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.evcc"
+ },
+ {
+  "name": "eventlist",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.eventlist/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.eventlist"
+ },
+ {
+  "name": "exchangerates",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.exchangerates/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.exchangerates"
+ },
+ {
+  "name": "extron",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Bannsaenger/ioBroker.extron/master/io-package.json",
+  "repo": "https://github.com/Bannsaenger/ioBroker.extron"
+ },
+ {
+  "name": "f1",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/bloop16/ioBroker.f1/main/io-package.json",
+  "repo": "https://github.com/bloop16/ioBroker.f1"
+ },
+ {
+  "name": "fahrplan",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/gaudes/ioBroker.fahrplan/master/io-package.json",
+  "repo": "https://github.com/gaudes/ioBroker.fahrplan"
+ },
+ {
+  "name": "fakeroku",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.fakeroku/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.fakeroku"
+ },
+ {
+  "name": "fb-checkpresence",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/afuerhoff/ioBroker.fb-checkpresence/master/io-package.json",
+  "repo": "https://github.com/afuerhoff/ioBroker.fb-checkpresence"
+ },
+ {
+  "name": "feiertage",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.feiertage/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.feiertage"
+ },
+ {
+  "name": "fenecon",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/sg-app/ioBroker.fenecon/main/io-package.json",
+  "repo": "https://github.com/sg-app/ioBroker.fenecon"
+ },
+ {
+  "name": "fhem",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.fhem/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.fhem"
+ },
+ {
+  "name": "fiat",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.fiat/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.fiat"
+ },
+ {
+  "name": "firetv",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.firetv/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.firetv"
+ },
+ {
+  "name": "fitbit-fitness",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/Chris-656/ioBroker.fitbit-fitness/main/io-package.json",
+  "repo": "https://github.com/Chris-656/ioBroker.fitbit-fitness"
+ },
+ {
+  "name": "flexcharts",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/MyHomeMyData/ioBroker.flexcharts/main/io-package.json",
+  "repo": "https://github.com/MyHomeMyData/ioBroker.flexcharts"
+ },
+ {
+  "name": "flot",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.flot/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.flot"
+ },
+ {
+  "name": "flowers",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/sadam6752-tech/ioBroker.flowers/main/io-package.json",
+  "repo": "https://github.com/sadam6752-tech/ioBroker.flowers"
+ },
+ {
+  "name": "followthesun",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/HGlab01/ioBroker.followthesun/main/io-package.json",
+  "repo": "https://github.com/HGlab01/ioBroker.followthesun"
+ },
+ {
+  "name": "foobar2000",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.foobar2000/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.foobar2000"
+ },
+ {
+  "name": "ford",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.ford/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.ford"
+ },
+ {
+  "name": "foxesscloud",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.foxesscloud/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.foxesscloud"
+ },
+ {
+  "name": "freeair",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.freeair/main/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.freeair"
+ },
+ {
+  "name": "frigate",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.frigate/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.frigate"
+ },
+ {
+  "name": "fritzbox",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.fritzbox/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.fritzbox"
+ },
+ {
+  "name": "fritzdect",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.fritzdect/master/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.fritzdect"
+ },
+ {
+  "name": "froeling",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.froeling/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.froeling"
+ },
+ {
+  "name": "fronius",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.fronius/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.fronius"
+ },
+ {
+  "name": "fronius-solarweb",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.fronius-solarweb/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.fronius-solarweb"
+ },
+ {
+  "name": "fronius-wattpilot",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/tim2zg/ioBroker.fronius-wattpilot/main/io-package.json",
+  "repo": "https://github.com/tim2zg/ioBroker.fronius-wattpilot"
+ },
+ {
+  "name": "frontier_silicon",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.frontier_silicon/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.frontier_silicon"
+ },
+ {
+  "name": "fuelpricemonitor",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/HGlab01/ioBroker.fuelpricemonitor/main/io-package.json",
+  "repo": "https://github.com/HGlab01/ioBroker.fuelpricemonitor"
+ },
+ {
+  "name": "fullcalendar",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.fullcalendar/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.fullcalendar"
+ },
+ {
+  "name": "fullybrowser",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.fullybrowser/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.fullybrowser"
+ },
+ {
+  "name": "fyta",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/muffin142/ioBroker.fyta/main/io-package.json",
+  "repo": "https://github.com/muffin142/ioBroker.fyta"
+ },
+ {
+  "name": "g-homa",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/AlCalzone/ioBroker.g-homa/master/io-package.json",
+  "repo": "https://github.com/AlCalzone/ioBroker.g-homa"
+ },
+ {
+  "name": "garmin",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.garmin/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.garmin"
+ },
+ {
+  "name": "geofency",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.geofency/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.geofency"
+ },
+ {
+  "name": "gira-iot",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.gira-iot/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.gira-iot"
+ },
+ {
+  "name": "go-e",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/MK-2001/ioBroker.go-e/main/io-package.json",
+  "repo": "https://github.com/MK-2001/ioBroker.go-e"
+ },
+ {
+  "name": "google-spreadsheet",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/ThomasPohl/ioBroker.google-spreadsheet/main/io-package.json",
+  "repo": "https://github.com/ThomasPohl/ioBroker.google-spreadsheet"
+ },
+ {
+  "name": "googleauth",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/Vertumnus/ioBroker.googleauth/master/io-package.json",
+  "repo": "https://github.com/Vertumnus/ioBroker.googleauth"
+ },
+ {
+  "name": "gotify",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/ThomasPohl/ioBroker.gotify/main/io-package.json",
+  "repo": "https://github.com/ThomasPohl/ioBroker.gotify"
+ },
+ {
+  "name": "gotify-ws",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.gotify-ws/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.gotify-ws"
+ },
+ {
+  "name": "govee-local",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/boergegrunicke/ioBroker.govee-local/main/io-package.json",
+  "repo": "https://github.com/boergegrunicke/ioBroker.govee-local"
+ },
+ {
+  "name": "govee-smart",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.govee-smart/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.govee-smart"
+ },
+ {
+  "name": "gree-hvac",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/XHunter74/ioBroker.gree-hvac/master/io-package.json",
+  "repo": "https://github.com/XHunter74/ioBroker.gree-hvac"
+ },
+ {
+  "name": "grohe-smarthome",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/patricknitsch/ioBroker.grohe-smarthome/main/io-package.json",
+  "repo": "https://github.com/patricknitsch/ioBroker.grohe-smarthome"
+ },
+ {
+  "name": "growatt",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/PLCHome/ioBroker.growatt/master/io-package.json",
+  "repo": "https://github.com/PLCHome/ioBroker.growatt"
+ },
+ {
+  "name": "gruenbeck",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.gruenbeck/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.gruenbeck"
+ },
+ {
+  "name": "gsmsms",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.gsmsms/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.gsmsms"
+ },
+ {
+  "name": "haassohn",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/marvingrieger/ioBroker.haassohn/master/io-package.json",
+  "repo": "https://github.com/marvingrieger/ioBroker.haassohn"
+ },
+ {
+  "name": "habpanel",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.habpanel/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.habpanel"
+ },
+ {
+  "name": "hagelschutz-vkf",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/UncleSamSwiss/ioBroker.hagelschutz-vkf/main/io-package.json",
+  "repo": "https://github.com/UncleSamSwiss/ioBroker.hagelschutz-vkf"
+ },
+ {
+  "name": "haier",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.haier/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.haier"
+ },
+ {
+  "name": "ham",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.ham/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.ham"
+ },
+ {
+  "name": "ham-wemo",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.ham-wemo/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.ham-wemo"
+ },
+ {
+  "name": "harmony",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.harmony/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.harmony"
+ },
+ {
+  "name": "hass",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.hass/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.hass"
+ },
+ {
+  "name": "hass-mqtt",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/smarthomefans/ioBroker.hass-mqtt/master/io-package.json",
+  "repo": "https://github.com/smarthomefans/ioBroker.hass-mqtt"
+ },
+ {
+  "name": "hassemu",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.hassemu/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.hassemu"
+ },
+ {
+  "name": "hausbus_de",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/hausbus/ioBroker.hausbus_de/main/io-package.json",
+  "repo": "https://github.com/hausbus/ioBroker.hausbus_de"
+ },
+ {
+  "name": "hdg-bavaria",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/stemaker/ioBroker.hdg-bavaria/master/io-package.json",
+  "repo": "https://github.com/stemaker/ioBroker.hdg-bavaria"
+ },
+ {
+  "name": "heatingcontrol",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.heatingcontrol/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.heatingcontrol"
+ },
+ {
+  "name": "heizoel",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.heizoel/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.heizoel"
+ },
+ {
+  "name": "heizoel24-mex",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/ltspicer/ioBroker.heizoel24-mex/main/io-package.json",
+  "repo": "https://github.com/ltspicer/ioBroker.heizoel24-mex"
+ },
+ {
+  "name": "heizungssteuerung",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/jbeenenga/ioBroker.heizungssteuerung/main/io-package.json",
+  "repo": "https://github.com/jbeenenga/ioBroker.heizungssteuerung"
+ },
+ {
+  "name": "hekr",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.hekr/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.hekr"
+ },
+ {
+  "name": "helios",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.helios/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.helios"
+ },
+ {
+  "name": "heos",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/withstu/ioBroker.heos/main/io-package.json",
+  "repo": "https://github.com/withstu/ioBroker.heos"
+ },
+ {
+  "name": "heytech",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.heytech/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.heytech"
+ },
+ {
+  "name": "hid-community",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.hid-community/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.hid-community"
+ },
+ {
+  "name": "hikvision-alarmserver",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.hikvision-alarmserver/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.hikvision-alarmserver"
+ },
+ {
+  "name": "hiob",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/moba15/ioBroker.hiob/main/io-package.json",
+  "repo": "https://github.com/moba15/ioBroker.hiob"
+ },
+ {
+  "name": "history",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.history/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.history"
+ },
+ {
+  "name": "hm-rega",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.hm-rega/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.hm-rega"
+ },
+ {
+  "name": "hm-rpc",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.hm-rpc/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.hm-rpc"
+ },
+ {
+  "name": "hmip",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.hmip/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.hmip"
+ },
+ {
+  "name": "homeconnect",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.homeconnect/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.homeconnect"
+ },
+ {
+  "name": "homee",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.homee/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.homee"
+ },
+ {
+  "name": "homekit-controller",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.homekit-controller/main/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.homekit-controller"
+ },
+ {
+  "name": "homenet",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.homenet/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.homenet"
+ },
+ {
+  "name": "homepilot",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.homepilot/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.homepilot"
+ },
+ {
+  "name": "homewizard",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.homewizard/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.homewizard"
+ },
+ {
+  "name": "hoover",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.hoover/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.hoover"
+ },
+ {
+  "name": "hoymiles",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Eistee82/ioBroker.hoymiles/main/io-package.json",
+  "repo": "https://github.com/Eistee82/ioBroker.hoymiles"
+ },
+ {
+  "name": "hoymiles-ms",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/mcm4iob/ioBroker.hoymiles-ms/main/io-package.json",
+  "repo": "https://github.com/mcm4iob/ioBroker.hoymiles-ms"
+ },
+ {
+  "name": "hp-ilo",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/SebastianSchultz/ioBroker.hp-ilo/master/io-package.json",
+  "repo": "https://github.com/SebastianSchultz/ioBroker.hp-ilo"
+ },
+ {
+  "name": "hs100",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.hs100/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.hs100"
+ },
+ {
+  "name": "hue",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.hue/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.hue"
+ },
+ {
+  "name": "hue-sync-box",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/xXBJXx/ioBroker.hue-sync-box/main/io-package.json",
+  "repo": "https://github.com/xXBJXx/ioBroker.hue-sync-box"
+ },
+ {
+  "name": "hueemu",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.hueemu/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.hueemu"
+ },
+ {
+  "name": "huum-sauna",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Chris-656/ioBroker.huum-sauna/main/io-package.json",
+  "repo": "https://github.com/Chris-656/ioBroker.huum-sauna"
+ },
+ {
+  "name": "hydrawise",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/SentiQ/ioBroker.hydrawise/main/io-package.json",
+  "repo": "https://github.com/SentiQ/ioBroker.hydrawise"
+ },
+ {
+  "name": "hydrop",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.hydrop/main/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.hydrop"
+ },
+ {
+  "name": "hyperion_ng",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/felixganzer/ioBroker.hyperion_ng/master/io-package.json",
+  "repo": "https://github.com/felixganzer/ioBroker.hyperion_ng"
+ },
+ {
+  "name": "hyperion-connector",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.hyperion-connector/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.hyperion-connector"
+ },
+ {
+  "name": "i2c",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/UncleSamSwiss/ioBroker.i2c/master/io-package.json",
+  "repo": "https://github.com/UncleSamSwiss/ioBroker.i2c"
+ },
+ {
+  "name": "ical",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.ical/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.ical"
+ },
+ {
+  "name": "iceroad",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.iceroad/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.iceroad"
+ },
+ {
+  "name": "ico-cloud",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.ico-cloud/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.ico-cloud"
+ },
+ {
+  "name": "icons-addictive-flavour-png",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-addictive-flavour-png/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-addictive-flavour-png"
+ },
+ {
+  "name": "icons-eclipse-smarthome-classic",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.icons-eclipse-smarthome-classic/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.icons-eclipse-smarthome-classic"
+ },
+ {
+  "name": "icons-fatcow-hosting",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-fatcow-hosting/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-fatcow-hosting"
+ },
+ {
+  "name": "icons-freepic",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.icons-freepic/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.icons-freepic"
+ },
+ {
+  "name": "icons-icons8",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-icons8/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-icons8"
+ },
+ {
+  "name": "icons-material-png",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-material-png/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-material-png"
+ },
+ {
+  "name": "icons-material-svg",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-material-svg/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-material-svg"
+ },
+ {
+  "name": "icons-mfd-png",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-mfd-png/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-mfd-png"
+ },
+ {
+  "name": "icons-mfd-svg",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-mfd-svg/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-mfd-svg"
+ },
+ {
+  "name": "icons-open-icon-library-png",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-open-icon-library-png/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-open-icon-library-png"
+ },
+ {
+  "name": "icons-smarthome",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.icons-smarthome/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.icons-smarthome"
+ },
+ {
+  "name": "icons-ultimate-png",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.icons-ultimate-png/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.icons-ultimate-png"
+ },
+ {
+  "name": "ikettle2",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.ikettle2/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.ikettle2"
+ },
+ {
+  "name": "imap",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/Lucky-ESA/ioBroker.imap/master/io-package.json",
+  "repo": "https://github.com/Lucky-ESA/ioBroker.imap"
+ },
+ {
+  "name": "imow",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.imow/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.imow"
+ },
+ {
+  "name": "influxdb",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.influxdb/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.influxdb"
+ },
+ {
+  "name": "innogy-smarthome",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/PArns/ioBroker.innogy-smarthome/master/io-package.json",
+  "repo": "https://github.com/PArns/ioBroker.innogy-smarthome"
+ },
+ {
+  "name": "innoxel",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/matthsc/ioBroker.innoxel/main/io-package.json",
+  "repo": "https://github.com/matthsc/ioBroker.innoxel"
+ },
+ {
+  "name": "intesishome",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/maxtox/ioBroker.intesishome/master/io-package.json",
+  "repo": "https://github.com/maxtox/ioBroker.intesishome"
+ },
+ {
+  "name": "intex",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.intex/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.intex"
+ },
+ {
+  "name": "iopooleco",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/mule1972/ioBroker.iopooleco/main/io-package.json",
+  "repo": "https://github.com/mule1972/ioBroker.iopooleco"
+ },
+ {
+  "name": "iot",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.iot/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.iot"
+ },
+ {
+  "name": "iqontrol",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.iqontrol/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.iqontrol"
+ },
+ {
+  "name": "jablotron",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/DEV2DEV-DE/ioBroker.jablotron/main/io-package.json",
+  "repo": "https://github.com/DEV2DEV-DE/ioBroker.jablotron"
+ },
+ {
+  "name": "janitza-gridvis",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.janitza-gridvis/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.janitza-gridvis"
+ },
+ {
+  "name": "jarvis",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/Zefau/ioBroker.jarvis/master/io-package.json",
+  "repo": "https://github.com/Zefau/ioBroker.jarvis"
+ },
+ {
+  "name": "javascript",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.javascript/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.javascript"
+ },
+ {
+  "name": "jeelink",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.jeelink/master/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.jeelink"
+ },
+ {
+  "name": "js-controller",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/packages/controller/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.js-controller/master/packages/controller/io-package.json"
+ },
+ {
+  "name": "judoisoft",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.judoisoft/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.judoisoft"
+ },
+ {
+  "name": "kecontact",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.kecontact/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.kecontact"
+ },
+ {
+  "name": "kisshome-defender",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.kisshome-defender/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.kisshome-defender"
+ },
+ {
+  "name": "klf200",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/MiSchroe/ioBroker.klf200/master/io-package.json",
+  "repo": "https://github.com/MiSchroe/ioBroker.klf200"
+ },
+ {
+  "name": "knmi-weather",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.knmi-weather/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.knmi-weather"
+ },
+ {
+  "name": "knx",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.knx/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.knx"
+ },
+ {
+  "name": "kodi",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.kodi/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.kodi"
+ },
+ {
+  "name": "kostal-piko-ba",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/hombach/ioBroker.kostal-piko-ba/master/io-package.json",
+  "repo": "https://github.com/hombach/ioBroker.kostal-piko-ba"
+ },
+ {
+  "name": "lametric",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.lametric/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.lametric"
+ },
+ {
+  "name": "lcn",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.lcn/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.lcn"
+ },
+ {
+  "name": "legrand-ecocompteur",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.legrand-ecocompteur/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.legrand-ecocompteur"
+ },
+ {
+  "name": "letrika_comgw",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/AWhiteKnight/ioBroker.letrika_comgw/master/io-package.json",
+  "repo": "https://github.com/AWhiteKnight/ioBroker.letrika_comgw"
+ },
+ {
+  "name": "lg-ess-home",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Morluktom/ioBroker.lg-ess-home/master/io-package.json",
+  "repo": "https://github.com/Morluktom/ioBroker.lg-ess-home"
+ },
+ {
+  "name": "lg-thinq",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.lg-thinq/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.lg-thinq"
+ },
+ {
+  "name": "lgtv",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.lgtv/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.lgtv"
+ },
+ {
+  "name": "lgtv-rs",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.lgtv-rs/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.lgtv-rs"
+ },
+ {
+  "name": "lgtv11",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/SebastianSchultz/ioBroker.lgtv11/master/io-package.json",
+  "repo": "https://github.com/SebastianSchultz/ioBroker.lgtv11"
+ },
+ {
+  "name": "libre",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.libre/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.libre"
+ },
+ {
+  "name": "life360ng",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.life360ng/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.life360ng"
+ },
+ {
+  "name": "lifx",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.lifx/master/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.lifx"
+ },
+ {
+  "name": "lightcontrol",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/Schmakus/ioBroker.lightcontrol/main/io-package.json",
+  "repo": "https://github.com/Schmakus/ioBroker.lightcontrol"
+ },
+ {
+  "name": "lightify",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.lightify/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.lightify"
+ },
+ {
+  "name": "link",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.link/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.link"
+ },
+ {
+  "name": "link2home",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.link2home/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.link2home"
+ },
+ {
+  "name": "linkeddevices",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.linkeddevices/master/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.linkeddevices"
+ },
+ {
+  "name": "linktap",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/Smart-Gang/ioBroker.linktap/master/io-package.json",
+  "repo": "https://github.com/Smart-Gang/ioBroker.linktap"
+ },
+ {
+  "name": "linky",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.linky/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.linky"
+ },
+ {
+  "name": "linux-control",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.linux-control/master/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.linux-control"
+ },
+ {
+  "name": "logparser",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.logparser/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.logparser"
+ },
+ {
+  "name": "loqed",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.loqed/main/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.loqed"
+ },
+ {
+  "name": "lorawan",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.lorawan/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.lorawan"
+ },
+ {
+  "name": "lovelace",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.lovelace/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.lovelace"
+ },
+ {
+  "name": "lowpass-filter",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.lowpass-filter/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.lowpass-filter"
+ },
+ {
+  "name": "loxone",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/UncleSamSwiss/ioBroker.loxone/master/io-package.json",
+  "repo": "https://github.com/UncleSamSwiss/ioBroker.loxone"
+ },
+ {
+  "name": "luftdaten",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.luftdaten/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.luftdaten"
+ },
+ {
+  "name": "lupusec",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/schmupu/ioBroker.lupusec/master/io-package.json",
+  "repo": "https://github.com/schmupu/ioBroker.lupusec"
+ },
+ {
+  "name": "luxtronik1",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.luxtronik1/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.luxtronik1"
+ },
+ {
+  "name": "luxtronik2",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/UncleSamSwiss/ioBroker.luxtronik2/master/io-package.json",
+  "repo": "https://github.com/UncleSamSwiss/ioBroker.luxtronik2"
+ },
+ {
+  "name": "material",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.material/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.material"
+ },
+ {
+  "name": "matrix-org",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/oelison/ioBroker.matrix-org/main/io-package.json",
+  "repo": "https://github.com/oelison/ioBroker.matrix-org"
+ },
+ {
+  "name": "matter",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.matter/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.matter"
+ },
+ {
+  "name": "maveo",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.maveo/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.maveo"
+ },
+ {
+  "name": "maxcube",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.maxcube/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.maxcube"
+ },
+ {
+  "name": "maxcul",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.maxcul/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.maxcul"
+ },
+ {
+  "name": "maxxi-charge",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/blabond/ioBroker.maxxi-charge/main/io-package.json",
+  "repo": "https://github.com/blabond/ioBroker.maxxi-charge"
+ },
+ {
+  "name": "mbus",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.mbus/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.mbus"
+ },
+ {
+  "name": "mcdu",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Flixhummel/ioBroker.mcdu/main/io-package.json",
+  "repo": "https://github.com/Flixhummel/ioBroker.mcdu"
+ },
+ {
+  "name": "mclighting",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mclighting/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mclighting"
+ },
+ {
+  "name": "mcp",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.mcp/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.mcp"
+ },
+ {
+  "name": "meater",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/Standarduser/ioBroker.meater/main/io-package.json",
+  "repo": "https://github.com/Standarduser/ioBroker.meater"
+ },
+ {
+  "name": "mediola-gateway",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/oelison/ioBroker.mediola-gateway/main/io-package.json",
+  "repo": "https://github.com/oelison/ioBroker.mediola-gateway"
+ },
+ {
+  "name": "megad",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.megad/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.megad"
+ },
+ {
+  "name": "melcloud",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Black-Thunder/ioBroker.melcloud/master/io-package.json",
+  "repo": "https://github.com/Black-Thunder/ioBroker.melcloud"
+ },
+ {
+  "name": "mempool-space",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/Hans-Wurst-21/ioBroker.mempool-space/main/io-package.json",
+  "repo": "https://github.com/Hans-Wurst-21/ioBroker.mempool-space"
+ },
+ {
+  "name": "mercedesme",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.mercedesme/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.mercedesme"
+ },
+ {
+  "name": "mercury",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mercury/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mercury"
+ },
+ {
+  "name": "meross",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.meross/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.meross"
+ },
+ {
+  "name": "message-queue",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/MK-2001/ioBroker.message-queue/main/io-package.json",
+  "repo": "https://github.com/MK-2001/ioBroker.message-queue"
+ },
+ {
+  "name": "meteoalarm",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.meteoalarm/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.meteoalarm"
+ },
+ {
+  "name": "meteoswiss",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/deMynchi/ioBroker.meteoswiss/master/io-package.json",
+  "repo": "https://github.com/deMynchi/ioBroker.meteoswiss"
+ },
+ {
+  "name": "mhi-wfrac",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/hacki11/ioBroker.mhi-wfrac/main/io-package.json",
+  "repo": "https://github.com/hacki11/ioBroker.mhi-wfrac"
+ },
+ {
+  "name": "micronova",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.micronova/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.micronova"
+ },
+ {
+  "name": "midea",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.midea/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.midea"
+ },
+ {
+  "name": "miele",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.miele/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.miele"
+ },
+ {
+  "name": "mielecloudservice",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/Grizzelbee/ioBroker.mielecloudservice/master/io-package.json",
+  "repo": "https://github.com/Grizzelbee/ioBroker.mielecloudservice"
+ },
+ {
+  "name": "mihome",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.mihome/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.mihome"
+ },
+ {
+  "name": "mihome-airpurifier",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/JoJ123/ioBroker.mihome-airpurifier/master/io-package.json",
+  "repo": "https://github.com/JoJ123/ioBroker.mihome-airpurifier"
+ },
+ {
+  "name": "mihome-cloud",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.mihome-cloud/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.mihome-cloud"
+ },
+ {
+  "name": "mihome-plug",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mihome-plug/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mihome-plug"
+ },
+ {
+  "name": "mihome-vacuum",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mihome-vacuum/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum"
+ },
+ {
+  "name": "miio",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/smarthomefans/ioBroker.miio/master/io-package.json",
+  "repo": "https://github.com/smarthomefans/ioBroker.miio"
+ },
+ {
+  "name": "mikrotik",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mikrotik/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mikrotik"
+ },
+ {
+  "name": "milight",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.milight/master/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.milight"
+ },
+ {
+  "name": "milight-smart-light",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/Steiger04/ioBroker.milight-smart-light/master/io-package.json",
+  "repo": "https://github.com/Steiger04/ioBroker.milight-smart-light"
+ },
+ {
+  "name": "miner",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/SimonFischer04/ioBroker.miner/main/io-package.json",
+  "repo": "https://github.com/SimonFischer04/ioBroker.miner"
+ },
+ {
+  "name": "minuaru",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/minukodu/ioBroker.minuaru/main/io-package.json",
+  "repo": "https://github.com/minukodu/ioBroker.minuaru"
+ },
+ {
+  "name": "minuvis",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/minukodu/ioBroker.minuvis/master/io-package.json",
+  "repo": "https://github.com/minukodu/ioBroker.minuvis"
+ },
+ {
+  "name": "mitsubishi-local-control",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Black-Thunder/ioBroker.mitsubishi-local-control/main/io-package.json",
+  "repo": "https://github.com/Black-Thunder/ioBroker.mitsubishi-local-control"
+ },
+ {
+  "name": "mobile",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.mobile/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.mobile"
+ },
+ {
+  "name": "modbus",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.modbus/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.modbus"
+ },
+ {
+  "name": "moma",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/AWhiteKnight/ioBroker.moma/master/io-package.json",
+  "repo": "https://github.com/AWhiteKnight/ioBroker.moma"
+ },
+ {
+  "name": "mpd",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mpd/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mpd"
+ },
+ {
+  "name": "mqtt",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.mqtt/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.mqtt"
+ },
+ {
+  "name": "mqtt-client",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mqtt-client/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mqtt-client"
+ },
+ {
+  "name": "mspa",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.mspa/main/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.mspa"
+ },
+ {
+  "name": "multicast",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.multicast/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.multicast"
+ },
+ {
+  "name": "musiccast",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/foxthefox/ioBroker.musiccast/master/io-package.json",
+  "repo": "https://github.com/foxthefox/ioBroker.musiccast"
+ },
+ {
+  "name": "mydlink",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.mydlink/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.mydlink"
+ },
+ {
+  "name": "myenergi",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.myenergi/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.myenergi"
+ },
+ {
+  "name": "myq",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/pixcept/ioBroker.myq/master/io-package.json",
+  "repo": "https://github.com/pixcept/ioBroker.myq"
+ },
+ {
+  "name": "mysensors",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.mysensors/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.mysensors"
+ },
+ {
+  "name": "mystrom",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.mystrom/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.mystrom"
+ },
+ {
+  "name": "mytime",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.mytime/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.mytime"
+ },
+ {
+  "name": "myuplink",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/sebilm/ioBroker.myuplink/main/io-package.json",
+  "repo": "https://github.com/sebilm/ioBroker.myuplink"
+ },
+ {
+  "name": "myvbus",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.myvbus/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.myvbus"
+ },
+ {
+  "name": "mywallbox",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/SKB-CGN/ioBroker.mywallbox/main/io-package.json",
+  "repo": "https://github.com/SKB-CGN/ioBroker.mywallbox"
+ },
+ {
+  "name": "n8n",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.n8n/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.n8n"
+ },
+ {
+  "name": "nanoleaf-lightpanels",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/daniel-2k/ioBroker.nanoleaf-lightpanels/master/io-package.json",
+  "repo": "https://github.com/daniel-2k/ioBroker.nanoleaf-lightpanels"
+ },
+ {
+  "name": "net-tools",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.net-tools/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.net-tools"
+ },
+ {
+  "name": "netatmo",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/PArns/ioBroker.netatmo/master/io-package.json",
+  "repo": "https://github.com/PArns/ioBroker.netatmo"
+ },
+ {
+  "name": "netatmo-crawler",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.netatmo-crawler/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.netatmo-crawler"
+ },
+ {
+  "name": "netatmo-energy",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Homemade-Disaster/ioBroker.netatmo-energy/master/io-package.json",
+  "repo": "https://github.com/Homemade-Disaster/ioBroker.netatmo-energy"
+ },
+ {
+  "name": "netro",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/realhawker/ioBroker.netro/master/io-package.json",
+  "repo": "https://github.com/realhawker/ioBroker.netro"
+ },
+ {
+  "name": "nextcloud-monitoring",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/H5N1v2/ioBroker.nextcloud-monitoring/main/io-package.json",
+  "repo": "https://github.com/H5N1v2/ioBroker.nextcloud-monitoring"
+ },
+ {
+  "name": "nextcloudtalk",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/Rello/ioBroker.nextcloudtalk/main/io-package.json",
+  "repo": "https://github.com/Rello/ioBroker.nextcloudtalk"
+ },
+ {
+  "name": "nina",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.nina/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.nina"
+ },
+ {
+  "name": "nissan",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.nissan/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.nissan"
+ },
+ {
+  "name": "niu",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.niu/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.niu"
+ },
+ {
+  "name": "nmea",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.nmea/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.nmea"
+ },
+ {
+  "name": "node-red",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.node-red/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.node-red"
+ },
+ {
+  "name": "noolitef",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/paveltsytovich/ioBroker.noolitef/master/io-package.json",
+  "repo": "https://github.com/paveltsytovich/ioBroker.noolitef"
+ },
+ {
+  "name": "notification-manager",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.notification-manager/main/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.notification-manager"
+ },
+ {
+  "name": "notificationforandroidtv",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/DNAngelX/ioBroker.notificationforandroidtv/main/io-package.json",
+  "repo": "https://github.com/DNAngelX/ioBroker.notificationforandroidtv"
+ },
+ {
+  "name": "nsclient",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/mcm4iob/ioBroker.nsclient/master/io-package.json",
+  "repo": "https://github.com/mcm4iob/ioBroker.nsclient"
+ },
+ {
+  "name": "nspanel-lovelace-ui",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.nspanel-lovelace-ui/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.nspanel-lovelace-ui"
+ },
+ {
+  "name": "nuki",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/smaragdschlange/ioBroker.nuki/master/io-package.json",
+  "repo": "https://github.com/smaragdschlange/ioBroker.nuki"
+ },
+ {
+  "name": "nuki-extended",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.nuki-extended/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.nuki-extended"
+ },
+ {
+  "name": "nut",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.nut/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.nut"
+ },
+ {
+  "name": "oasecontrol",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/mr-suw/ioBroker.oasecontrol/main/io-package.json",
+  "repo": "https://github.com/mr-suw/ioBroker.oasecontrol"
+ },
+ {
+  "name": "ocpp",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.ocpp/main/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.ocpp"
+ },
+ {
+  "name": "octoprint",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.octoprint/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.octoprint"
+ },
+ {
+  "name": "odl",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/crycode-de/ioBroker.odl/master/io-package.json",
+  "repo": "https://github.com/crycode-de/ioBroker.odl"
+ },
+ {
+  "name": "oekofen-json",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.oekofen-json/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.oekofen-json"
+ },
+ {
+  "name": "oilfox",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.oilfox/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.oilfox"
+ },
+ {
+  "name": "omnicomm-lls",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.omnicomm-lls/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.omnicomm-lls"
+ },
+ {
+  "name": "omron-fins",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/TheBam1990/ioBroker.omron-fins/master/io-package.json",
+  "repo": "https://github.com/TheBam1990/ioBroker.omron-fins"
+ },
+ {
+  "name": "onkyo",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.onkyo/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.onkyo"
+ },
+ {
+  "name": "onlycat",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Sickboy78/ioBroker.onlycat/main/io-package.json",
+  "repo": "https://github.com/Sickboy78/ioBroker.onlycat"
+ },
+ {
+  "name": "onvif",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.onvif/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.onvif"
+ },
+ {
+  "name": "opcua",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.opcua/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.opcua"
+ },
+ {
+  "name": "open-meteo-weather",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/H5N1v2/ioBroker.open-meteo-weather/main/io-package.json",
+  "repo": "https://github.com/H5N1v2/ioBroker.open-meteo-weather"
+ },
+ {
+  "name": "opendtu",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.opendtu/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.opendtu"
+ },
+ {
+  "name": "openhab",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.openhab/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.openhab"
+ },
+ {
+  "name": "openknx",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.openknx/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.openknx"
+ },
+ {
+  "name": "openligadb",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.openligadb/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.openligadb"
+ },
+ {
+  "name": "openmediavault",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.openmediavault/main/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.openmediavault"
+ },
+ {
+  "name": "opensmartcity",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.opensmartcity/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.opensmartcity"
+ },
+ {
+  "name": "opentherm",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.opentherm/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.opentherm"
+ },
+ {
+  "name": "openweathermap",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.openweathermap/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.openweathermap"
+ },
+ {
+  "name": "operating-hours",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.operating-hours/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.operating-hours"
+ },
+ {
+  "name": "opi",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.opi/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.opi"
+ },
+ {
+  "name": "oppoplayer",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/volkerrichert/ioBroker.oppoplayer/master/io-package.json",
+  "repo": "https://github.com/volkerrichert/ioBroker.oppoplayer"
+ },
+ {
+  "name": "otlp",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/OlliMartin/ioBroker.otlp/main/io-package.json",
+  "repo": "https://github.com/OlliMartin/ioBroker.otlp"
+ },
+ {
+  "name": "owfs",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.owfs/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.owfs"
+ },
+ {
+  "name": "owntracks",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.owntracks/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.owntracks"
+ },
+ {
+  "name": "oxxify-fan-control",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/N-b-dy/ioBroker.oxxify-fan-control/main/io-package.json",
+  "repo": "https://github.com/N-b-dy/ioBroker.oxxify-fan-control"
+ },
+ {
+  "name": "p2pool",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/oelison/ioBroker.p2pool/main/io-package.json",
+  "repo": "https://github.com/oelison/ioBroker.p2pool"
+ },
+ {
+  "name": "palazzetti",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/inapsis/ioBroker.palazzetti/master/io-package.json",
+  "repo": "https://github.com/inapsis/ioBroker.palazzetti"
+ },
+ {
+  "name": "panasonic-comfort-cloud",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/marc2016/ioBroker.panasonic-comfort-cloud/main/io-package.json",
+  "repo": "https://github.com/marc2016/ioBroker.panasonic-comfort-cloud"
+ },
+ {
+  "name": "panasonic-viera",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.panasonic-viera/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.panasonic-viera"
+ },
+ {
+  "name": "paperless-ngx",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.paperless-ngx/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.paperless-ngx"
+ },
+ {
+  "name": "parcel",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.parcel/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.parcel"
+ },
+ {
+  "name": "parcelapp",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/krobipd/ioBroker.parcelapp/main/io-package.json",
+  "repo": "https://github.com/krobipd/ioBroker.parcelapp"
+ },
+ {
+  "name": "parser",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.parser/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.parser"
+ },
+ {
+  "name": "pegelalarm",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.pegelalarm/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.pegelalarm"
+ },
+ {
+  "name": "ph803w",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.ph803w/main/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.ph803w"
+ },
+ {
+  "name": "phantomjs",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.phantomjs/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.phantomjs"
+ },
+ {
+  "name": "philips-air",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.philips-air/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.philips-air"
+ },
+ {
+  "name": "philips-tv",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/AlCalzone/ioBroker.philips-tv/master/io-package.json",
+  "repo": "https://github.com/AlCalzone/ioBroker.philips-tv"
+ },
+ {
+  "name": "pi-hole",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.pi-hole/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.pi-hole"
+ },
+ {
+  "name": "pi-hole2",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.pi-hole2/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.pi-hole2"
+ },
+ {
+  "name": "pid",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/mcm4iob/ioBroker.pid/master/io-package.json",
+  "repo": "https://github.com/mcm4iob/ioBroker.pid"
+ },
+ {
+  "name": "piface",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Eisbaeeer/ioBroker.piface/master/io-package.json",
+  "repo": "https://github.com/Eisbaeeer/ioBroker.piface"
+ },
+ {
+  "name": "pimatic",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.pimatic/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.pimatic"
+ },
+ {
+  "name": "ping",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.ping/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.ping"
+ },
+ {
+  "name": "pirate-weather",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.pirate-weather/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.pirate-weather"
+ },
+ {
+  "name": "pixelit",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/pixelit-project/ioBroker.pixelit/master/io-package.json",
+  "repo": "https://github.com/pixelit-project/ioBroker.pixelit"
+ },
+ {
+  "name": "pjlink",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/Bannsaenger/ioBroker.pjlink/main/io-package.json",
+  "repo": "https://github.com/Bannsaenger/ioBroker.pjlink"
+ },
+ {
+  "name": "places",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.places/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.places"
+ },
+ {
+  "name": "playstation",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Lucky-ESA/ioBroker.playstation/main/io-package.json",
+  "repo": "https://github.com/Lucky-ESA/ioBroker.playstation"
+ },
+ {
+  "name": "plenticore",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/pixcept/ioBroker.plenticore/master/io-package.json",
+  "repo": "https://github.com/pixcept/ioBroker.plenticore"
+ },
+ {
+  "name": "plenticore-g3",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/FernetMenta/ioBroker.plenticore-g3/main/io-package.json",
+  "repo": "https://github.com/FernetMenta/ioBroker.plenticore-g3"
+ },
+ {
+  "name": "plex",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.plex/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.plex"
+ },
+ {
+  "name": "plexconnect",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/eisbaeeer/ioBroker.plexconnect/master/io-package.json",
+  "repo": "https://github.com/eisbaeeer/ioBroker.plexconnect"
+ },
+ {
+  "name": "pollenflug",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.pollenflug/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.pollenflug"
+ },
+ {
+  "name": "poolcontrol",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/DasBo1975/ioBroker.poolcontrol/main/io-package.json",
+  "repo": "https://github.com/DasBo1975/ioBroker.poolcontrol"
+ },
+ {
+  "name": "porsche",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.porsche/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.porsche"
+ },
+ {
+  "name": "powerfox2",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Ax-LED/ioBroker.powerfox2/main/io-package.json",
+  "repo": "https://github.com/Ax-LED/ioBroker.powerfox2"
+ },
+ {
+  "name": "procon-ip",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ylabonte/ioBroker.procon-ip/master/io-package.json",
+  "repo": "https://github.com/ylabonte/ioBroker.procon-ip"
+ },
+ {
+  "name": "proxmox",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.proxmox/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.proxmox"
+ },
+ {
+  "name": "proxy",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.proxy/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.proxy"
+ },
+ {
+  "name": "public-transport",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/tt-tom17/ioBroker.public-transport/main/io-package.json",
+  "repo": "https://github.com/tt-tom17/ioBroker.public-transport"
+ },
+ {
+  "name": "puppeteer",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.puppeteer/main/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.puppeteer"
+ },
+ {
+  "name": "pushbullet",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.pushbullet/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.pushbullet"
+ },
+ {
+  "name": "pushover",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.pushover/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.pushover"
+ },
+ {
+  "name": "pushsafer",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.pushsafer/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.pushsafer"
+ },
+ {
+  "name": "pv-notifications",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/sadam6752-tech/ioBroker.pv-notifications/main/io-package.json",
+  "repo": "https://github.com/sadam6752-tech/ioBroker.pv-notifications"
+ },
+ {
+  "name": "pvforecast",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.pvforecast/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.pvforecast"
+ },
+ {
+  "name": "pvoutputorg",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.pvoutputorg/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.pvoutputorg"
+ },
+ {
+  "name": "pwned-check",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/ipod86/ioBroker.pwned-check/main/io-package.json",
+  "repo": "https://github.com/ipod86/ioBroker.pwned-check"
+ },
+ {
+  "name": "pylontech",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/PLCHome/ioBroker.pylontech/master/io-package.json",
+  "repo": "https://github.com/PLCHome/ioBroker.pylontech"
+ },
+ {
+  "name": "radar-trap",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/Steiger04/ioBroker.radar-trap/main/io-package.json",
+  "repo": "https://github.com/Steiger04/ioBroker.radar-trap"
+ },
+ {
+  "name": "radar2",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.radar2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.radar2"
+ },
+ {
+  "name": "radiohead",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/crycode-de/ioBroker.radiohead/master/io-package.json",
+  "repo": "https://github.com/crycode-de/ioBroker.radiohead"
+ },
+ {
+  "name": "rainbird",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.rainbird/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.rainbird"
+ },
+ {
+  "name": "rct",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/aruttkamp/ioBroker.rct/main/io-package.json",
+  "repo": "https://github.com/aruttkamp/ioBroker.rct"
+ },
+ {
+  "name": "refoss",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Refoss/ioBroker.refoss/main/io-package.json",
+  "repo": "https://github.com/Refoss/ioBroker.refoss"
+ },
+ {
+  "name": "remeha-home",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.remeha-home/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.remeha-home"
+ },
+ {
+  "name": "renacidc",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/raschy/ioBroker.renacidc/main/io-package.json",
+  "repo": "https://github.com/raschy/ioBroker.renacidc"
+ },
+ {
+  "name": "renault",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.renault/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.renault"
+ },
+ {
+  "name": "reolink",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/aendue/ioBroker.reolink/main/io-package.json",
+  "repo": "https://github.com/aendue/ioBroker.reolink"
+ },
+ {
+  "name": "residents",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/jpawlowski/ioBroker.residents/main/io-package.json",
+  "repo": "https://github.com/jpawlowski/ioBroker.residents"
+ },
+ {
+  "name": "resol",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Grizzelbee/ioBroker.resol/master/io-package.json",
+  "repo": "https://github.com/Grizzelbee/ioBroker.resol"
+ },
+ {
+  "name": "rest-api",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.rest-api/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.rest-api"
+ },
+ {
+  "name": "rflink",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.rflink/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.rflink"
+ },
+ {
+  "name": "rfxcom",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.rfxcom/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.rfxcom"
+ },
+ {
+  "name": "rickshaw",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.rickshaw/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.rickshaw"
+ },
+ {
+  "name": "ring",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.ring/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.ring"
+ },
+ {
+  "name": "roadtraffic",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.roadtraffic/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.roadtraffic"
+ },
+ {
+  "name": "robonect",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/Grizzelbee/ioBroker.robonect/master/io-package.json",
+  "repo": "https://github.com/Grizzelbee/ioBroker.robonect"
+ },
+ {
+  "name": "roborock",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/copystring/ioBroker.roborock/main/io-package.json",
+  "repo": "https://github.com/copystring/ioBroker.roborock"
+ },
+ {
+  "name": "roomba",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.roomba/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.roomba"
+ },
+ {
+  "name": "rpi2",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.rpi2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.rpi2"
+ },
+ {
+  "name": "rssfeed",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.rssfeed/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.rssfeed"
+ },
+ {
+  "name": "s7",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.s7/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.s7"
+ },
+ {
+  "name": "sainlogic",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/phifogg/ioBroker.sainlogic/master/io-package.json",
+  "repo": "https://github.com/phifogg/ioBroker.sainlogic"
+ },
+ {
+  "name": "samsung",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.samsung/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.samsung"
+ },
+ {
+  "name": "samsung_tizen",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.samsung_tizen/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.samsung_tizen"
+ },
+ {
+  "name": "sanext",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.sanext/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.sanext"
+ },
+ {
+  "name": "sayit",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.sayit/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.sayit"
+ },
+ {
+  "name": "sbfspot",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.sbfspot/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.sbfspot"
+ },
+ {
+  "name": "sbms",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/buffoletti/ioBroker.sbms/main/io-package.json",
+  "repo": "https://github.com/buffoletti/ioBroker.sbms"
+ },
+ {
+  "name": "scenes",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.scenes/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.scenes"
+ },
+ {
+  "name": "schedule-switcher",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/Lucky-ESA/ioBroker.schedule-switcher/main/io-package.json",
+  "repo": "https://github.com/Lucky-ESA/ioBroker.schedule-switcher"
+ },
+ {
+  "name": "scheduler",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.scheduler/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.scheduler"
+ },
+ {
+  "name": "schlueter-thermostat",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/patricknitsch/ioBroker.schlueter-thermostat/main/io-package.json",
+  "repo": "https://github.com/patricknitsch/ioBroker.schlueter-thermostat"
+ },
+ {
+  "name": "schoolfree",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.schoolfree/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.schoolfree"
+ },
+ {
+  "name": "schwoerer-ventcube",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Excodibur/ioBroker.schwoerer-ventcube/master/io-package.json",
+  "repo": "https://github.com/Excodibur/ioBroker.schwoerer-ventcube"
+ },
+ {
+  "name": "script-restore",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ipod86/ioBroker.script-restore/main/io-package.json",
+  "repo": "https://github.com/ipod86/ioBroker.script-restore"
+ },
+ {
+  "name": "seko",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.seko/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.seko"
+ },
+ {
+  "name": "selverf",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Rintrium/ioBroker.selverf/master/io-package.json",
+  "repo": "https://github.com/Rintrium/ioBroker.selverf"
+ },
+ {
+  "name": "semp",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.semp/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.semp"
+ },
+ {
+  "name": "senec",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/nobl/ioBroker.senec/master/io-package.json",
+  "repo": "https://github.com/nobl/ioBroker.senec"
+ },
+ {
+  "name": "sensebox",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/AlCalzone/ioBroker.sensebox/master/io-package.json",
+  "repo": "https://github.com/AlCalzone/ioBroker.sensebox"
+ },
+ {
+  "name": "seplos-v3-sniffer",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/DpunktS/ioBroker.seplos-v3-sniffer/main/io-package.json",
+  "repo": "https://github.com/DpunktS/ioBroker.seplos-v3-sniffer"
+ },
+ {
+  "name": "seq",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.seq/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.seq"
+ },
+ {
+  "name": "serial-gps",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.serial-gps/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.serial-gps"
+ },
+ {
+  "name": "shelly",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.shelly/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.shelly"
+ },
+ {
+  "name": "shrdzm",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/mcm4iob/ioBroker.shrdzm/main/io-package.json",
+  "repo": "https://github.com/mcm4iob/ioBroker.shrdzm"
+ },
+ {
+  "name": "shuttercontrol",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.shuttercontrol/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.shuttercontrol"
+ },
+ {
+  "name": "sia",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/schmupu/ioBroker.sia/master/io-package.json",
+  "repo": "https://github.com/schmupu/ioBroker.sia"
+ },
+ {
+  "name": "siegenia",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.siegenia/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.siegenia"
+ },
+ {
+  "name": "sigenergy",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ssbingo/ioBroker.sigenergy/main/io-package.json",
+  "repo": "https://github.com/ssbingo/ioBroker.sigenergy"
+ },
+ {
+  "name": "signal-cmb",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/derAlff/ioBroker.signal-cmb/master/io-package.json",
+  "repo": "https://github.com/derAlff/ioBroker.signal-cmb"
+ },
+ {
+  "name": "signifylights",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/disaster123/ioBroker.signifylights/main/io-package.json",
+  "repo": "https://github.com/disaster123/ioBroker.signifylights"
+ },
+ {
+  "name": "simple-api",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.simple-api/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.simple-api"
+ },
+ {
+  "name": "simple-proxy-manager",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/lubepi/ioBroker.simple-proxy-manager/main/io-package.json",
+  "repo": "https://github.com/lubepi/ioBroker.simple-proxy-manager"
+ },
+ {
+  "name": "skiinfo",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.skiinfo/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.skiinfo"
+ },
+ {
+  "name": "slideshow",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/gaudes/ioBroker.slideshow/main/io-package.json",
+  "repo": "https://github.com/gaudes/ioBroker.slideshow"
+ },
+ {
+  "name": "sma-em",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.sma-em/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.sma-em"
+ },
+ {
+  "name": "smappee",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.smappee/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.smappee"
+ },
+ {
+  "name": "smart-eq",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.smart-eq/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.smart-eq"
+ },
+ {
+  "name": "smartcontrol",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.smartcontrol/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.smartcontrol"
+ },
+ {
+  "name": "smartfriends",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Black-Thunder/ioBroker.smartfriends/master/io-package.json",
+  "repo": "https://github.com/Black-Thunder/ioBroker.smartfriends"
+ },
+ {
+  "name": "smartgarden",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/jpgorganizer/ioBroker.smartgarden/master/io-package.json",
+  "repo": "https://github.com/jpgorganizer/ioBroker.smartgarden"
+ },
+ {
+  "name": "smartloadmanager",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/quorle/ioBroker.smartloadmanager/main/io-package.json",
+  "repo": "https://github.com/quorle/ioBroker.smartloadmanager"
+ },
+ {
+  "name": "smartm",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/strulli85/ioBroker.smartm/main/io-package.json",
+  "repo": "https://github.com/strulli85/ioBroker.smartm"
+ },
+ {
+  "name": "smartmeter",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.smartmeter/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.smartmeter"
+ },
+ {
+  "name": "smartthings",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.smartthings/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.smartthings"
+ },
+ {
+  "name": "smoothed",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/BenAhrdt/ioBroker.smoothed/main/io-package.json",
+  "repo": "https://github.com/BenAhrdt/ioBroker.smoothed"
+ },
+ {
+  "name": "snips",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.snips/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.snips"
+ },
+ {
+  "name": "snmp",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.snmp/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.snmp"
+ },
+ {
+  "name": "socketio",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.socketio/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.socketio"
+ },
+ {
+  "name": "sofarcloud",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ltspicer/ioBroker.sofarcloud/main/io-package.json",
+  "repo": "https://github.com/ltspicer/ioBroker.sofarcloud"
+ },
+ {
+  "name": "solaredge",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.solaredge/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.solaredge"
+ },
+ {
+  "name": "solarlog",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.solarlog/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.solarlog"
+ },
+ {
+  "name": "solarmanpv",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/raschy/ioBroker.solarmanpv/main/io-package.json",
+  "repo": "https://github.com/raschy/ioBroker.solarmanpv"
+ },
+ {
+  "name": "solarprognose",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.solarprognose/main/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.solarprognose"
+ },
+ {
+  "name": "solarviewdatareader",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/afuerhoff/ioBroker.solarviewdatareader/master/io-package.json",
+  "repo": "https://github.com/afuerhoff/ioBroker.solarviewdatareader"
+ },
+ {
+  "name": "solarwetter",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.solarwetter/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.solarwetter"
+ },
+ {
+  "name": "solax",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.solax/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.solax"
+ },
+ {
+  "name": "solectrus-influxdb",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/patricknitsch/ioBroker.solectrus-influxdb/main/io-package.json",
+  "repo": "https://github.com/patricknitsch/ioBroker.solectrus-influxdb"
+ },
+ {
+  "name": "soliscloud",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.soliscloud/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.soliscloud"
+ },
+ {
+  "name": "sonnen",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.sonnen/master/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.sonnen"
+ },
+ {
+  "name": "sonnen-charger",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ChrisWbb/ioBroker.sonnen-charger/main/io-package.json",
+  "repo": "https://github.com/ChrisWbb/ioBroker.sonnen-charger"
+ },
+ {
+  "name": "sonoff",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.sonoff/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.sonoff"
+ },
+ {
+  "name": "sonos",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.sonos/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.sonos"
+ },
+ {
+  "name": "sonus",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.sonus/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.sonus"
+ },
+ {
+  "name": "sony-bravia",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.sony-bravia/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.sony-bravia"
+ },
+ {
+  "name": "sourceanalytix",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.sourceanalytix/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.sourceanalytix"
+ },
+ {
+  "name": "speedport",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/hacki11/ioBroker.speedport/master/io-package.json",
+  "repo": "https://github.com/hacki11/ioBroker.speedport"
+ },
+ {
+  "name": "spotify-premium",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.spotify-premium/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.spotify-premium"
+ },
+ {
+  "name": "sprinklecontrol",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/Dirk-Peter-md/ioBroker.sprinklecontrol/master/io-package.json",
+  "repo": "https://github.com/Dirk-Peter-md/ioBroker.sprinklecontrol"
+ },
+ {
+  "name": "sql",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.sql/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.sql"
+ },
+ {
+  "name": "squeezeboxrpc",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.squeezeboxrpc/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.squeezeboxrpc"
+ },
+ {
+  "name": "srm",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.srm/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.srm"
+ },
+ {
+  "name": "starline",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.starline/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.starline"
+ },
+ {
+  "name": "statistics",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.statistics/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.statistics"
+ },
+ {
+  "name": "steam",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/bloop16/ioBroker.steam/main/io-package.json",
+  "repo": "https://github.com/bloop16/ioBroker.steam"
+ },
+ {
+  "name": "stiebel-isg",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.stiebel-isg/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.stiebel-isg"
+ },
+ {
+  "name": "stockmarket",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/waoler/ioBroker.stockmarket/master/io-package.json",
+  "repo": "https://github.com/waoler/ioBroker.stockmarket"
+ },
+ {
+  "name": "sun2000",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/bolliy/ioBroker.sun2000/main/io-package.json",
+  "repo": "https://github.com/bolliy/ioBroker.sun2000"
+ },
+ {
+  "name": "sun2000-modbus",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/daolis/ioBroker.sun2000-modbus/main/io-package.json",
+  "repo": "https://github.com/daolis/ioBroker.sun2000-modbus"
+ },
+ {
+  "name": "sureflap",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Sickboy78/ioBroker.sureflap/master/io-package.json",
+  "repo": "https://github.com/Sickboy78/ioBroker.sureflap"
+ },
+ {
+  "name": "swiss-weather-api",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/baerengraben/ioBroker.swiss-weather-api/master/io-package.json",
+  "repo": "https://github.com/baerengraben/ioBroker.swiss-weather-api"
+ },
+ {
+  "name": "synochat",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/phoeluga/ioBroker.synochat/master/io-package.json",
+  "repo": "https://github.com/phoeluga/ioBroker.synochat"
+ },
+ {
+  "name": "synology",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.synology/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.synology"
+ },
+ {
+  "name": "systeminfo",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.systeminfo/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.systeminfo"
+ },
+ {
+  "name": "ta-blnet",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/weberk/ioBroker.ta-blnet/main/io-package.json",
+  "repo": "https://github.com/weberk/ioBroker.ta-blnet"
+ },
+ {
+  "name": "tado",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.tado/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.tado"
+ },
+ {
+  "name": "tagesschau",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.tagesschau/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.tagesschau"
+ },
+ {
+  "name": "tahoma",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Excodibur/ioBroker.tahoma/master/io-package.json",
+  "repo": "https://github.com/Excodibur/ioBroker.tahoma"
+ },
+ {
+  "name": "tankerkoenig",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tankerkoenig/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.tankerkoenig"
+ },
+ {
+  "name": "tapo",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.tapo/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.tapo"
+ },
+ {
+  "name": "tedee",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.tedee/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.tedee"
+ },
+ {
+  "name": "telegram",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.telegram/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.telegram"
+ },
+ {
+  "name": "telegram-menu",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/MiRo1310/ioBroker.telegram-menu/main/io-package.json",
+  "repo": "https://github.com/MiRo1310/ioBroker.telegram-menu"
+ },
+ {
+  "name": "teltonika",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.teltonika/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.teltonika"
+ },
+ {
+  "name": "terminal",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.terminal/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.terminal"
+ },
+ {
+  "name": "tesla-motors",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tesla-motors/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.tesla-motors"
+ },
+ {
+  "name": "tesla-wallconnector3",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/nobl/ioBroker.tesla-wallconnector3/main/io-package.json",
+  "repo": "https://github.com/nobl/ioBroker.tesla-wallconnector3"
+ },
+ {
+  "name": "teslafi",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/hombach/ioBroker.teslafi/master/io-package.json",
+  "repo": "https://github.com/hombach/ioBroker.teslafi"
+ },
+ {
+  "name": "text2command",
+  "type": "logic",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.text2command/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.text2command"
+ },
+ {
+  "name": "tibberlink",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/hombach/ioBroker.tibberlink/master/io-package.json",
+  "repo": "https://github.com/hombach/ioBroker.tibberlink"
+ },
+ {
+  "name": "tidy",
+  "type": "storage",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.tidy/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.tidy"
+ },
+ {
+  "name": "tileboard",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.tileboard/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.tileboard"
+ },
+ {
+  "name": "time-switch",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/walli545/ioBroker.time-switch/master/io-package.json",
+  "repo": "https://github.com/walli545/ioBroker.time-switch"
+ },
+ {
+  "name": "tinker",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.tinker/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.tinker"
+ },
+ {
+  "name": "tino",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/bowao/ioBroker.tino/master/io-package.json",
+  "repo": "https://github.com/bowao/ioBroker.tino"
+ },
+ {
+  "name": "tinymqttbroker",
+  "type": "protocols",
+  "metaUrl": "https://raw.githubusercontent.com/HGlab01/ioBroker.tinymqttbroker/main/io-package.json",
+  "repo": "https://github.com/HGlab01/ioBroker.tinymqttbroker"
+ },
+ {
+  "name": "tinyrx4",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/bowao/ioBroker.tinyrx4/master/io-package.json",
+  "repo": "https://github.com/bowao/ioBroker.tinyrx4"
+ },
+ {
+  "name": "toyota",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.toyota/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.toyota"
+ },
+ {
+  "name": "tr-064",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tr-064/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.tr-064"
+ },
+ {
+  "name": "traccar",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.traccar/master/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.traccar"
+ },
+ {
+  "name": "tractive-gps",
+  "type": "geoposition",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tractive-gps/main/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.tractive-gps"
+ },
+ {
+  "name": "tradfri",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/AlCalzone/ioBroker.tradfri/master/io-package.json",
+  "repo": "https://github.com/AlCalzone/ioBroker.tradfri"
+ },
+ {
+  "name": "trashschedule",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.trashschedule/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.trashschedule"
+ },
+ {
+  "name": "trivum",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/TheBam1990/ioBroker.trivum/main/io-package.json",
+  "repo": "https://github.com/TheBam1990/ioBroker.trivum"
+ },
+ {
+  "name": "tronity",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/tronity/ioBroker.tronity/main/io-package.json",
+  "repo": "https://github.com/tronity/ioBroker.tronity"
+ },
+ {
+  "name": "tunnelbroker-endpoint-updater",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/wattnpapa/ioBroker.tunnelbroker-endpoint-updater/master/io-package.json",
+  "repo": "https://github.com/wattnpapa/ioBroker.tunnelbroker-endpoint-updater"
+ },
+ {
+  "name": "tuya",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/Apollon77/ioBroker.tuya/master/io-package.json",
+  "repo": "https://github.com/Apollon77/ioBroker.tuya"
+ },
+ {
+  "name": "tvprogram",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.tvprogram/master/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.tvprogram"
+ },
+ {
+  "name": "tvspielfilm",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.tvspielfilm/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.tvspielfilm"
+ },
+ {
+  "name": "twinkly",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/patrickbs96/ioBroker.twinkly/master/io-package.json",
+  "repo": "https://github.com/patrickbs96/ioBroker.twinkly"
+ },
+ {
+  "name": "ultrahuman",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/SmarterPapa/ioBroker.ultrahuman/main/io-package.json",
+  "repo": "https://github.com/SmarterPapa/ioBroker.ultrahuman"
+ },
+ {
+  "name": "unifi",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.unifi/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.unifi"
+ },
+ {
+  "name": "unifi-network",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.unifi-network/main/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.unifi-network"
+ },
+ {
+  "name": "unifi-protect",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.unifi-protect/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.unifi-protect"
+ },
+ {
+  "name": "unraid",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/ingel81/ioBroker.unraid/master/io-package.json",
+  "repo": "https://github.com/ingel81/ioBroker.unraid"
+ },
+ {
+  "name": "upnp",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.upnp/master/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.upnp"
+ },
+ {
+  "name": "uv-protect",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/simatec/ioBroker.uv-protect/master/io-package.json",
+  "repo": "https://github.com/simatec/ioBroker.uv-protect"
+ },
+ {
+  "name": "vaillant",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.vaillant/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.vaillant"
+ },
+ {
+  "name": "valloxmv",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/hacki11/ioBroker.valloxmv/master/io-package.json",
+  "repo": "https://github.com/hacki11/ioBroker.valloxmv"
+ },
+ {
+  "name": "valuetrackerovertime",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/Omega236/ioBroker.valuetrackerovertime/master/io-package.json",
+  "repo": "https://github.com/Omega236/ioBroker.valuetrackerovertime"
+ },
+ {
+  "name": "vbus-gw",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/pdbjjens/ioBroker.vbus-gw/main/io-package.json",
+  "repo": "https://github.com/pdbjjens/ioBroker.vbus-gw"
+ },
+ {
+  "name": "vds2465-server",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/Hirsch-DE/ioBroker.vds2465-server/main/io-package.json",
+  "repo": "https://github.com/Hirsch-DE/ioBroker.vds2465-server"
+ },
+ {
+  "name": "vedirect",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.vedirect/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.vedirect"
+ },
+ {
+  "name": "velux",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.velux/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.velux"
+ },
+ {
+  "name": "vesync",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.vesync/main/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.vesync"
+ },
+ {
+  "name": "victron-cerbo",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.victron-cerbo/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.victron-cerbo"
+ },
+ {
+  "name": "viessmann",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/misanorot/ioBroker.viessmann/master/io-package.json",
+  "repo": "https://github.com/misanorot/ioBroker.viessmann"
+ },
+ {
+  "name": "viessmannapi",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.viessmannapi/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.viessmannapi"
+ },
+ {
+  "name": "virtualpowermeter",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Omega236/ioBroker.virtualpowermeter/master/io-package.json",
+  "repo": "https://github.com/Omega236/ioBroker.virtualpowermeter"
+ },
+ {
+  "name": "vis",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis"
+ },
+ {
+  "name": "vis-2",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2/master/packages/iobroker.vis-2/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2/master/packages/iobroker.vis-2/io-package.json"
+ },
+ {
+  "name": "vis-2-widgets-collection",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/Steiger04/ioBroker.vis-2-widgets-collection/main/io-package.json",
+  "repo": "https://github.com/Steiger04/ioBroker.vis-2-widgets-collection"
+ },
+ {
+  "name": "vis-2-widgets-energy",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2-widgets-energy/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2-widgets-energy"
+ },
+ {
+  "name": "vis-2-widgets-gauges",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2-widgets-gauges/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2-widgets-gauges"
+ },
+ {
+  "name": "vis-2-widgets-icontwo",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.vis-2-widgets-icontwo/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.vis-2-widgets-icontwo"
+ },
+ {
+  "name": "vis-2-widgets-inventwo",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.vis-2-widgets-inventwo/main/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo"
+ },
+ {
+  "name": "vis-2-widgets-jaeger-design",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design"
+ },
+ {
+  "name": "vis-2-widgets-material",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2-widgets-material/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2-widgets-material"
+ },
+ {
+  "name": "vis-2-widgets-ovarious",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.vis-2-widgets-ovarious/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.vis-2-widgets-ovarious"
+ },
+ {
+  "name": "vis-2-widgets-radar-trap",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/Steiger04/ioBroker.vis-2-widgets-radar-trap/main/io-package.json",
+  "repo": "https://github.com/Steiger04/ioBroker.vis-2-widgets-radar-trap"
+ },
+ {
+  "name": "vis-2-widgets-rssfeed",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.vis-2-widgets-rssfeed/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.vis-2-widgets-rssfeed"
+ },
+ {
+  "name": "vis-2-widgets-sigenergy",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/main/io-package.json",
+  "repo": "https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy"
+ },
+ {
+  "name": "vis-2-widgets-sweethome3d",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-2-widgets-sweethome3d/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-2-widgets-sweethome3d"
+ },
+ {
+  "name": "vis-2-widgets-tibberlink",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ssbingo/ioBroker.vis-2-widgets-tibberlink/main/io-package.json",
+  "repo": "https://github.com/ssbingo/ioBroker.vis-2-widgets-tibberlink"
+ },
+ {
+  "name": "vis-2-widgets-weather-and-heating",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating"
+ },
+ {
+  "name": "vis-3dmodel",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/Excodibur/ioBroker.vis-3dmodel/master/io-package.json",
+  "repo": "https://github.com/Excodibur/ioBroker.vis-3dmodel"
+ },
+ {
+  "name": "vis-bars",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-bars/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-bars"
+ },
+ {
+  "name": "vis-canvas-gauges",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-canvas-gauges/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-canvas-gauges"
+ },
+ {
+  "name": "vis-colorpicker",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-colorpicker/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-colorpicker"
+ },
+ {
+  "name": "vis-fancyswitch",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-fancyswitch/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-fancyswitch"
+ },
+ {
+  "name": "vis-google-fonts",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-google-fonts/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-google-fonts"
+ },
+ {
+  "name": "vis-history",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-history/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-history"
+ },
+ {
+  "name": "vis-homekittiles",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/Standarduser/ioBroker.vis-homekittiles/main/io-package.json",
+  "repo": "https://github.com/Standarduser/ioBroker.vis-homekittiles"
+ },
+ {
+  "name": "vis-hqwidgets",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-hqwidgets/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-hqwidgets"
+ },
+ {
+  "name": "vis-icontwo",
+  "type": "visualization-icons",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.vis-icontwo/master/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.vis-icontwo"
+ },
+ {
+  "name": "vis-inventwo",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/inventwo/ioBroker.vis-inventwo/master/io-package.json",
+  "repo": "https://github.com/inventwo/ioBroker.vis-inventwo"
+ },
+ {
+  "name": "vis-jqui-mfd",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-jqui-mfd/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-jqui-mfd"
+ },
+ {
+  "name": "vis-jsontemplate",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/oweitman/ioBroker.vis-jsontemplate/main/io-package.json",
+  "repo": "https://github.com/oweitman/ioBroker.vis-jsontemplate"
+ },
+ {
+  "name": "vis-justgage",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.vis-justgage/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.vis-justgage"
+ },
+ {
+  "name": "vis-keyboard",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-keyboard/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-keyboard"
+ },
+ {
+  "name": "vis-lcars",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-lcars/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-lcars"
+ },
+ {
+  "name": "vis-map",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-map/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-map"
+ },
+ {
+  "name": "vis-material",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.vis-material/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.vis-material"
+ },
+ {
+  "name": "vis-material-advanced",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.vis-material-advanced/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.vis-material-advanced"
+ },
+ {
+  "name": "vis-material-webfont",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/om2804/ioBroker.vis-material-webfont/master/io-package.json",
+  "repo": "https://github.com/om2804/ioBroker.vis-material-webfont"
+ },
+ {
+  "name": "vis-materialdesign",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.vis-materialdesign/master/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.vis-materialdesign"
+ },
+ {
+  "name": "vis-metro",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-metro/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-metro"
+ },
+ {
+  "name": "vis-players",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.vis-players/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.vis-players"
+ },
+ {
+  "name": "vis-plumb",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-plumb/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-plumb"
+ },
+ {
+  "name": "vis-rgraph",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-rgraph/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-rgraph"
+ },
+ {
+  "name": "vis-timeandweather",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.vis-timeandweather/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.vis-timeandweather"
+ },
+ {
+  "name": "vis-weather",
+  "type": "visualization-widgets",
+  "metaUrl": "https://raw.githubusercontent.com/rg-engineering/ioBroker.vis-weather/master/io-package.json",
+  "repo": "https://github.com/rg-engineering/ioBroker.vis-weather"
+ },
+ {
+  "name": "vivitek",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/Bannsaenger/ioBroker.vivitek/master/io-package.json",
+  "repo": "https://github.com/Bannsaenger/ioBroker.vivitek"
+ },
+ {
+  "name": "vofo-speedtest",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.vofo-speedtest/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.vofo-speedtest"
+ },
+ {
+  "name": "voltoplus",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/Jey-Cee/ioBroker.voltoplus/main/io-package.json",
+  "repo": "https://github.com/Jey-Cee/ioBroker.voltoplus"
+ },
+ {
+  "name": "volumio",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/a-i-ks/ioBroker.volumio/master/io-package.json",
+  "repo": "https://github.com/a-i-ks/ioBroker.volumio"
+ },
+ {
+  "name": "volvo",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.volvo/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.volvo"
+ },
+ {
+  "name": "vr200",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/Eisbaeeer/ioBroker.vr200/master/io-package.json",
+  "repo": "https://github.com/Eisbaeeer/ioBroker.vr200"
+ },
+ {
+  "name": "vw-connect",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.vw-connect/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.vw-connect"
+ },
+ {
+  "name": "wallpanel",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/xXBJXx/ioBroker.wallpanel/main/io-package.json",
+  "repo": "https://github.com/xXBJXx/ioBroker.wallpanel"
+ },
+ {
+  "name": "wamo",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/smarthausleben/ioBroker.wamo/main/io-package.json",
+  "repo": "https://github.com/smarthausleben/ioBroker.wamo"
+ },
+ {
+  "name": "warp",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/pottio/ioBroker.warp/main/io-package.json",
+  "repo": "https://github.com/pottio/ioBroker.warp"
+ },
+ {
+  "name": "waterkotte-easycon",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/theknut/ioBroker.waterkotte-easycon/main/io-package.json",
+  "repo": "https://github.com/theknut/ioBroker.waterkotte-easycon"
+ },
+ {
+  "name": "wattcycle",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.wattcycle/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.wattcycle"
+ },
+ {
+  "name": "weather-warnings",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ticaki/ioBroker.weather-warnings/main/io-package.json",
+  "repo": "https://github.com/ticaki/ioBroker.weather-warnings"
+ },
+ {
+  "name": "weatherflow_udp",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/woessmich/ioBroker.weatherflow_udp/master/io-package.json",
+  "repo": "https://github.com/woessmich/ioBroker.weatherflow_udp"
+ },
+ {
+  "name": "weatherflow-tempest-api",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/Scrounger/ioBroker.weatherflow-tempest-api/main/io-package.json",
+  "repo": "https://github.com/Scrounger/ioBroker.weatherflow-tempest-api"
+ },
+ {
+  "name": "weathersense",
+  "type": "metering",
+  "metaUrl": "https://raw.githubusercontent.com/ltspicer/ioBroker.weathersense/main/io-package.json",
+  "repo": "https://github.com/ltspicer/ioBroker.weathersense"
+ },
+ {
+  "name": "weatherunderground",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.weatherunderground/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.weatherunderground"
+ },
+ {
+  "name": "web",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.web/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.web"
+ },
+ {
+  "name": "web-speedy",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.web-speedy/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.web-speedy"
+ },
+ {
+  "name": "webcal",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/dirkhe/ioBroker.webcal/master/io-package.json",
+  "repo": "https://github.com/dirkhe/ioBroker.webcal"
+ },
+ {
+  "name": "weblogin",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/Vertumnus/ioBroker.weblogin/master/io-package.json",
+  "repo": "https://github.com/Vertumnus/ioBroker.weblogin"
+ },
+ {
+  "name": "webui",
+  "type": "visualization",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.webui/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.webui"
+ },
+ {
+  "name": "webuntis",
+  "type": "date-and-time",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.webuntis/main/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.webuntis"
+ },
+ {
+  "name": "weishaupt-wem",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.weishaupt-wem/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.weishaupt-wem"
+ },
+ {
+  "name": "welcome",
+  "type": "general",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.welcome/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.welcome"
+ },
+ {
+  "name": "whatsapp-cmb",
+  "type": "messaging",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.whatsapp-cmb/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.whatsapp-cmb"
+ },
+ {
+  "name": "wiegand-tcpip",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/kBrausew/ioBroker.wiegand-tcpip/master/io-package.json",
+  "repo": "https://github.com/kBrausew/ioBroker.wiegand-tcpip"
+ },
+ {
+  "name": "wiffi-wz",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/t4qjXH8N/ioBroker.wiffi-wz/master/io-package.json",
+  "repo": "https://github.com/t4qjXH8N/ioBroker.wiffi-wz"
+ },
+ {
+  "name": "wifilight",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.wifilight/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.wifilight"
+ },
+ {
+  "name": "wiobrowser",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/Bettman66/ioBroker.wiobrowser/master/io-package.json",
+  "repo": "https://github.com/Bettman66/ioBroker.wiobrowser"
+ },
+ {
+  "name": "wireguard",
+  "type": "infrastructure",
+  "metaUrl": "https://raw.githubusercontent.com/Grizzelbee/ioBroker.wireguard/main/io-package.json",
+  "repo": "https://github.com/Grizzelbee/ioBroker.wireguard"
+ },
+ {
+  "name": "wireless-mbus",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/lvogt/ioBroker.wireless-mbus/master/io-package.json",
+  "repo": "https://github.com/lvogt/ioBroker.wireless-mbus"
+ },
+ {
+  "name": "wireless-settings",
+  "type": "network",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.wireless-settings/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.wireless-settings"
+ },
+ {
+  "name": "withings",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.withings/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.withings"
+ },
+ {
+  "name": "witmotion",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.witmotion/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.witmotion"
+ },
+ {
+  "name": "wlanthermo-nano",
+  "type": "household",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.wlanthermo-nano/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.wlanthermo-nano"
+ },
+ {
+  "name": "wled",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/DrozmotiX/ioBroker.wled/main/io-package.json",
+  "repo": "https://github.com/DrozmotiX/ioBroker.wled"
+ },
+ {
+  "name": "wmswebcontrol",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.wmswebcontrol/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.wmswebcontrol"
+ },
+ {
+  "name": "wolf",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.wolf/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.wolf"
+ },
+ {
+  "name": "wolf-smartset",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.wolf-smartset/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.wolf-smartset"
+ },
+ {
+  "name": "worx",
+  "type": "garden",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.worx/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.worx"
+ },
+ {
+  "name": "ws",
+  "type": "communication",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.ws/main/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.ws"
+ },
+ {
+  "name": "x-touch",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/Bannsaenger/ioBroker.x-touch/master/io-package.json",
+  "repo": "https://github.com/Bannsaenger/ioBroker.x-touch"
+ },
+ {
+  "name": "xbox",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/foxriver76/ioBroker.xbox/master/io-package.json",
+  "repo": "https://github.com/foxriver76/ioBroker.xbox"
+ },
+ {
+  "name": "xiaomi-gateway3",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/lasthead0/ioBroker.xiaomi-gateway3/master/io-package.json",
+  "repo": "https://github.com/lasthead0/ioBroker.xiaomi-gateway3"
+ },
+ {
+  "name": "xs1",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.xs1/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.xs1"
+ },
+ {
+  "name": "xsense",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.xsense/main/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.xsense"
+ },
+ {
+  "name": "xterm",
+  "type": "utility",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.xterm/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.xterm"
+ },
+ {
+  "name": "yahka",
+  "type": "iot-systems",
+  "metaUrl": "https://raw.githubusercontent.com/jensweigele/ioBroker.yahka/master/io-package.json",
+  "repo": "https://github.com/jensweigele/ioBroker.yahka"
+ },
+ {
+  "name": "yahoo-stock-market",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/Newan/ioBroker.yahoo-stock-market/main/io-package.json",
+  "repo": "https://github.com/Newan/ioBroker.yahoo-stock-market"
+ },
+ {
+  "name": "yamaha",
+  "type": "multimedia",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.yamaha/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.yamaha"
+ },
+ {
+  "name": "yeelight-2",
+  "type": "lighting",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.yeelight-2/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.yeelight-2"
+ },
+ {
+  "name": "youtube",
+  "type": "misc-data",
+  "metaUrl": "https://raw.githubusercontent.com/klein0r/ioBroker.youtube/master/io-package.json",
+  "repo": "https://github.com/klein0r/ioBroker.youtube"
+ },
+ {
+  "name": "yr",
+  "type": "weather",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.yr/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.yr"
+ },
+ {
+  "name": "zehnder-cloud",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/TA2k/ioBroker.zehnder-cloud/master/io-package.json",
+  "repo": "https://github.com/TA2k/ioBroker.zehnder-cloud"
+ },
+ {
+  "name": "zendure-solarflow",
+  "type": "energy",
+  "metaUrl": "https://raw.githubusercontent.com/nograx/ioBroker.zendure-solarflow/main/io-package.json",
+  "repo": "https://github.com/nograx/ioBroker.zendure-solarflow"
+ },
+ {
+  "name": "zigbee",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/ioBroker/ioBroker.zigbee/master/io-package.json",
+  "repo": "https://github.com/ioBroker/ioBroker.zigbee"
+ },
+ {
+  "name": "zigbee2mqtt",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.zigbee2mqtt/main/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.zigbee2mqtt"
+ },
+ {
+  "name": "zoe2",
+  "type": "vehicle",
+  "metaUrl": "https://raw.githubusercontent.com/fungus75/ioBroker.zoe2/master/io-package.json",
+  "repo": "https://github.com/fungus75/ioBroker.zoe2"
+ },
+ {
+  "name": "zoneminder",
+  "type": "alarm",
+  "metaUrl": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.zoneminder/master/io-package.json",
+  "repo": "https://github.com/iobroker-community-adapters/ioBroker.zoneminder"
+ },
+ {
+  "name": "zont",
+  "type": "climate-control",
+  "metaUrl": "https://raw.githubusercontent.com/kirovilya/ioBroker.zont/master/io-package.json",
+  "repo": "https://github.com/kirovilya/ioBroker.zont"
+ },
+ {
+  "name": "zwavews",
+  "type": "hardware",
+  "metaUrl": "https://raw.githubusercontent.com/arteck/ioBroker.zwavews/main/io-package.json",
+  "repo": "https://github.com/arteck/ioBroker.zwavews"
+ },
+ {
+  "name": "zwift",
+  "type": "health",
+  "metaUrl": "https://raw.githubusercontent.com/Flixhummel/ioBroker.zwift/main/io-package.json",
+  "repo": "https://github.com/Flixhummel/ioBroker.zwift"
+ }
+]

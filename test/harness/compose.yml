@@ -1,0 +1,44 @@
+# Isoliertes Integrations-Harness — Meilenstein M0.
+# HART isoliert von jedem bestehenden Produktivsystem:
+#   - eigenes internes Docker-Netz (kein Zugang zu externen Netzen)
+#   - dedizierte DDS-Domain 142  -> kein Cross-Domain-Traffic
+#   - Dev-Ports nur auf 127.0.0.1, Range 63xxx (nie 6379/9000/9001)
+#   - Discovery unicast/loopback, KEIN Multicast
+#   - ephemeres iobroker-data pro Lauf (Volume)
+#
+# Hinweis: resp-shim-Image entsteht in Phase 0; bis dahin ist dies das
+# prod-safe Gerüst, gegen das der Scanner und die Struktur geprüft werden.
+
+name: dds4iob-test
+
+networks:
+  dds4iob-test:
+    internal: true        # kein Routing nach außen -> kann Prod nicht erreichen
+
+volumes:
+  iob-data:               # ephemer, pro Lauf neu
+
+services:
+  resp-shim:
+    build: { context: ../.., dockerfile: docker/resp-shim.Dockerfile }
+    environment:
+      DDS_DOMAIN_ID: "142"
+      ZERODDS_DISCOVERY: "unicast-localhost"
+      RESP_BIND: "0.0.0.0:63790"
+    ports:
+      - "127.0.0.1:63790:63790"
+    networks: [dds4iob-test]
+
+  js-controller:
+    # Frisch initialisierter Controller aus reference/, zeigt NUR auf den Shim.
+    build: { context: ../.., dockerfile: docker/js-controller-test.Dockerfile }
+    depends_on: [resp-shim]
+    environment:
+      # iobroker.json -> objects/states.type=redis, host=resp-shim, port=63790
+      IOB_OBJECTS_HOST: "resp-shim"
+      IOB_OBJECTS_PORT: "63790"
+      IOB_STATES_HOST: "resp-shim"
+      IOB_STATES_PORT: "63790"
+    volumes:
+      - iob-data:/opt/iobroker/iobroker-data
+    networks: [dds4iob-test]

@@ -1,0 +1,714 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Encoding / Sprache (robust für pdflatex) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+
+% --- Layout / Hilfen ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!45!black,citecolor=blue!50!black]{hyperref}
+\usepackage{underscore} % erlaubt _ wörtlich in \texttt{}; NACH hyperref laden
+\sloppy
+
+% --- Stil ---
+\definecolor{tagcol}{HTML}{1F6F43}
+\definecolor{codebg}{HTML}{F5F5F2}
+\definecolor{kw}{HTML}{8000A0}
+\definecolor{cmt}{HTML}{6A737D}
+\definecolor{str}{HTML}{1F6F43}
+\newcommand{\tg}[1]{\textcolor{tagcol}{\texttt{#1}}}      % Git-Tag
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[1]{{\small\ttfamily #1}}                 % Quell-Pfad
+
+\lstdefinestyle{box}{
+  backgroundcolor=\color{codebg}, basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{kw}\bfseries, commentstyle=\color{cmt}\itshape,
+  stringstyle=\color{str}, showstringspaces=false, breaklines=true,
+  frame=single, framerule=0pt, rulecolor=\color{codebg}, xleftmargin=6pt,
+  framexleftmargin=6pt, aboveskip=6pt, belowskip=2pt, columns=fullflexible,
+  literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {ß}{{\ss}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {→}{{$\to$}}1
+}
+\lstdefinelanguage{Rust}{
+  morekeywords={pub,fn,let,mut,struct,trait,impl,if,else,return,self,as,for,in,match,use,Some,None,Option,Vec,bool,u32,u64},
+  sensitive=true, morecomment=[l]{//}, morestring=[b]{"}}
+\lstdefinelanguage{JavaScript}{
+  morekeywords={await,async,import,export,const,let,var,if,else,return,this,new,function,class},
+  sensitive=true, morecomment=[l]{//}, morestring=[b]{'}, morestring=[b]{"}, morestring=[b]{`}}
+\lstset{style=box}
+
+\titleformat{\chapter}[hang]{\Huge\bfseries}{\thechapter}{1em}{}
+\setlist{nosep,leftmargin=1.4em}
+
+% Wiederkehrendes Schritt-Schema
+\newcommand{\stepblock}[5]{%
+\begin{description}[leftmargin=6.4em,style=nextline,font=\bfseries]
+  \item[Problem] #1
+  \item[Umbau] #2
+  \item[Optionen \& Wahl] #3
+  \item[Dateien] #4
+  \item[Resultat] #5
+\end{description}}
+
+\title{\textbf{ioBroker auf zeroDDS}\\[0.35em]
+\large Eine schrittweise Herleitung: vom Redis-Bus zu einem\\
+gemeinsamen OMG-DDS-Substrat}
+\author{dds4iobroker --- technischer Bericht und Begründung}
+\date{Stand: 18.\,Juni 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\small Quellpfade in diesem Dokument sind \emph{repo-relativ}
+(Projekt \texttt{dds4iobroker}). zeroDDS-Verweise zeigen auf die
+Projekt-Website (\href{https://zerodds.org/}{zerodds.org}); der Quellcode von
+zeroDDS erscheint öffentlich unter
+\href{https://github.com/zero-objects/zero-dds}{github.com/zero-objects/zero-dds}.
+\normalsize
+
+\tableofcontents
+
+% ============================================================
+\chapter{Über dieses Dokument}
+% ============================================================
+Dieser Bericht ist bewusst \emph{kein} Faktenabriss, sondern eine Herleitung. Er
+verfolgt eine einzige Frage: Lässt sich ioBroker --- eine ausgereifte, breit
+eingesetzte Smart-Home-Plattform --- auf ein modernes, gemeinsames Datensubstrat
+(OMG-DDS, in Gestalt von zeroDDS) stellen, ohne das große Adapter-Ökosystem zu
+brechen? Und wenn ja: an welcher Stelle fängt man an, warum dort, und welche
+Entscheidung trifft man an jeder Weggabelung?
+
+\paragraph{Aufbau.} Damit alle Leserinnen und Leser auf demselben Stand starten,
+gehen wir in vier Schritten vor:
+\begin{enumerate}
+  \item \textbf{ioBroker zerlegt} (Kapitel~2): Was hat ioBroker, wie ist es
+    aufgebaut, und --- besonders wichtig --- \emph{wo ist was festgelegt}? Erst
+    wenn das Bild sitzt, wird der Umbau nachvollziehbar.
+  \item \textbf{DDS \& zeroDDS eingeführt} (Kapitel~3): Was ist DDS, wie
+    funktioniert es, welche Optionen (vor allem QoS und Security) bietet es?
+  \item \textbf{Vom Ist zum Soll} (Kapitel~4): Wir legen die ioBroker-Elemente
+    und die DDS-Konzepte nebeneinander und leiten die \emph{Leitentscheidung}
+    ab, mit der der Umbau überhaupt risikoarm möglich wird.
+  \item \textbf{Der Umbau, Schritt für Schritt} (Kapitel~5): jeder Schritt in
+    derselben Struktur --- \emph{Problem, Umbau, Optionen \& Wahl, berührte
+    Dateien, Resultat (Git-Tag)}.
+\end{enumerate}
+Kapitel~6 fasst die Konfiguration zusammen, Kapitel~7 Ergebnis und Ausblick.
+
+\paragraph{Leitgedanke.} Die heutige Architektur von ioBroker ist kein Fehler ---
+sie ist die solide Bus-Technik ihrer Zeit. Unser Ziel ist nicht, etwas
+„aufzuräumen``, sondern dieselbe Idee auf ein Substrat zu stellen, das von Haus
+aus per-Topic-Sicherheit, QoS und broker-freie Verteilung mitbringt. Jeder Schritt
+ist mit einem Test belegt und durch einen Git-Tag markiert, der das Resultat
+bezeugt.
+
+% ============================================================
+\chapter{ioBroker zerlegt: was es hat und wo was festgelegt ist}
+% ============================================================
+
+\section{Das Gesamtbild}
+ioBroker besteht aus einem \textbf{Core} (dem \code{js-controller}) und vielen
+\textbf{Adaptern}. Ein Adapter ist ein eigenständiger Prozess, den der Controller
+startet, überwacht und bei Bedarf neu startet. Adapter sprechen Geräte, Clouds,
+Protokolle oder Logik an --- aber sie teilen sich \emph{einen} gemeinsamen
+Datenraum. Dieser Datenraum besteht aus zwei Datenbanken (vgl.\ die
+js-controller-Architektur):
+\begin{itemize}
+  \item \textbf{Objects-DB} --- Konfiguration, Geräte-/Adapter-Metadaten,
+    Benutzer, Gruppen. Persistent.
+  \item \textbf{States-DB} --- die eigentlichen Laufzeit-Messwerte und
+    Stellgrößen. Flüchtig, hochfrequent.
+\end{itemize}
+Hinzu kommen \textbf{Files} (vis-Projekte, Admin-Assets) und die
+\textbf{Messagebox} (Punkt-zu-Punkt-Nachrichten zwischen Instanzen, das
+\code{sendTo}). Alle vier --- States, Objects, Files, Messagebox --- laufen über
+denselben Mechanismus, was später entscheidend wird.
+
+\section{Wo ist das Backend festgelegt? Der pluggbare Selektor}
+Beide Datenbanken haben \emph{austauschbare} Backends. Welche Implementierung ein
+Adapter lädt, entscheidet ein Typ-Feld in der Konfiguration --- \code{states.type}
+bzw.\ \code{objects.type} (z.\,B.\ \code{file}, \code{jsonl}, \code{redis}). Die
+Stelle, an der das geschieht, ist überraschend schlank:
+
+\begin{lstlisting}[language=JavaScript,caption={Backend-Selektor im Adapter-Kern (\src{reference/js-controller/packages/adapter/src/lib/adapter/adapter.ts:12230})}]
+if (this._config.states?.type) {
+    this.States = (await import(`@iobroker/db-states-${this._config.states.type}`)).Client;
+}
+if (this._config.objects?.type) {
+    this.Objects = (await import(`@iobroker/db-objects-${this._config.objects.type}`)).Client;
+}
+\end{lstlisting}
+
+\noindent Das ist die wichtigste Einzelstelle des ganzen Berichts: \textbf{Hier}
+wird das Substrat gewählt. Ein neues Backend ist ein npm-Paket
+\code{@iobroker/db-states-<typ>}; kein Adapter-Code muss dafür angefasst werden.
+Diese Naht ist später unsere Eintrittstür.
+
+\section{Der Bus ist RESP --- auch ohne Redis}
+Man könnte meinen, „redis`` sei nur eine von mehreren Optionen. Tatsächlich
+sprechen \emph{alle} Backends dasselbe Drahtprotokoll: Selbst die file-/jsonl-
+Varianten fahren intern einen RESP-Server (das Redis-Wire-Protokoll). Jeder
+Adapter ist also ein RESP-Client. Die tatsächlich genutzte Kommando-Oberfläche ist
+klein und messbar:
+\begin{itemize}
+  \item \textbf{States:} \code{get} \code{set} \code{setex} \code{mget} \code{del}
+    \code{keys} \code{publish} \code{(p)subscribe} \code{(p)unsubscribe} \code{info}
+    \code{quit} \code{config} \code{client}.
+  \item \textbf{Objects zusätzlich:} \code{exists} \code{rename} \code{scan}
+    \code{sscan} \code{sadd} \code{srem} \code{eval} \code{evalsha} \code{script}.
+\end{itemize}
+Namensräume trennen die Welten sauber: States liegen unter \code{io.<id>}, Objekte
+unter \code{cfg.o.<id>}, Nachrichten unter \code{messagebox.<id>}. Ein
+\code{stateChange} ist nichts anderes als \code{PUBLISH io.<id>} an die
+\code{PSUBSCRIBE}-Abonnenten; ein \code{sendTo} ist \code{PUBLISH messagebox.<id>}.
+
+\section{Wo ist was „verordnet``?}
+Für den Umbau müssen wir wissen, \emph{wo} jede Regel wohnt:
+\begin{longtable}{@{}p{4.4cm}p{10.0cm}@{}}
+\toprule
+\textbf{Belang} & \textbf{Ort / Mechanismus} \\
+\midrule
+\endhead
+Backend-Wahl & \code{config.states.type} / \code{objects.type} (\code{iobroker.json}); Loader s.\,o. \\
+Globale Config & Objekt \code{system.config} (\code{native}: u.\,a.\ \code{secret}, Sprache, Defaults). \\
+Instanz-Config & \code{system.adapter.<name>.<n>.native} --- frei (\code{any}). \\
+UI-Schema & \code{admin/jsonConfig.json} je Adapter. \\
+Benutzer/Gruppen & Objekte \code{system.user.*} / \code{system.group.*} (Mitglieder in \code{common.members}). \\
+Rechte (ACL) & \emph{im Objekt}: \code{object.acl} mit \code{owner}, \code{ownerGroup} und 12-Bit-Flags (owner/group/others $\times$ r/w/x). \\
+Passwörter & PBKDF2-SHA256 in \code{system.user.<id>.common.password}. \\
+Secret & \emph{ein} Master-Secret in \code{system.config.native.secret}; AES-192-CBC. \\
+History-Markierung & \code{common.custom} am Objekt (history/sql/influx hängen sich daran). \\
+\bottomrule
+\end{longtable}
+
+\noindent Zwei Dinge sind hier entscheidend und werden den Umbau prägen:
+\emph{(1)} Die \textbf{ACL liegt bereits im Objekt} --- die Policy gehört also
+schon heute zum Datum, nicht zum Adapter. \emph{(2)} Die \textbf{Durchsetzung}
+dieser ACL passiert \emph{client-seitig}: \code{checkObjectRights} läuft im
+Objects-Client jedes Adapters und fällt ohne gesetzten \code{options.user} auf
+Admin zurück --- der Bus selbst erzwingt nichts. Das ist keine Schwäche der Idee,
+sondern eine Eigenschaft eines Bus, der historisch keine Per-Command-Identität
+trägt.
+
+\section{Die fünf Adapter-Archetypen}
+Hunderte Adapter, aber nur fünf Muster, wie sie mit dem Bus reden --- das macht
+die Migration handhabbar (wir migrieren Muster, nicht Einzelrepos):
+\begin{description}[leftmargin=2.2em,font=\bfseries]
+  \item[A Producer] Geräte; hochfrequenter \code{setState} (z.\,B.\ \code{hm-rpc}).
+  \item[B Logic] Pattern-Subscribe + JS-Filter; breiter Lesezugriff (\code{javascript}).
+  \item[C Persister] history/sql/influx --- drei eigenständige Historien-Adapter.
+  \item[D Interface] eigener HTTP/WS-Server + eigene Auth (\code{web}, \code{simple-api}).
+  \item[E Manager] admin/cloud --- Vertrauensanker, Rechte heute außerhalb des Bus.
+\end{description}
+
+\section{Was wir daraus mitnehmen}
+Vier Beobachtungen tragen den Rest des Berichts: \emph{(1)} Es gibt eine saubere,
+schlanke Naht für das Substrat (der Backend-Selektor). \emph{(2)} Der reale Bus ist
+RESP --- ein kompaktes, messbares Protokoll. \emph{(3)} Die Sicherheits-Policy lebt
+schon im Datum (Objekt-ACL), wird aber nur im Client geprüft. \emph{(4)} Secrets,
+Validierung und Historie sind Stellen mit klarem Verbesserungspotenzial. Mit diesem
+Bild führen wir nun DDS ein.
+
+% ============================================================
+\chapter{DDS und zeroDDS: was es ist und welche Optionen es bietet}
+% ============================================================
+Quellen zu diesem Kapitel: \href{https://zerodds.org/learn/}{zerodds.org/learn},
+\href{https://zerodds.org/how/}{/how}, \href{https://zerodds.org/layers/}{/layers},
+\href{https://zerodds.org/why/}{/why}.
+
+\section{DDS in fünf Konzepten}
+DDS (Data Distribution Service) ist ein OMG-Standard für daten-zentrierte
+Kommunikation. Der Kern lässt sich in fünf Begriffen fassen:
+\begin{description}[leftmargin=2.6em,font=\bfseries]
+  \item[Publisher] senden, \textbf{Subscriber} empfangen.
+  \item[Topic] ein benannter Kanal mit festem Datentyp; Writer und Reader finden
+    sich über \emph{Topic-Name + Typ}.
+  \item[QoS] Policies formen den Datenfluss (Verlässlichkeit, Haltbarkeit,
+    Historientiefe, Lebensdauer~\dots).
+  \item[Discovery] Teilnehmer finden einander selbst --- \textbf{kein zentraler
+    Broker}.
+\end{description}
+Das Einstiegsobjekt eines Prozesses ist der \textbf{DomainParticipant}: der
+Eintrittspunkt in eine \emph{Domain} (einen logisch getrennten Datenraum). Ein
+Participant trägt Publisher mit \code{DataWriter}n und Subscriber mit
+\code{DataReader}n; jeder Writer/Reader ist an ein Topic und einen Typ gebunden.
+
+\section{Die Schichten --- und warum das zählt}
+DDS ist ein geschichtetes System (\href{https://zerodds.org/layers/}{zerodds.org/layers}):
+ganz oben die \textbf{DCPS}-API (was der Anwendungscode aufruft), darunter
+\textbf{Discovery}, dann das \textbf{RTPS}-Drahtprotokoll, ganz unten der
+\textbf{Transport} (UDP, TCP oder Shared Memory). OMG hat diesen Stapel über mehrere
+Spezifikationen standardisiert; für uns relevant:
+\begin{longtable}{@{}p{3.6cm}p{10.6cm}@{}}
+\toprule
+\textbf{Spec} & \textbf{Rolle für unseren Umbau} \\
+\midrule
+\endhead
+DDS 1.4 (DCPS) & die API + das QoS-Modell, gegen das wir bauen. \\
+DDSI-RTPS 2.5 & das Drahtprotokoll --- echte Interoperabilität mit anderen DDS. \\
+XTypes 1.3 & Typ-Evolution ohne Leser zu brechen --- Basis für typisierte Config. \\
+DDS-Security 1.2 & Authentifizierung, \emph{Access Control}, Kryptografie, Logging --- per Topic, im Bus erzwungen. \\
+\bottomrule
+\end{longtable}
+
+\section{QoS: die Stellschrauben, die wir brauchen}
+QoS ist der Grund, warum DDS für State-Verteilung passt. Vier Policies tragen
+unseren Umbau:
+\begin{description}[leftmargin=2.6em,font=\bfseries]
+  \item[Reliability] \code{Reliable} vs.\ \code{BestEffort} --- garantierte vs.\
+    verlustarme Zustellung.
+  \item[Durability] \code{TransientLocal} hält die letzten Werte vor, sodass ein
+    \emph{spät} hinzukommender Leser sie sofort bekommt (Late-Joiner).
+  \item[History] \code{KeepLast(n)} bzw.\ \code{KeepAll} --- wie viele Samples
+    gehalten werden.
+  \item[Lifespan/Liveliness] Ablauf von Samples bzw.\ Lebendigkeits-Signale.
+\end{description}
+Die Kombination \code{TransientLocal + KeepLast(1)} reproduziert genau das, was
+ioBroker von einem State erwartet: „der letzte Wert ist sofort verfügbar, auch für
+einen Knoten, der gerade erst startet`` --- ohne zentralen Speicher.
+
+\section{Discovery ohne Broker}
+Teilnehmer kündigen sich auf einer bekannten Multicast-Adresse an (SPDP) und
+tauschen danach Endpoint-Metadaten aus (SEDP). Es gibt \emph{keinen} zentralen
+Broker, der ausfallen kann --- ein architektonischer Unterschied zum
+Redis-Multihost-Betrieb, auf den wir in Kapitel~5 zurückkommen.
+
+\section{Was zeroDDS speziell mitbringt}
+zeroDDS (\href{https://zerodds.org/why/}{zerodds.org/why}) ist eine vollständige
+OMG-DDS-Implementierung in reinem Rust, inklusive \textbf{DDS-Security 1.2} und
+Sprachbindungen für u.\,a.\ Rust, C++, C\#, Java, Python und \textbf{TypeScript}.
+Für diesen Umbau zentral:
+\begin{itemize}
+  \item \textbf{RawBytes} --- eine dynamische Byte-Payload ohne Compile-Zeit-Typ.
+    Ideal, um eine State-ID auf einen Topic-Namen und einen JSON-Wert auf die
+    Payload abzubilden.
+  \item \textbf{Offline vs.\ Live} --- \code{create\_participant\_offline} läuft
+    in-process und netzlos (stärkste Isolation für Tests); der Live-Modus nutzt
+    UDP/SPDP.
+  \item \textbf{TypeScript-Binding} --- \code{@zerodds/node} ist TS\,+\,koffi-FFI
+    auf die C-API-Shared-Lib \code{libzerodds}
+    (\href{https://zerodds.org/docs/zerodds-c-api.html}{docs/zerodds-c-api}). Das
+    ist der Pfad, über den native DDS-Teilnehmer in Node verfügbar werden.
+  \item \textbf{DDS-Security-Pipeline} --- signiertes Permissions-XML,
+    Schlüsselaustausch und Wire-Krypto
+    (\href{https://zerodds.org/docs/security-rtps.html}{docs/security-rtps},
+    \href{https://zerodds.org/docs/security-keyexchange.html}{security-keyexchange}).
+\end{itemize}
+
+% ============================================================
+\chapter{Vom Ist zum Soll: die Abbildung und die Leitentscheidung}
+% ============================================================
+
+\section{Welches ioBroker-Element wird zu welchem DDS-Konzept?}
+Mit beiden Bildern nebeneinander wird die Abbildung naheliegend:
+\begin{longtable}{@{}p{4.4cm}p{4.4cm}p{5.0cm}@{}}
+\toprule
+\textbf{ioBroker} & \textbf{DDS-Konzept} & \textbf{QoS / Anmerkung} \\
+\midrule
+\endhead
+State \code{io.<id>} & Topic + Sample & \code{TransientLocal}+\code{KeepLast(1)} (Last-Value). \\
+Object \code{cfg.o.<id>} & durables Topic & persistent, später XTypes-typisiert. \\
+stateChange (PUBLISH) & DataWriter$\to$DataReader & Pattern-Subscribe = Topic-Filter. \\
+Messagebox / sendTo & Request/Reply-Topic & DDS-RPC bzw.\ dediziertes Topic. \\
+Objekt-ACL & DDS-Security AccessControl & per-Topic, im Bus erzwungen. \\
+Master-Secret (CBC) & AEAD + Key-Exchange & per-Teilnehmer-Schlüssel statt geteilt. \\
+Redis-Multihost-Broker & SPDP/SEDP-Discovery & broker-frei, kein SPOF. \\
+\bottomrule
+\end{longtable}
+
+\section{Die Leitentscheidung: Brücke statt Urknall}
+Die naheliegende, aber riskante Variante wäre, jeden Adapter sofort auf natives DDS
+umzuschreiben. Das würde das gesamte Ökosystem (Hunderte Adapter) auf einmal
+betreffen. Stattdessen nutzen wir die zwei Beobachtungen aus Kapitel~2:
+\emph{der reale Bus ist RESP}, und \emph{es gibt einen Backend-Selektor}.
+
+\paragraph{Entscheidung.} Wir bauen einen \textbf{backend-agnostischen
+RESP-Server} in Rust, der sich wie ein Redis verhält, aber zeroDDS als Speicher-
+und Replikations-Plane nutzt. Adapter sprechen weiter RESP und merken nichts ---
+das Substrat darunter wird ausgetauscht.
+
+\paragraph{Warum so?} Drei Gründe: \emph{(1)} Risiko --- kein Adapter-Code ändert
+sich, Rollback ist ein Konfig-Flag. \emph{(2)} Messbarkeit --- die RESP-Oberfläche
+ist klein, also vollständig abdeckbar. \emph{(3)} Inkrementalität --- wir können
+Schicht für Schicht (Storage, Pub/Sub, Multi-Host, Security) nachrüsten, jede mit
+eigenem Test und Tag. Der spätere \emph{native} Pfad (jeder Adapter = eigener
+DDS-Teilnehmer) wird dadurch nicht verbaut, sondern vorbereitet (Kapitel~7).
+
+\paragraph{Der Kern-Trait.} Der ganze Server hängt an einer kleinen Abstraktion;
+das In-Memory-Backend ist nur das Test-Orakel, das DDS-Backend erfüllt denselben
+Trait:
+\begin{lstlisting}[language=Rust,caption={Die Backend-Abstraktion (\src{crates/resp-dds-server/src/store.rs})}]
+pub trait KvStore: Send + Sync {
+    fn set(&self, key: &[u8], val: Vec<u8>);
+    fn get(&self, key: &[u8]) -> Option<Vec<u8>>;
+    fn del(&self, key: &[u8]) -> bool;
+    fn exists(&self, key: &[u8]) -> bool;
+    fn keys(&self, pattern: &[u8]) -> Vec<Vec<u8>>; // Redis-Glob
+}
+\end{lstlisting}
+
+% ============================================================
+\chapter{Der Umbau, Schritt für Schritt}
+% ============================================================
+Jeder Schritt folgt derselben Struktur --- \emph{Problem, Umbau, Optionen \& Wahl,
+berührte Dateien, Resultat (Tag)}. Die Reihenfolge ist die der Herleitung: erst das
+Substrat tragfähig machen, dann den echten Controller darauf booten, dann die
+Daten-Disziplin und die Sicherheit nachrüsten.
+
+% ---------------------------------------------------------
+\section{Fundament: der RESP-Shim und das Substrat}
+% ---------------------------------------------------------
+
+\subsection{Den Bus nachbauen \tg{phase0-protocol} / \tg{phase0-pubsub}}
+\stepblock
+{Adapter brauchen einen RESP-Server, gegen den sie reden. Ohne den gibt es keinen
+Einstieg, der bestehende Adapter unverändert lässt.}
+{Ein backend-agnostischer RESP-Server (\code{resp}/\code{store}/\code{dispatch}) mit
+Pub/Sub. \code{PUBLISH io.<id>} + \code{PSUBSCRIBE} bilden \code{stateChange} ab,
+\code{messagebox.<id>} das \code{sendTo}.}
+{Eigener Parser statt fertiger Redis-Server, weil wir die Kommando-Oberfläche
+kontrollieren und später Validierung/ACL einhängen müssen --- ein externer Redis
+ließe genau das nicht zu.}
+{\src{crates/resp-dds-server/src/\{resp,store,dispatch,broker,server\}.rs}}
+{Node-Client verifiziert Cross-Connection-Pub/Sub (message/pmessage). \tg{phase0-protocol}, \tg{phase0-pubsub}}
+
+\subsection{zeroDDS einbinden \tg{phase0-dds-wired}}
+\stepblock
+{Der Shim soll perspektivisch DDS statt eines flüchtigen Speichers nutzen --- aber
+gefahrlos und ohne Netz-Nebenwirkungen im Test.}
+{zeroDDS hinter dem Cargo-Feature \code{dds}; Offline-Modus (in-process, netzlos),
+eigene Test-Domain. Inventar der ioBroker-Lua-Skripte erfasst (Views + redlock).}
+{Feature-Gate, damit der Default-Build schlank/schnell bleibt; Offline statt Live,
+weil die stärkste Isolation für frühe Tests die richtige Wahl ist.}
+{\src{crates/resp-dds-server/src/dds\_backend.rs}}
+{Dependency kompiliert, Smoke grün. \tg{phase0-dds-wired}}
+
+\subsection{Objects-Views ohne Lua \tg{phase0-objects-views}}
+\stepblock
+{ioBroker liest Objekt-Mengen über \code{getObjectView}; die mitgelieferten
+Lua-Skripte müssten wir sonst nachbauen.}
+{\code{getObjectView} hat einen vollständigen Nicht-Lua-Fallback: \code{SCRIPT LOAD}
+mit echtem SHA1 beantworten, \code{EVALSHA}-Views nativ als Range-Scan +
+JSON-/\code{common.custom}-Filter; \code{redlock} als Primary-Host-Election am
+Skript-Text erkennen.}
+{Wir implementieren \emph{nicht} die Index-Sets (\code{useSets}=false ist Default),
+weil der Scan-Fallback funktional gleichwertig und deutlich einfacher ist.}
+{\src{.../sha1.rs}, \src{.../views.rs}, \src{.../scripts.rs}}
+{Views laufen nativ. \tg{phase0-objects-views}}
+
+\subsection{Gegen den echten Client testen \tg{phase0-ioredis-verified}}
+\stepblock
+{Ein selbstgebauter Test-Client beweist nichts --- es zählt, was ioBroker real
+sendet.}
+{Tests mit \code{ioredis} (genau die Bibliothek, die ioBrokers DB-Clients nutzen)
+direkt gegen den Shim.}
+{Bibliotheks-Ebene statt vollem Monorepo-Build, weil \code{ioredis} die
+wire-relevante Schnittstelle ist; ist ioredis zufrieden, ist der ioBroker-Client es.}
+{\src{test/integration/*.mjs}}
+{6/6: ping, set/get/mget, scanStream, Pub/Sub, SCRIPT/EVALSHA, redlock. \tg{phase0-ioredis-verified}}
+
+\subsection{Speicher + Dateien auf zeroDDS \tg{phase0-dds-store} / \tg{phase0-file-storage}}
+\stepblock
+{Der Speicher soll tatsächlich zeroDDS sein --- und ioBroker legt auch Dateien über
+denselben Bus ab.}
+{\code{DdsStore} erfüllt \code{KvStore} und schreibt jede Mutation als
+\code{RawBytes}-Sample auf ein Topic. Dateien nutzen dieselben RESP-Kommandos; der
+Shim ist binär-sicher.}
+{Binär-Sicherheit von Anfang an (\code{Vec<u8>}-Store, kein UTF-8-Zwang), weil
+vis-Projekte und Assets beliebige Bytes sind.}
+{\src{crates/resp-dds-server/src/dds\_backend.rs}}
+{ioredis gegen \code{dds-offline}; beliebige Bytes byte-genau zurück. \tg{phase0-dds-store}, \tg{phase0-file-storage}}
+
+% ---------------------------------------------------------
+\section{Multi-Host und der echte Controller}
+% ---------------------------------------------------------
+
+\subsection{State-Replikation über DDS \tg{phase1-state-replication} / \tg{phase1-last-value-qos}}
+\stepblock
+{Mehrere Hosts müssen denselben State sehen --- und ein spät startender Knoten muss
+den letzten Wert sofort bekommen.}
+{\code{DdsStore::new\_live()} + Reader-Thread materialisiert eingehende Samples;
+Writer/Reader auf \code{TransientLocal + KeepLast(1)}.}
+{Genau diese QoS-Kombination, weil sie das ioBroker-Last-Value-Verhalten 1:1 trifft
+(siehe Kapitel~3) --- ohne zentralen Speicher.}
+{\src{crates/resp-dds-server/src/dds\_backend.rs}, \src{.../main.rs}}
+{Zwei Prozesse, je eigener ioredis-Client: A schreibt, B liest --- ohne Redis;
+Late-Joiner bekommt den letzten Wert. \tg{phase1-state-replication}, \tg{phase1-last-value-qos}}
+
+\subsection{Cross-Host-Pub/Sub und sendTo \tg{phase1-crosshost-pubsub} / \tg{phase1-sendto-crosshost}}
+\stepblock
+{Nicht nur State, auch Benachrichtigungen (\code{stateChange}) und Nachrichten
+(\code{sendTo}) müssen Hosts überqueren.}
+{Ein \code{RemotePublish}-Trait entkoppelt die Server-Schicht; \code{DdsBus} (eigenes
+Topic, Reliable) spiegelt lokale PUBLISHes auf DDS, ein Reader speist Remote-Publishes
+in den lokalen Broker zurück.}
+{Trait-Entkopplung statt fest verdrahtetem DDS, damit der mem-Pfad unberührt
+bleibt. \emph{Bug gefunden:} prozess-lokale Origin-IDs erzeugten Echo-Schleifen ---
+behoben über eine prozess-global eindeutige Origin.}
+{\src{crates/resp-dds-server/src/\{server,dds\_backend\}.rs}}
+{State + Notify + sendTo kreuzen Hosts (3/3). \tg{phase1-crosshost-pubsub}, \tg{phase1-sendto-crosshost}}
+
+\subsection{Der echte Controller bootet \tg{phase1-real-controller-client} / \tg{phase1-controller-boot} / \tg{phase1-eval-support}}
+\stepblock
+{Der eigentliche Test ist nicht ioredis, sondern der \emph{echte} js-controller mit
+seinen echten DB-Klassen.}
+{Die Klassen \code{@iobroker/db-objects-redis}+\code{db-states-redis} (v7.2.2) gegen
+den Shim; danach der ganze Controller-Prozess via \code{IOBROKER\_DATA\_DIR} mit
+geseedeten Basis-Objekten.}
+{\emph{Lücke:} der States-Client kapselt \code{setState} in \code{MULTI/EXEC} ---
+also Transaktionen im Server implementiert (Queue, \code{+QUEUED}, EXEC). \emph{Gap:}
+roher \code{EVAL} (inline-Lua) --- klassifiziert und ergänzt.}
+{\src{crates/resp-dds-server/src/server.rs}, \src{test/integration/boot-controller.mjs}}
+{Log: \emph{„connected to Objects and States``}, Host-Objekt angelegt,
+\code{*.alive=true}. \textbf{Der echte Controller läuft auf zeroDDS, kein Redis.}
+\tg{phase1-real-controller-client}, \tg{phase1-controller-boot}, \tg{phase1-eval-support}}
+
+% ---------------------------------------------------------
+\section{Daten-Disziplin: Validierung, Historie, eine Bridge}
+% ---------------------------------------------------------
+
+\subsection{Schema-Validierung im Bus \tg{phase2-validator} / \tg{phaseA-schema-enforce}}
+\stepblock
+{ioBroker kennt die Typ-Regeln (\code{performStrictObjectCheck}), erzwingt sie aber
+nicht bus-seitig --- „data driven``, aber nicht „data-driven \emph{designed}``.}
+{Ein Validator (1:1 zur JS-\code{typeof}-Semantik) und ein \code{validate\_set}, das
+beim State-SET das Objekt (\code{io.<id>}$\to$\code{cfg.o.<id>}) nachschlägt und
+gegen \code{common} prüft. Modus \code{off}/\code{warn}/\code{enforce}.}
+{Graduelle Durchsetzung statt harter Bruch: Default \code{off}, damit nichts
+bricht; Betreiber wählen \code{warn} oder \code{enforce}.}
+{\src{crates/resp-dds-server/src/validate.rs}}
+{number-State nimmt \code{21}, lehnt \code{"heiss"} ab. \tg{phase2-validator}, \tg{phaseA-schema-enforce}}
+
+\subsection{Ein Durability-Dienst statt drei Adaptern \tg{phase5-history-core} / \tg{phaseA2-durability} / \tg{phaseP1-durability-persist}}
+\stepblock
+{Drei eigenständige Historien-Adapter (history/sql/influx) lösen dasselbe Problem
+dreifach.}
+{Ein Hot-Store mit paginierter Query; \code{capture\_set} historisiert nur Objekte
+mit \code{common.custom} (genau die Markierung, die die Adapter heute nutzen);
+\code{serve\_get\_history} beantwortet das \code{getHistory}-\code{sendTo} selbst;
+persistentes Cold-Tiering über SQLite.}
+{Die bestehende \code{common.custom}-Markierung wiederverwenden statt neuer
+Konvention, damit vorhandene Konfiguration weiter gilt.}
+{\src{.../history.rs}, \src{.../dds\_history.rs}}
+{\code{getHistory} liefert die Samples zurück. \tg{phase5-history-core}, \tg{phaseA2-durability}, \tg{phaseP1-durability-persist}}
+
+\subsection{Strategy-Hook \& vereinheitlichte Bridge \tg{phaseA3-adapter-core-hook} / \tg{phaseA4-bridge}}
+\stepblock
+{Für den späteren \emph{nativen} Pfad braucht es einen Punkt, an dem der Transport
+austauschbar ist; und die Interface-Adapter bringen je eigene Server+Auth mit.}
+{\code{transport.mjs} mit \code{createTransport(capability)}
+(\code{legacy}$\to$RESP, \code{native-dds-aware}$\to$DDS); eine HTTP-Bridge frontet
+den Bus einmal mit zentralem Auth-Hook.}
+{Strategy statt fester Bindung, damit der native Transport später 1:1 einsetzt und
+Rollback ein Flag bleibt.}
+{\src{packages/adapter-core-dds/transport.mjs}, \src{packages/iob-bridge/http-bridge.mjs}}
+{Capability-Flag wählt den Transport; Bridge mit Bearer-Auth. \tg{phaseA3-adapter-core-hook}, \tg{phaseA4-bridge}}
+
+% ---------------------------------------------------------
+\section{Sicherheit: vom Ehrensystem zur per-Topic-Durchsetzung}
+% ---------------------------------------------------------
+
+\subsection{Das Ökosystem vermessen \tg{report-inventory} / \tg{report-analyzer} / \tg{report-ecosystem-scan}}
+\stepblock
+{Bevor wir Rechte vergeben, müssen wir wissen, was jeder Adapter wirklich am Bus
+tut.}
+{Ein deterministischer Analyzer über alle 733 Adapter (Bus-API, Archetyp) plus
+Synthese der Gemeinsamkeiten.}
+{Hybrid (deterministisch für Fakten, Multi-Agent für Synthese), weil so vollständige
+Abdeckung \emph{und} verdichtete Aussagen entstehen.}
+{\src{tools/adapter-report/\{fetch-inventory,analyze,run-scan\}.mjs}}
+{557 Producer / 82 Interface / 56 Logic / 31 Manager / 7 Persister; alle mit vollem
+Bus-Zugriff. \tg{report-inventory}, \tg{report-analyzer}, \tg{report-ecosystem-scan}}
+
+\subsection{Least-Privilege-Grants generieren \tg{phaseB-permissions}}
+\stepblock
+{Alle Adapter haben heute vollen Bus-Zugriff. Wir brauchen pro Adapter einen
+minimalen, archetyp-gerechten Rechtesatz.}
+{Ein Generator \code{default\_grant(adapter, instance, archetype)} (eigener Baum
+rw + \code{system.config} r; nie \code{system.user.*}/Secrets) und ein
+\code{to\_permissions\_xml} im OMG-DDS-Security-Format --- angewandt auf alle 733
+Adapter.}
+{Archetyp-basiert statt per-Adapter-Handarbeit, weil die fünf Muster die Rechte
+weitgehend bestimmen.}
+{\src{crates/resp-dds-server/src/iob\_security.rs}}
+{\code{permissions-all.xml}: 733 Grants. Greift ab Profil \code{governed}. \tg{phaseB-permissions}}
+
+\subsection{Den RESP-Übergang absichern \tg{phaseP5-acl-gateway}}
+\stepblock
+{Einwand (und er ist berechtigt): RESP trägt keine Per-Command-Identität --- alle
+Adapter hinter einem Shim hätten Vollzugriff. Die Brücke löst die Sicherheit also
+nicht von allein.}
+{Der Shim wird zum \emph{erzwingenden Gateway}: \code{AUTH} bindet die Verbindung
+an eine Identität, jedes Daten-Kommando wird geprüft (\code{NOAUTH}/\code{NOPERM}).}
+{Durchsetzung an der Vertrauensgrenze \emph{jedes} Transports mit \emph{einem}
+Grant-Modell --- nativ erzwingt DDS-Security, am RESP-Rand der Shim.}
+{\src{crates/resp-dds-server/src/enforce.rs}}
+{Producer nur eigener Baum, Admin voll, ohne AUTH abgelehnt. \tg{phaseP5-acl-gateway}}
+
+\subsection{Die Policy gehört zum Datum: per-Topic-ACL \tg{phaseP6-per-topic-acl}}
+\stepblock
+{Tieferer Einwand: per-Adapter-Grants sind wieder „Einstellungen pro Adapter`` ---
+nicht per Topic. Das ist gegen die datenorientierte Idee.}
+{Wir nutzen, dass die ACL bereits im Objekt liegt (Kapitel~2). Beim Zugriff auf
+\code{io.<id>} wertet der Shim die ACL des Objekts \code{cfg.o.<id>} gegen den
+Principal (User + Gruppen) aus --- dieselbe Bit-Logik wie ioBroker:}
+{Objekt-eigene ACL statt Adapter-Grant, weil die Policy zum Datum gehört; der
+per-Adapter-Grant bleibt nur als grobe Namespace-Backstop.}
+{\src{crates/resp-dds-server/src/\{enforce,acl\}.rs}}
+{Am \emph{selben} Topic entscheidet die Identität: owner schreibt, Gruppe schreibt,
+Fremder liest nur. \tg{phaseP6-per-topic-acl}}
+
+\begin{lstlisting}[language=Rust,caption={Per-Identität, dieselbe Bit-Logik wie ioBroker (\src{crates/resp-dds-server/src/acl.rs})}]
+pub fn check_object_access(acl: &ObjectAcl, subject: &Subject, flag: u32) -> bool {
+    if subject.is_admin() { return true; }
+    if acl.owner == subject.user {
+        acl.object_bits & (flag << 8) != 0           // owner-Bits
+    } else if subject.groups.iter().any(|g| g == acl.owner_group) {
+        acl.object_bits & (flag << 4) != 0           // group-Bits
+    } else {
+        acl.object_bits & flag != 0                  // others-Bits
+    }
+}
+\end{lstlisting}
+
+\subsection{Secrets mit AEAD \tg{phaseP2-aes-gcm} / TLS+JWT-Bridge \tg{phaseP3-tls-bridge}}
+\stepblock
+{Das geteilte Master-Secret nutzt AES-192-CBC (kein AEAD); die Interface-Bridge
+braucht Transport-Sicherheit.}
+{AES-256-GCM (AEAD) mit frischem Nonce je Aufruf (Format \code{\$gcm\$<nonce>\$<ct+tag>});
+die \code{getEncryptedConfig}-API bleibt, nur das Backend wechselt. HTTPS + JWT +
+Bearer vor dem Substrat.}
+{GCM statt CBC, weil AEAD Manipulation erkennt (kein Padding-Oracle); API-Erhalt,
+damit kein Adapter angefasst werden muss.}
+{\src{crates/resp-dds-server/src/dds\_secret.rs}, \src{packages/iob-bridge/http-bridge.mjs}}
+{Manipulation fällt auf; falscher Schlüssel scheitert. \tg{phaseP2-aes-gcm}, \tg{phaseP3-tls-bridge}}
+
+% ---------------------------------------------------------
+\section{Der native Pfad wird freigeschaltet (zeroDDS-Upstream)}
+% ---------------------------------------------------------
+Diese Schritte liegen in zeroDDS selbst und schalten den nativen TS-Teilnehmer frei.
+
+\subsection{\#1 --- \code{Reader.take()}-FFI reparieren \tg{phaseP4-native-transport}}
+\stepblock
+{Der native TypeScript-Transport (\code{NativeDdsTransport}) war durch einen
+FFI-Fehler blockiert.}
+{Zwei Bugs im koffi-Binding behoben: \code{\_Out\_}-Boxing als Array statt Objekt;
+und der fehlende vierte Parameter \code{out\_repr} (ABI-Mismatch $\to$ SIGSEGV).}
+{Diagnose am echten Code statt nach der ersten Vermutung --- die ursprüngliche
+Vermutung (Participant-Bootstrap) war falsch.}
+{zeroDDS: \src{crates/ts-node/src/\{index,native\}.ts}}
+{Multi-\code{take()}-Loop 5/5, EXIT 0. \tg{phaseP4-native-transport}}
+
+\subsection{\#2/\#3 --- Permissions signieren \& per-Adapter-Identität}
+\stepblock
+{Für DDS-Security braucht es signiertes Permissions-XML und pro Adapter einen
+Teilnehmer mit eigener Identität.}
+{Ein CMS/PKCS\#7-Signer (\code{zerodds-secure-permissions}) und der File-Pfad
+\code{SecurityProfile::from\_files}, der signierte Permissions je Identität lädt.}
+{ECDSA-P256, opaque S/MIME (DDS-Security \S\,9.4.1.3); cross-tool gegen
+\code{openssl cms -verify} verifiziert.}
+{zeroDDS: \src{tools/secure-permissions/}, \src{crates/dcps/\dots}}
+{733 Grants byte-identisch von openssl akzeptiert; zwei Adapter mit distinkten
+Identitäten.}
+
+\subsection{\#4 --- permanenter ts-node-CI-Gate}
+\stepblock
+{Der \code{take()}-Bug blieb verborgen, weil kein CI-Job die ts-node-Suite ausführte.}
+{Lib-Suche um \code{--target <triple>} + \code{ZERODDS\_LIB} erweitert; ein
+\code{ts-node-test}-Job (npm test) mit node im CI-Image.}
+{node ins CI-Image backen (Nexus-only-Pfad), weil Debian-apt nur node 18 liefert
+(\code{engines >=20}).}
+{zeroDDS: \src{ci/Dockerfile.rust}, \src{.gitlab-ci.yml}, \src{crates/ts-node/src/native.ts}}
+{Ein Regress macht den Job rot. (zeroDDS-Branch \code{fix/ts-node-reader-take-ffi})}
+
+% ============================================================
+\chapter{Konfiguration --- was und wie}
+% ============================================================
+
+\section{Backend-Auswahl im Core}
+ioBroker wählt den State-/Objekt-Client dynamisch über \code{config.states.type}
+bzw.\ \code{config.objects.type} (Kapitel~2). Auf den Shim zeigt man, indem man ihn
+als Drop-in-Redis (Host:Port in \code{iobroker.json}) hinterlegt. Diese Stelle ist
+auch die Eintrittstür für das spätere native DDS-Backend.
+
+\section{Laufzeit-Schalter des Shims}
+\begin{longtable}{@{}p{4.0cm}p{4.6cm}p{5.2cm}@{}}
+\toprule
+\textbf{Schalter} & \textbf{Werte} & \textbf{Wirkung} \\
+\midrule
+\endhead
+\code{RESP_BIND} & \code{host:port} & Listen-Adresse des Shims. \\
+\code{DDS_DOMAIN_ID} & Zahl & DDS-Domain (Test/Isolation). \\
+\code{RESP_BACKEND} & \code{mem} / \code{dds-offline} / \code{dds} / \code{dds-live} & Storage-/Replikations-Plane. \\
+\code{RESP_VALIDATE} & \code{off} / \code{warn} / \code{enforce} & Schema-Durchsetzung beim SET. \\
+\code{RESP_SECURITY} & \code{off} / \code{governed} & ACL-Gateway (per-Topic). \\
+\bottomrule
+\end{longtable}
+
+\section{Security-Profile}
+Ein Profil \emph{pro Domain} hält den Hobby-Fall reibungslos und den
+Enterprise-Fall hart: \code{off} (Single-Host, null Reibung), \code{lan-trust}
+(leichte Topic-ACL), \code{governed} (X.509 pro Teilnehmer, signiertes
+Permissions-XML, AES-GCM), \code{regulated} (zusätzlich HSM/Audit). Die per-Topic-ACL
+liegt im Objekt (\code{object.acl}); Secrets nutzen AES-256-GCM
+(\code{\$gcm\$<nonce>\$<ct+tag>}); Permissions werden mit
+\code{zerodds-secure-permissions sign} (PKCS\#8-CA-Key) signiert.
+
+\section{zeroDDS-Binding / CI}
+\code{ZERODDS_LIB} setzt den expliziten Pfad zur \code{libzerodds}-Shared-Lib;
+sonst sucht \code{native.ts} in \code{target/\{release,debug\}}, dann
+\code{target/<triple>/\{release,debug\}}, dann \code{dist/runtimes/}. Der CI-Job
+bezieht npm über \code{NEXUS_NPM_REGISTRY} (Fallback npmjs).
+
+% ============================================================
+\chapter{Ergebnis und Ausblick}
+% ============================================================
+
+\section{Was nachgewiesen ist}
+\begin{itemize}
+  \item Der \textbf{echte} js-controller (v7.2.2) bootet über den Shim auf zeroDDS
+    --- ohne Redis (connected, alive).
+  \item \textbf{Multi-Host}: State, Cross-Host-Pub/Sub und sendTo kreuzen Hosts
+    über zeroDDS (TransientLocal-Last-Value für Late-Joiner).
+  \item \textbf{Kein SPOF}: ein harter Knoten-Ausfall wird überlebt (Chaos-Test,
+    \tg{phase7-resilience}).
+  \item \textbf{Sicherheit}: ACL bus-erzwungen, \emph{per Topic}, datengetragen;
+    AEAD-Secrets; signierte Permissions (cross-tool belegt); per-Adapter-Identität.
+  \item \textbf{Daten-Disziplin}: Schema-Validierung live; ein Durability-Dienst
+    statt drei Adaptern; eine Bridge mit zentralem Auth.
+  \item \textbf{Polyglott}: Nicht-Node-Adapter (Python) am selben Substrat
+    (\tg{phase6-polyglot}).
+\end{itemize}
+
+\section{Der nächste große Schritt: weg von der Brücke}
+Bisher sprechen Adapter RESP gegen den Shim, der die ACL in-process durchsetzt ---
+ein bewusster, kompatibler Zwischenschritt. Das Ziel ist, dass Adapter das
+\emph{echte} DDS-Interface nutzen: pro Adapter ein eigener Teilnehmer mit eigener
+X.509-Identität, sodass DDS-Security die per-Topic-ACL nativ und kryptografisch
+erzwingt --- nicht mehr am RESP-Rand. Die Naht dafür ist exakt die aus Kapitel~2:
+der Backend-Selektor lädt dynamisch ein \code{@iobroker/db-states-dds}/
+\code{db-objects-dds} hinter \code{NativeDdsTransport}, der dieselben Operationen
+(get/set/subscribe/getObjectView/messagebox) abdeckt. Mit den freigeschalteten
+zeroDDS-Schritten (\#1--\#4) ist dieser Pfad technisch offen; verbleibend sind die
+Vervollständigung von \code{NativeDdsTransport} und seine Paketierung als DB-Backend.
+
+\section{Verweise}
+\begin{itemize}
+  \item zeroDDS-Website: \href{https://zerodds.org/}{zerodds.org}
+    (\href{https://zerodds.org/learn/}{learn}, \href{https://zerodds.org/how/}{how},
+    \href{https://zerodds.org/layers/}{layers},
+    \href{https://zerodds.org/docs/security-rtps.html}{security}).
+  \item zeroDDS-Quellcode (öffentlich): \href{https://github.com/zero-objects/zero-dds}{github.com/zero-objects/zero-dds}.
+  \item ioBroker-Basis (Anpassungen): \href{https://github.com/SandraK82/ioBroker4dds}{github.com/SandraK82/ioBroker4dds}.
+\end{itemize}
+
+\end{document}

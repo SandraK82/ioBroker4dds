@@ -1,0 +1,148 @@
+# CI/CD für dds4iobroker (GitLab CI) — Linux + Windows.
+# Lokal vorab ausführbar mit einem GitLab-CI-Runner (Docker, read-only Mount).
+#
+# OBERSTES GATE: prod-safety. Schlägt die Pipeline ab, bevor irgendetwas läuft,
+# wenn Test/Deploy-Configs ein bestehendes Produktivsystem erreichen könnten.
+
+stages:
+  - prod-safety
+  - lint
+  - build
+  - test
+  - integration
+  - bench
+  - package
+
+variables:
+  DDS_DOMAIN_ID: "142"            # Dev/Test-Domain, niemals 0
+  ZERODDS_DISCOVERY: "unicast-localhost"
+
+# ---------------------------------------------------------------- prod-safety
+prod-safety:
+  stage: prod-safety
+  image: node:22-bookworm-slim
+  script:
+    - node test/prod-safety/scan.mjs .
+  rules:
+    - when: always
+
+# ----------------------------------------------------------------------- lint
+lint:rust:
+  stage: lint
+  image: rust:1.88
+  script:
+    - cargo fmt --all -- --check
+    - cargo clippy --all-targets -- -D warnings
+  rules: [{ if: '$CI_PIPELINE_SOURCE' }]
+
+lint:ts:
+  stage: lint
+  image: node:22-bookworm-slim
+  script:
+    - npm ci --workspaces --if-present
+    - npm run -ws --if-present lint
+
+# ---------------------------------------------------------------------- build
+build:linux:
+  stage: build
+  image: rust:1.88
+  script:
+    - cargo build --workspace --locked
+
+build:windows:
+  stage: build
+  tags: [windows]
+  script:
+    - cargo build --workspace --locked
+
+# ----------------------------------------------------------------------- test
+test:unit-rust:
+  stage: test
+  image: rust:1.88
+  script:
+    - cargo test --workspace --locked
+
+test:unit-node:
+  stage: test
+  image: node:22-bookworm-slim
+  script:
+    - node --test test/prod-safety/      # Scanner-Selbsttests
+    - npm run -ws --if-present test
+
+windows-smoke:
+  stage: test
+  tags: [windows]
+  script:
+    - node --test test/prod-safety/
+
+# DDS-Backend-Build/Test. Braucht das adjazente zerodds-Repo (Path-Dependency),
+# daher manuell / nur wo zerodds ausgecheckt ist. Offline-Modus = netzlos.
+test:dds:
+  stage: test
+  image: rust:1.88
+  script:
+    - cargo test --features dds --locked
+  rules: [{ when: manual }]
+
+# Echter ioBroker-Client (ioredis) gegen den Shim. Self-contained.
+integration:ioredis:
+  stage: integration
+  image: rust:1.88
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends nodejs npm
+    - cargo build --release --bin resp-dds-server --locked
+    - cd test/integration && npm ci --no-audit --no-fund --ignore-scripts && node --test
+  rules: [{ when: manual }]
+
+# Gleiche Suite gegen das zeroDDS-Backend (offline/netzlos). Braucht adjazentes zerodds.
+integration:ioredis-dds:
+  stage: integration
+  image: rust:1.88
+  variables: { RESP_BACKEND: "dds" }
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends nodejs npm
+    - cargo build --release --features dds --bin resp-dds-server --locked
+    - cd test/integration && npm ci --no-audit --no-fund --ignore-scripts && RESP_BACKEND=dds node --test
+  rules: [{ when: manual }]
+
+# Echter js-controller-Prozess bootet gegen den Shim (seed + boot + alive-Check).
+integration:controller-boot:
+  stage: integration
+  image: rust:1.88
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends nodejs npm
+    - cargo build --release --bin resp-dds-server --locked
+    - cd test/integration && npm ci --no-audit --no-fund --ignore-scripts
+    - RESP_BIND=127.0.0.1:63831 ../../target/release/resp-dds-server & sleep 1
+    - node boot-controller.mjs
+  rules: [{ when: manual }]
+
+# ----------------------------------------------------------------- integration
+integration:harness:
+  stage: integration
+  image: docker:27
+  services: [docker:27-dind]
+  variables: { DOCKER_TLS_CERTDIR: "/certs" }
+  script:
+    - docker compose -f test/harness/compose.yml up -d --build
+    - docker compose -f test/harness/compose.yml exec -T js-controller iobroker status || true
+    # Health/Differential-Checks folgen mit Phase 0.
+  after_script:
+    - docker compose -f test/harness/compose.yml down -v
+  rules: [{ when: manual }]   # bis Phase-0-Shim existiert
+
+# ----------------------------------------------------------------------- bench
+bench:
+  stage: bench
+  image: rust:1.88
+  script:
+    - cargo bench --workspace || true
+  rules: [{ when: manual }]
+
+# --------------------------------------------------------------------- package
+package:linux:
+  stage: package
+  image: rust:1.88-trixie
+  script:
+    - echo ".deb/.rpm/Docker-Packaging folgt (Muster aus ../zerodds)"
+  rules: [{ when: manual }]

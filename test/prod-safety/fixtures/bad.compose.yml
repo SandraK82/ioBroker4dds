@@ -1,0 +1,10 @@
+# ABSICHTLICH UNSICHER — Test-Fixture für den prod-safety-Scanner.
+# Diese Datei darf NIE als echte Config genutzt werden.
+services:
+  dds:
+    environment:
+      DDS_DOMAIN_ID: 0            # verboten: Prod-Default-Domain
+      discovery: "239.255.255.250"  # verboten: Multihost-Multicast
+  redis:
+    ports:
+      - "6379:6379"              # verboten: Prod-Redis-Port

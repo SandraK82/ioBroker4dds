@@ -1,0 +1,14 @@
+# Sichere Test-Fixture: Domain 142, Loopback, Dev-Ports 63xxx, kein Multicast.
+services:
+  dds:
+    environment:
+      DDS_DOMAIN_ID: 142
+      discovery: "unicast-localhost"
+    networks: [dds4iob-test]
+  resp-shim:
+    ports:
+      - "127.0.0.1:63790:63790"
+    networks: [dds4iob-test]
+networks:
+  dds4iob-test:
+    internal: true

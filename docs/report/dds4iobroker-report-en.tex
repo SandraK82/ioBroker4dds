@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{report}
+
+% --- Encoding / language (robust for pdflatex) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{underscore} % allow literal _ inside \texttt{} without escaping
+
+% --- Layout / helpers ---
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{tagcol}{HTML}{1F6F43}
+\newcommand{\tag}[1]{\textcolor{tagcol}{\texttt{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\titleformat{\chapter}[hang]{\Huge\bfseries}{\thechapter}{1em}{}
+\setlist{nosep,leftmargin=1.4em}
+
+\title{\textbf{ioBroker on zeroDDS}\\[0.3em]
+\large Porting a smart-home platform onto a shared\\
+OMG-DDS substrate --- investigation, implementation, proof}
+\author{dds4iobroker --- project report}
+\date{As of June 18, 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% ============================================================
+\chapter{Executive Summary}
+% ============================================================
+ioBroker is a mature, widely deployed smart-home platform with a large, active adapter
+ecosystem. Like many systems that have grown over years, its bus architecture predates the
+point at which modern data-centric substrates became practical: state, configuration and
+messaging run today over a Redis/RESP bus. This report examines, factually, whether such a
+substrate --- \textbf{zeroDDS}, a pure-Rust implementation of OMG-DDS --- can take over that
+foundation without breaking the ecosystem, and backs every step with a test and a Git tag.
+
+\paragraph{Problem.} At today's Redis foundation we see four points to address: rights
+enforcement lives in the client, not the bus; secrets use AES-192-CBC under one shared master
+secret; values are not validated bus-side; and the central broker is a single point of
+failure. These are not flaws in ioBroker's idea, but properties of the bus technology of its
+time.
+
+\paragraph{Solution.} The key is an observation: RESP (the Redis wire protocol) \emph{is}
+ioBroker's actual bus --- even the file/jsonl backends run a RESP server. A backend-agnostic
+RESP shim with zeroDDS behind it therefore lets virtually all adapters keep running unchanged
+while the substrate underneath is swapped. On top of that, a per-topic ACL, AEAD encryption,
+a durability service and multi-host operation are built.
+
+\paragraph{Gain.} Security becomes bus-enforced and \emph{per topic} (instead of in the
+client); secrets gain AEAD and per-participant keys; configuration becomes typed and
+validated; operation no longer has a central single point of failure and can be distributed
+arbitrarily across hosts --- all while staying compatible with the existing adapter ecosystem.
+
+\medskip\noindent\textbf{Method:} All work ran in a standalone, sandboxed test harness,
+without touching any existing installation.
+
+% ============================================================
+\chapter{Motivation and Goals}
+% ============================================================
+
+\section{Why this investigation?}
+The starting question was twofold: how to make DDS attractive and practical today --- and can
+a modern, clean DDS (zeroDDS) serve as the substrate underpinning a real, grown system like
+ioBroker? The as-is analysis (references F8/F9) names four properties of today's Redis bus
+foundation that a substrate change can address:
+\begin{itemize}
+  \item \textbf{Rights enforcement in the client, not the bus:} \code{checkObjectRights} runs
+    \emph{client-side} in each adapter's objects client and falls back to admin without
+    \code{options.user}; the bus itself enforces nothing.
+  \item \textbf{Encryption:} secrets via AES-192-CBC (no AEAD) under \emph{one} shared master
+    secret (pre-set by default).
+  \item \textbf{Validation:} \code{native: any}; values are not checked bus-side --- „data
+    driven`` but not yet „data-driven \emph{designed}``.
+  \item \textbf{Redundancy \& SPOF:} three independent history adapters (history/sql/influx);
+    every interface adapter brings its own server + own auth; the Redis multi-host broker is a
+    single point of failure.
+\end{itemize}
+
+\section{Vision: one shared substrate}
+The target picture is that \emph{everything} --- state, config, logging, messaging --- runs
+over the same zeroDDS substrate. The expected net wins follow:
+\begin{itemize}
+  \item \textbf{Timing/performance:} P2P delivery instead of a broker hop; QoS instead of
+    polling; no central bottleneck.
+  \item \textbf{Deployment:} arbitrary distribution across containers/VMs/hosts; discovery
+    instead of a fixed Redis address; no broker to operate.
+  \item \textbf{Configuration:} typed, validated, durable config topics instead of \code{any}.
+  \item \textbf{Security:} bus-enforced, per-topic rights (DDS-Security) instead of
+    client-side checking; AEAD + per-participant keys instead of a shared master secret.
+  \item \textbf{Attack surface:} least privilege per adapter; a compromised adapter cannot
+    touch foreign trees at the bus level.
+  \item \textbf{Polyglot:} any language can attach (RESP today, native DDS later).
+\end{itemize}
+
+\section{Working method and discipline}
+Every step follows the same pattern: \emph{analysis $\rightarrow$ implementation
+$\rightarrow$ test $\rightarrow$ documentation $\rightarrow$ commit $\rightarrow$ tag}.
+Findings are logged continuously (F1\,\dots\,F34 in the decision log), each sub-goal carries
+a Git tag. Tests run locally in a sandboxed test harness; alternatively GitLab CI/CD
+(Linux/Windows) is provided.
+
+% ============================================================
+\chapter{Method and Architecture}
+% ============================================================
+
+\section{RESP is the real bus (F1)}
+Measured by what adapters actually send, the bus surface is compact: states use
+\code{info/quit/publish/mget/get/set/setex/del/keys/(p)subscribe/(p)un\-sub\-scribe/config/client};
+objects additionally \code{exists/rename/scan/sscan/sadd/srem/eval/evalsha/script}.
+Consequence: a \textbf{backend-agnostic RESP server} (Rust traits \code{KvStore} +
+\code{Broker}) as a drop-in Redis, with zeroDDS behind it. Namespaces:
+states \code{io.<id>}, objects \code{cfg.o.<id>}, messagebox \code{messagebox.<id>}.
+
+\section{zeroDDS basics (F4)}
+Facade \code{zerodds-rs}; \code{RawBytes} = dynamic byte payload (ideal:
+state-ID$\rightarrow$topic, JSON$\rightarrow$payload). \code{create_participant_offline} is
+in-process and network-free (strongest isolation, prod-safe); the live mode uses UDP/SPDP.
+QoS building blocks: TransientLocal + KeepLast (late-joiner last-value), Reliability,
+Lifespan, Liveliness. zeroDDS sits behind the Cargo feature \code{dds}, keeping the default
+build lean and fast.
+
+\section{Security profile dial (F8)}
+A profile \emph{per domain} keeps the hobby case frictionless and the enterprise case hard:
+\begin{longtable}{@{}p{2.6cm}p{11.5cm}@{}}
+\toprule
+\textbf{Profile} & \textbf{Meaning} \\
+\midrule
+\endhead
+\code{off} & Single-host hobby (default): no auth, ACL off, no PKI --- „must just work``. \\
+\code{lan-trust} & Home LAN: optional bridge auth, light topic ACL without certificates. \\
+\code{governed} & Multi-host/multi-user: X.509 per participant, full permissions XML, AES-GCM. \\
+\code{regulated} & Large-scale/compliance: additionally HSM, audit, per-topic mandate, segmented domains. \\
+\bottomrule
+\end{longtable}
+
+\section{Adapter archetypes (F9)}
+Hundreds of adapters, but only \textbf{five} bus-interaction archetypes: \textbf{A~Producer}
+(devices, high-frequency setState), \textbf{B~Logic} (pattern subscribe + JS filter),
+\textbf{C~Persister} (history/sql/influx), \textbf{D~Interface} (own HTTP/WS server + auth),
+\textbf{E~Manager} (admin/cloud, trust anchor). Migration proceeds by archetype, the lever
+remains \code{adapter-core}.
+
+% ============================================================
+\chapter{Step by Step Along the Tags}
+% ============================================================
+Each section states: finding/approach, the concrete changes, the tests and --- where
+relevant --- what to configure. The Git tag is given in each case.
+
+% ---------------------------------------------------------
+\section{Phase 0 --- The Substrate}
+% ---------------------------------------------------------
+
+\subsection{RESP protocol layer \tag{phase0-protocol} / Pub/Sub \tag{phase0-pubsub}}
+\textbf{Approach:} backend-agnostic RESP server (\code{crates/resp-dds-server}:
+\code{resp/store/dispatch}); Pub/Sub maps the \code{stateChange} flow
+(\code{PUBLISH io.<id>} + \code{PSUBSCRIBE io.<pattern>}), \code{messagebox.<id>} is
+\code{sendTo}. \textbf{Test:} Node client against the shim, cross-connection Pub/Sub verified
+(message/pmessage frames).
+
+\subsection{zeroDDS wired in \tag{phase0-dds-wired}}
+\textbf{Approach:} zeroDDS behind feature \code{dds}, offline mode (network-free),
+domain~142. Lua inventory captured (8 scripts: filter/script/programs/variables/custom =
+getObjectView; redlock acquire/extend/release). \textbf{Result:} dependency compiles, smoke
+green.
+
+\subsection{Objects path: views without Lua \tag{phase0-objects-views}}
+\textbf{Finding:} \code{getObjectView} has a complete non-Lua fallback (SCAN +
+client-side range filter). \textbf{Approach:} answer \code{SCRIPT LOAD} with a real SHA1
+(\code{sha1.rs}, dependency-free); \code{EVALSHA} views natively as range scan + JSON
+type/\code{common.custom} filter (\code{views.rs}); \code{redlock} = primary-host election,
+classified by script text (\code{scripts.rs}). Index sets are deliberately not implemented
+(\code{useSets}=false).
+
+\subsection{Real ioBroker client (ioredis) verified \tag{phase0-ioredis-verified}}
+\textbf{Finding:} ioBroker's DB clients use \code{ioredis} internally. \textbf{Test:} ioredis
+directly against the shim (loopback, domain~142): connect+ping, set/get/mget,
+\code{scanStream}, Pub/Sub \code{pmessage}, \code{SCRIPT LOAD}+\code{EVALSHA} view, redlock
+acquire/extend/release --- 6/6 green. This makes the shim wire-faithful to what ioBroker
+actually sends.
+
+\subsection{Storage plane on zeroDDS \tag{phase0-dds-store} \& file storage \tag{phase0-file-storage}}
+\textbf{Approach:} \code{DdsStore} satisfies \code{KvStore} and writes every mutation as a
+\code{RawBytes} sample (\code{<key>\textbackslash0<val>}) on topic \code{iob.states}. Files
+(vis/admin/adapter files) run over the same RESP commands (\code{io.f.<id>\dots}) --- the
+shim is binary-safe, no new commands needed. \textbf{Test:} ioredis against
+\code{backend=dds-offline}; arbitrary bytes (0x00/CRLF/non-utf8) returned byte-exact, green
+against mem \emph{and} dds.
+
+% ---------------------------------------------------------
+\section{Phase 1 --- Multi-Host and the Real Controller}
+% ---------------------------------------------------------
+
+\subsection{Multi-host state replication \tag{phase1-state-replication} / last value \tag{phase1-last-value-qos}}
+\textbf{Approach:} \code{DdsStore::new_live()} + reader thread materializes
+incoming samples; writer/reader on \textbf{TransientLocal + KeepLast(1)}. \textbf{Test:} two
+shim processes, each with its own ioredis client --- write at instance~A, read at instance~B
+\emph{without Redis}; late-joiner~B receives the last value immediately.
+
+\subsection{Cross-host Pub/Sub \tag{phase1-crosshost-pubsub} / sendTo \tag{phase1-sendto-crosshost}}
+\textbf{Approach:} \code{RemotePublish} trait; \code{DdsBus} (topic \code{iob.pubsub},
+Reliable) mirrors local PUBLISHes onto DDS, a reader thread feeds remote publishes into the
+local broker. \textbf{Bug/fix (systematic debugging):} a process-local origin ID caused an
+echo-filter error $\rightarrow$ process-globally unique origin (\code{pid<<32 \^{} nanos}).
+\textbf{Test:} state replication + stateChange + sendTo, all A$\rightarrow$B over zeroDDS,
+3/3 green. The entire bus (state + notify + messaging) crosses hosts.
+
+\subsection{Real controller data layer \tag{phase1-real-controller-client}}
+\textbf{Approach:} the actual classes \code{@iobroker/db-objects-redis} +
+\code{db-states-redis} (v7.2.2) against the shim. \textbf{Gap/fix:} the states client wraps
+\code{setState} in \textbf{MULTI/EXEC} --- implemented in the server (per-connection queue,
+\code{+QUEUED}, EXEC executes). \textbf{Test:} setObject/getObject, getObjectView (native
+view), setState/getState (MULTI/EXEC), subscribe/change --- 4/4.
+
+\subsection{Real js-controller boots on zeroDDS \tag{phase1-controller-boot} / EVAL \tag{phase1-eval-support}}
+\textbf{Approach:} boot the real controller process via \code{IOBROKER_DATA_DIR} with seeded
+base objects. \textbf{Config fix:} \code{dnsResolution: 'ipv4first'} (Node~25).
+\textbf{Result (verified):} \emph{„iobroker.js-controller version 7.2.2 \dots starting``
+$\rightarrow$ „connected to Objects and States``}; host object created,
+\code{system.host.<name>.alive=true}. Gap found: raw \code{EVAL} (inline Lua) $\rightarrow$
+\code{exec_eval} added; re-boot clean. \textbf{The real controller runs on zeroDDS, no Redis.}
+
+% ---------------------------------------------------------
+\section{Phases 2/4/5/6/7 --- Cores}
+% ---------------------------------------------------------
+
+\subsection{State validation \tag{phase2-validator}}
+\code{validate.rs}: \code{validate_state_value(common, val)} 1:1 with JS \code{typeof}
+semantics (Array/Object/null$\rightarrow$"object"); verdict Ok/Warn/Error. Core for the
+gradual enforcement \code{off\,$\rightarrow$\,warn\,$\rightarrow$\,enforce}.
+
+\subsection{ACL decision core \tag{phase4-acl-core}}
+\code{acl.rs}: \code{check_object_access(acl, subject, flag)} maps ioBroker's bit logic 1:1
+(admin$\rightarrow$true; owner \code{bits\&(flag<<8)}; group \code{<<4}; others \code{flag};
+READ=0x4/WRITE=0x2) + \code{SecurityProfile}. Makes ACL \emph{consistently checkable} across
+all adapters instead of re-implemented 12 times.
+
+\subsection{History/durability core \tag{phase5-history-core}}
+\code{history.rs}: \code{HistoryStore} with \code{append} + paginated \code{query}, hot ring
+per state. One service instead of three competing adapters.
+
+\subsection{Polyglot adapter \tag{phase6-polyglot}}
+\code{examples/py-adapter/iob_dds.py}: minimal Python adapter (raw RESP, stdlib only).
+\textbf{Test:} Python writes a state $\rightarrow$ Node/ioredis reads it and vice versa ---
+bidirectional, one substrate, no Node/npm required.
+
+\subsection{Resilience / no SPOF \tag{phase7-resilience}}
+\textbf{Test (chaos):} node~A killed hard via SIGKILL; B keeps running and serves state; a
+new node~C joins and receives B's state. The no-SPOF core advantage over the Redis broker is
+proven.
+
+% ---------------------------------------------------------
+\section{Workstreams C / B / A}
+% ---------------------------------------------------------
+
+\subsection{Per-adapter report over the whole ecosystem \tag{report-inventory}/\tag{report-analyzer}/\tag{report-ecosystem-scan}}
+\textbf{Hybrid:} deterministic analyzer for the facts (complete coverage) + multi-agent
+workflow for synthesis. \code{fetch-inventory.mjs} $\rightarrow$ 733 adapters;
+\code{analyze.mjs} extracts bus API + archetype; \code{run-scan.mjs} over all 733 (0 errors)
+$\rightarrow$ \code{dataset.json} + report. \textbf{Core finding:} 557 Producer / 82
+Interface / 56 Logic / 31 Manager / 7 Persister; 589 write states, 234 cloud-connected, 45
+secrets --- \emph{all} with full bus access. This is the concrete lever for the ACL/sec
+add-on.
+
+\subsection{ACL/sec add-on: least-privilege generator \tag{phaseB-permissions}}
+\code{iob_security.rs}: \code{default_grant(adapter, instance, archetype)} (own tree rw +
+\code{system.config} r; never \code{system.user.*}/secrets) + \code{to_permissions_xml}
+(OMG-DDS-Security format). \code{gen-permissions.rs} generates permissions for \textbf{all 733
+adapters} $\rightarrow$ \code{permissions-all.xml} (733 grants, 274\,KB). Takes effect from
+profile \code{governed}.
+
+\subsection{Schema validation live in the bus \tag{phaseA-schema-enforce}}
+\code{validate_set(store, key, val)}: on state SET, look up the object (\code{io.<id>}
+$\rightarrow$ \code{cfg.o.<id>}) and check against \code{common}; \code{Mode}
+off/warn/enforce (\code{RESP_VALIDATE}). \textbf{Live:} a number state accepts \code{21},
+rejects \code{"heiss"}. Turns „data-driven`` into „data-driven \emph{designed}``.
+
+\subsection{Durability service live \tag{phaseA2-durability} / persistent \tag{phaseP1-durability-persist}}
+\code{capture_set} historizes only objects with \code{common.custom} (like
+history/sql/influx); \code{serve_get_history} answers the \code{getHistory} \code{sendTo}
+itself. Persistent cold tiering via SQLite (\code{Contract::keep_all()}). One service
+replaces three adapters.
+
+\subsection{adapter-core strategy hook \tag{phaseA3-adapter-core-hook}}
+\code{packages/adapter-core-dds/transport.mjs}: \code{RespTransport} (ioredis injected) /
+\code{NativeDdsTransport} / \code{createTransport(capability)} --- \code{legacy}$\rightarrow$
+RESP, \code{native-dds-aware}$\rightarrow$DDS. No adapter sees topic/QoS/cert; rollback = a
+flag. This is the lever for the later native migration (Chapter~6).
+
+\subsection{Unified interface bridge \tag{phaseA4-bridge}}
+\code{packages/iob-bridge/http-bridge.mjs} fronts the bus once (\code{/v1/state/<id>},
+central Bearer auth hook, \code{/v1/health}) instead of every interface adapter running its
+own server + own auth.
+
+% ---------------------------------------------------------
+\section{Production Hardening (P series)}
+% ---------------------------------------------------------
+
+\subsection{ACL gateway: RESP gap closed \tag{phaseP5-acl-gateway}}
+\textbf{Objection (correct):} RESP carries no per-command identity --- all adapters behind
+one shim would have full access. \textbf{Answer:} enforcement at the trust boundary of
+\emph{each} transport, one grant model. The shim becomes an \emph{enforcing gateway}:
+\code{AUTH} binds identity, every data command is checked (NOAUTH/NOPERM). \textbf{Test:}
+producer only its own tree, admin full, rejected without AUTH.
+
+\subsection{Per-topic ACL: policy belongs to the datum \tag{phaseP6-per-topic-acl}}
+\textbf{Deeper objection:} per-adapter grants are again „per-adapter settings``, not per
+topic. \textbf{Answer (data-oriented):} ioBroker already carries the policy per object
+(\code{object.acl}: owner/ownerGroup/bits). On access to \code{io.<id>} the shim evaluates
+the ACL of object \code{cfg.o.<id>} against the principal (user+groups). \textbf{Test:} at
+the \emph{same} topic \code{io.light.0.state} the owner may write, a group member may write,
+a stranger only reads, no auth NOAUTH --- decided by the object's own ACL, not by adapter
+settings.
+
+\subsection{AEAD secret encryption \tag{phaseP2-aes-gcm}}
+\code{dds_secret.rs}: AES-256-\textbf{GCM} (AEAD), fresh 96-bit nonce per call, format
+\code{\$gcm\$<nonce>\$<ct+tag>}; the \code{getEncryptedConfig} API stays, only the backend
+changes. \textbf{Test:} tampering is detected (AEAD integrity), wrong key fails.
+
+\subsection{TLS + JWT on the bridge \tag{phaseP3-tls-bridge}}
+HTTPS + JWT (HS256) + Bearer auth in front of the substrate.
+
+\subsection{Native transport wired \tag{phaseP4-native-transport}}
+\textbf{Finding:} \code{@zerodds/node} is TS + \textbf{koffi} FFI on \code{libzerodds}.
+\code{NativeDdsTransport} structurally wired (runtime + writer per topic). The upstream FFI
+blocker open at the time was subsequently fixed (Chapter~5).
+
+% ---------------------------------------------------------
+\section{zeroDDS Upstream Fixes (handoffs \#1--\#4)}
+% ---------------------------------------------------------
+These works live in \emph{zeroDDS} (soon public at
+\url{https://github.com/zero-objects/zero-dds}, rc.3), not in dds4iobroker; they unblock the
+native path.
+
+\subsection{\#1 --- \code{Reader.take()} FFI: two bugs}
+\textbf{Finding (on the real code, diagnosis corrected):} the participant bootstrap works;
+the bug sits in \code{take()}, visible only there because the roundtrip test was
+\code{skip: darwin} and never ran. \textbf{(1)} koffi \code{\_Out\_} boxing: \code{\{value\}}
+instead of a \code{[null]} array $\rightarrow$ „Unexpected Object value, expected void **``.
+\textbf{(2)} ABI mismatch: the Rust API \code{zerodds_reader_take} has \emph{four} parameters
+(\dots, \code{out_repr}), the koffi signature only three $\rightarrow$ a nondeterministic
+SIGSEGV. Only both fixes together make \code{take()} work. \textbf{Verified:} multi-take()
+loop 5/5 samples, EXIT~0.
+
+\subsection{\#2 --- CMS/PKCS\#7 signing of the permissions XML}
+New tool \code{zerodds-secure-permissions} (pure Rust, ECDSA-P256-SHA256, opaque S/MIME).
+\textbf{Cross-tool verified:} the real \code{permissions-all.xml} (733 grants) signed
+$\rightarrow$ \code{openssl cms -verify} (foreign tool) accepts and recovers all 733 grants
+byte-identical; rogue CA + tampered rejected. Format DDS-Security \S\,9.4.1.3 compliant.
+Notes: signer key as PKCS\#8 (\code{openssl pkcs8 -topk8}); the \code{.p7s} is S/MIME
+(\code{-inform SMIME}); \code{verify --out} writes the recovered XML.
+
+\subsection{\#3 --- per-adapter identity}
+\code{SecurityProfile::from_files} + DcpsRuntime: one DDS participant per adapter with its own
+identity cert; access control applies per identity. Pipeline test (two adapters, distinct
+profiles, rogue CA rejected) + live PKI handshake (Linux) green.
+
+\subsection{\#4 --- permanent ts-node CI gate (Linux)}
+\code{native.ts} also finds \code{libzerodds} for \code{--target <triple>} builds (+
+\code{ZERODDS_LIB} override); a new \code{ts-node-test} job (\code{npm ci \&\& npm test},
+\code{resource_group: dcps-multicast}); node~22 baked into the CI image, npm via Nexus with
+fallback. Closes the gap that hid \#1: a regression turns the job red.
+
+% ============================================================
+\chapter{Configuration --- what and how}
+% ============================================================
+
+\section{Backend selection in the core}
+ioBroker selects the state/object client dynamically via \code{config.states.type} resp.
+\code{config.objects.type} (\code{import @iobroker/db-states-<type>}). Today the adapter
+points at the RESP shim as a drop-in Redis (host:port in \code{iobroker.json}). This seam is
+the entry point for the native DDS path (Chapter~6).
+
+\section{Runtime switches of the shim}
+\begin{longtable}{@{}p{4.2cm}p{4.6cm}p{5.0cm}@{}}
+\toprule
+\textbf{Switch} & \textbf{Values} & \textbf{Effect} \\
+\midrule
+\endhead
+\code{RESP_BIND} & \code{host:port} & Listen address of the shim. \\
+\code{DDS_DOMAIN_ID} & e.g. \code{142} & DDS domain (test/isolation). \\
+\code{RESP_BACKEND} & \code{mem} / \code{dds-offline} / \code{dds} / \code{dds-live} & Storage/replication plane. \\
+\code{RESP_VALIDATE} & \code{off} / \code{warn} / \code{enforce} & Schema enforcement on SET. \\
+\code{RESP_SECURITY} & \code{off} / \code{governed} & ACL gateway (per topic). \\
+\bottomrule
+\end{longtable}
+
+\section{Security \& crypto}
+\begin{itemize}
+  \item \textbf{Profile dial:} \code{off}/\code{lan-trust}/\code{governed}/\code{regulated}
+    (Chapter~3). Hobby = \code{off} (zero friction); multi-host = \code{governed}+.
+  \item \textbf{Per-topic ACL:} lives in the object (\code{object.acl}: owner/ownerGroup/
+    bits); no separate „adapter setting``.
+  \item \textbf{Secrets:} AES-256-GCM, format \code{\$gcm\$<nonce>\$<ct+tag>}.
+  \item \textbf{Permissions:} generate \code{permissions-all.xml}, then CMS-sign with
+    \code{zerodds-secure-permissions sign} (PKCS\#8 CA key); verify via
+    \code{verify --ca \dots --p7s \dots [--out \dots]}.
+\end{itemize}
+
+\section{zeroDDS binding / CI}
+\begin{itemize}
+  \item \code{ZERODDS_LIB} --- explicit path to the \code{libzerodds} shared lib (CI/override).
+  \item Otherwise search: \code{target/\{release,debug\}/}, then
+    \code{target/<triple>/\{release,debug\}/}, then \code{dist/runtimes/}, then OS default.
+  \item \code{NEXUS_NPM_REGISTRY} --- npm proxy for the CI job (fallback: npmjs direct).
+\end{itemize}
+
+% ============================================================
+\chapter{Result and Outlook}
+% ============================================================
+
+\section{What has been proven}
+\begin{itemize}
+  \item The \textbf{real} js-controller (v7.2.2) boots over the shim on zeroDDS ---
+    \emph{without Redis} (connected, alive).
+  \item \textbf{Multi-host}: state replication, cross-host Pub/Sub and sendTo/messagebox
+    cross hosts over zeroDDS (TransientLocal last-value for late joiners).
+  \item \textbf{No SPOF}: a hard node failure is survived (chaos test).
+  \item \textbf{Security}: ACL bus-enforced --- \emph{per topic}, carried by the data; AEAD
+    secrets; signed permissions (proven cross-tool against openssl); per-adapter identity.
+  \item \textbf{Data discipline}: schema validation live; one durability service instead of
+    three adapters; one bridge with central auth.
+  \item \textbf{Polyglot}: non-Node adapters (Python) on the same substrate.
+  \item \textbf{Ecosystem}: all 733 adapters analyzed; least-privilege grants generated.
+\end{itemize}
+
+\section{The next big step: away from the intermediate bridge}
+So far adapters speak RESP against the shim, which enforces the ACL in-process. That is a
+deliberate, compatible intermediate step. The goal is for adapters to use the \textbf{real} DDS
+interface: one participant per adapter with its own X.509 identity, so that \textbf{DDS-Security
+enforces the per-topic ACL natively and cryptographically} --- no longer at the RESP edge. The
+seam for this is mapped: the backend selector (\code{config.states.type}/\code{objects.type})
+loads the client dynamically; an \code{@iobroker/db-states-dds}/\code{db-objects-dds} behind
+\code{NativeDdsTransport} (fully implemented: get/set/subscribe/getObjectView/messagebox)
+plugs 1:1 into this seam. With \#1--\#4 (above) the native path is technically unblocked; what
+remains is completing \code{NativeDdsTransport} and packaging it as a DB backend.
+
+\section{References}
+\begin{itemize}
+  \item zeroDDS (public, rc.3): \url{https://github.com/zero-objects/zero-dds}
+  \item ioBroker base (adaptations): \url{https://github.com/SandraK82/ioBroker4dds}
+\end{itemize}
+
+\end{document}

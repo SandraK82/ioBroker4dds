@@ -1,0 +1,17 @@
+# Reproduzierbarer Read-only-Klon (siehe docs: reference/js-controller)
+# Nicht vendoren — bei Bedarf neu klonen:
+#   git clone --depth 1 https://github.com/ioBroker/ioBroker.js-controller.git reference/js-controller
+/reference/
+
+# Build-Artefakte
+/target/
+node_modules/
+dist/
+*.log
+
+# Lokale Test-/Docker-Volumes (ephemer, isoliert — Domain 142)
+/test/.data/
+iobroker-data/
+
+# OS
+.DS_Store
